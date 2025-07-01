@@ -1,7 +1,10 @@
 <?php
 $pageTitle = "Live Conference Schedule";
-$breadcrumb = "Pages / Live Conference";
+$breadcrumb = "Pages / <a href='live_conference.php' class='no-link-style'>Live Conference</a>";
 include '../include/header.php';
+
+// Set timezone to Kuala Lumpur
+date_default_timezone_set('Asia/Kuala_Lumpur');
 
 // Redirect if not logged in
 if (!isset($_SESSION['userid']) || $_SESSION['role'] !== 'student') {
@@ -24,13 +27,13 @@ if ($result->num_rows === 0) {
 
     // Fetch upcoming meetings for this student
     $stmt = $conn->prepare("
-        SELECT zm.*, t.juzuk, t.start_page, t.end_page, 
-               CONCAT(u.firstname, ' ', u.lastname) AS teacher_name
+    SELECT zm.*, t.juzuk, t.start_page, t.end_page, 
+            CONCAT(u.firstname, ' ', u.lastname) AS teacher_name
         FROM zoom_meetings zm
         JOIN tasmik t ON zm.tasmikid = t.tasmikid
         JOIN teacher te ON zm.teacherid = te.teacherid
         JOIN users u ON te.userid = u.userid
-        WHERE zm.studentid = ? AND zm.scheduled_at >= NOW()
+        WHERE zm.studentid = ? AND zm.scheduled_at >= NOW() 
         ORDER BY zm.scheduled_at ASC
     ");
     $stmt->bind_param("s", $studentId);
@@ -93,11 +96,28 @@ if ($result->num_rows === 0) {
                                         <tbody>
                                             <?php while ($meeting = $meetingsResult->fetch_assoc()): ?>
                                                 <?php
-                                                $scheduledTime = new DateTime($meeting['scheduled_at']);
-                                                $now = new DateTime();
-                                                $interval = $now->diff($scheduledTime);
-                                                $minutesToMeeting = $interval->days * 24 * 60 + $interval->h * 60 + $interval->i;
-                                                $isActive = $minutesToMeeting <= 15 && $scheduledTime > $now;
+                                                // Use explicit timezone for all DateTime objects
+                                                $scheduledTime = new DateTime($meeting['scheduled_at'], new DateTimeZone('Asia/Kuala_Lumpur'));
+                                                $now = new DateTime('now', new DateTimeZone('Asia/Kuala_Lumpur'));
+
+                                                // Assume average meeting length is 30 minutes
+                                                $meetingEndTime = clone $scheduledTime;
+                                                $meetingEndTime->modify('+30 minutes');
+
+                                                // Calculate time status
+                                                $isPast = $now > $meetingEndTime;
+                                                $isOngoing = $now >= $scheduledTime && $now <= $meetingEndTime;
+                                                $isFuture = $now < $scheduledTime;
+
+                                                // Calculate minutes to meeting if in future
+                                                $minutesToMeeting = 0;
+                                                if ($isFuture) {
+                                                    $interval = $now->diff($scheduledTime);
+                                                    $minutesToMeeting = $interval->days * 24 * 60 + $interval->h * 60 + $interval->i;
+                                                }
+
+                                                // Meeting is active if it's ongoing or starting within 15 minutes
+                                                $isActive = $isOngoing || ($isFuture && $minutesToMeeting <= 15);
                                                 ?>
                                                 <tr>
                                                     <td>
@@ -123,7 +143,11 @@ if ($result->num_rows === 0) {
                                                         <?= htmlspecialchars($meeting['teacher_name']) ?>
                                                     </td>
                                                     <td>
-                                                        <?php if ($isActive): ?>
+                                                        <?php if ($isPast): ?>
+                                                            <span class="badge badge-secondary">Completed</span>
+                                                        <?php elseif ($isOngoing): ?>
+                                                            <span class="badge badge-success">In Progress</span>
+                                                        <?php elseif ($minutesToMeeting <= 15): ?>
                                                             <span class="badge badge-success">Ready to Join</span>
                                                         <?php else: ?>
                                                             <span class="badge badge-info">
@@ -132,13 +156,21 @@ if ($result->num_rows === 0) {
                                                         <?php endif; ?>
                                                     </td>
                                                     <td class="text-center">
-                                                        <?php if ($isActive): ?>
-                                                            <a href="../live-conference/live_conference.php?room=<?= urlencode($meeting['meeting_link']) ?>"
+                                                        <?php if ($isOngoing): ?>
+                                                            <a href="<?= $meeting['meeting_link'] ?>"
+                                                                target="_blank"
                                                                 class="btn btn-success btn-round btn-sm">
                                                                 <i class="fas fa-video mr-1"></i> Join Now
                                                             </a>
+                                                        <?php elseif ($minutesToMeeting <= 15 && $isFuture): ?>
+                                                            <a href="<?= $meeting['meeting_link'] ?>"
+                                                                target="_blank"
+                                                                class="btn btn-success btn-round btn-sm">
+                                                                <i class="fas fa-video mr-1"></i> Join Soon
+                                                            </a>
                                                         <?php else: ?>
-                                                            <a href="../live-conference/live_conference.php?room=<?= urlencode($meeting['meeting_link']) ?>"
+                                                            <a href="<?= $meeting['meeting_link'] ?>"
+                                                                target="_blank"
                                                                 class="btn btn-primary btn-round btn-sm"
                                                                 <?= $minutesToMeeting > 60 ? 'disabled' : '' ?>>
                                                                 <i class="fas fa-calendar-check mr-1"></i> Join Meeting
@@ -352,13 +384,14 @@ if ($result->num_rows === 0) {
 function getTimeRemaining($scheduledTime, $currentTime)
 {
     $interval = $currentTime->diff($scheduledTime);
+    $isPast = $currentTime > $scheduledTime;
 
     if ($interval->days > 0) {
-        return 'In ' . $interval->days . ' days';
+        return ($isPast ? 'Started ' : 'In ') . $interval->days . ' days' . ($isPast ? ' ago' : '');
     } elseif ($interval->h > 0) {
-        return 'In ' . $interval->h . ' hours';
+        return ($isPast ? 'Started ' : 'In ') . $interval->h . ' hours' . ($isPast ? ' ago' : '');
     } else {
-        return 'In ' . $interval->i . ' minutes';
+        return ($isPast ? 'Started ' : 'In ') . $interval->i . ' minutes' . ($isPast ? ' ago' : '');
     }
 }
 ?>

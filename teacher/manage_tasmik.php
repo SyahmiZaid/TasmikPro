@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Manage Tasmik";
-$breadcrumb = "Pages / Manage Tasmik";
+$breadcrumb = "Pages / <a href='../teacher/manage_tasmik.php' class='no-link-style'>Manage Tasmik</a>";
 include '../include/header.php';
 
 // Get the current teacher's Halaqah ID from the session or database
@@ -612,6 +612,7 @@ $result = $stmt->get_result();
 
 <script>
     $(document).ready(function() {
+        // Initialize DataTable
         $("#basic-datatables").DataTable({
             "paging": true,
             "searching": true,
@@ -619,8 +620,8 @@ $result = $stmt->get_result();
             "info": true
         });
 
-        // Handle row click to show modal
-        $('.tasmik-row').click(function() {
+        // Use event delegation for row clicks to handle pagination
+        $('#basic-datatables tbody').on('click', '.tasmik-row', function() {
             var tasmikId = $(this).data('id');
             var studentId = $(this).data('studentid');
             var studentName = $(this).data('studentname');
@@ -676,6 +677,28 @@ $result = $stmt->get_result();
                 $('#feedbackSection').hide();
             }
 
+            // Show/hide action buttons based on status
+            if (status === 'pending') {
+                // For pending tasmiks, show both accept and reject buttons
+                $('#acceptBtn').show();
+                $('#rejectBtn').show();
+
+                // Remove any previous action message if present
+                $('#actionMessage').remove();
+            } else {
+                // For already processed tasmiks (accepted/repeated), hide the action buttons
+                $('#acceptBtn').hide();
+                $('#rejectBtn').hide();
+
+                // Add an explanatory message about why actions are unavailable
+                if ($('#actionMessage').length === 0) {
+                    $('<div id="actionMessage" class="text-center mb-3">' +
+                            '<small class="text-muted"><i class="fas fa-info-circle me-1"></i> ' +
+                            'This tasmik has already been processed and cannot be modified.</small></div>')
+                        .insertBefore('.modal-footer');
+                }
+            }
+
             $('#tasmikModal').modal('show');
         });
 
@@ -691,7 +714,7 @@ $result = $stmt->get_result();
             setTimeout(function() {
                 Swal.fire({
                     title: 'Accept Tasmik',
-                    input: 'textarea', // Using SweetAlert's built-in textarea instead of HTML
+                    input: 'textarea',
                     inputLabel: 'Feedback for ' + studentName,
                     inputPlaceholder: 'Provide feedback to the student (optional)',
                     inputAttributes: {
@@ -756,7 +779,7 @@ $result = $stmt->get_result();
             setTimeout(function() {
                 Swal.fire({
                     title: 'Reject Tasmik',
-                    input: 'textarea', // Using SweetAlert's built-in textarea
+                    input: 'textarea',
                     inputLabel: 'Feedback for ' + studentName + ' (required)',
                     inputPlaceholder: 'Please provide feedback on why this tasmik is being rejected',
                     inputAttributes: {
@@ -865,7 +888,7 @@ $result = $stmt->get_result();
                         animateScale: true,
                         animateRotate: true
                     }
-                },
+                }
             });
         <?php endif; ?>
     });

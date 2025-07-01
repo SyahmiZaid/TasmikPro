@@ -1,10 +1,31 @@
 <?php
+// filepath: c:\Users\Asus\OneDrive\Desktop\FYP\(4) Development\TasmikPro\vle-portal\course.php
 $pageTitle = "Course";
 $breadcrumb = "Pages / VLE - Teacher Portal / Course";
+$bodyClass = "loading"; // Add bodyClass variable for loading state
 include '../include/header.php';
 
 // Get course ID from URL parameter
 $courseId = isset($_GET['courseid']) ? $_GET['courseid'] : '';
+
+// Get the current teacher's ID
+$teacherId = isset($_SESSION['userid']) ? $_SESSION['userid'] : '';
+
+// Get the teacher ID from the user ID
+$teacherQuery = "SELECT teacherid FROM teacher WHERE userid = ?";
+$teacherStmt = $conn->prepare($teacherQuery);
+$teacherStmt->bind_param("s", $teacherId);
+$teacherStmt->execute();
+$teacherResult = $teacherStmt->get_result();
+
+if ($teacherResult->num_rows > 0) {
+    $teacher = $teacherResult->fetch_assoc();
+    $currentTeacherId = $teacher['teacherid'];
+} else {
+    // Handle case where user is not a teacher
+    echo "<div class='alert alert-danger'>You do not have permission to view this page.</div>";
+    exit;
+}
 
 // Database connection
 require_once '../database/db_connection.php';
@@ -17,11 +38,7 @@ $successMessage = isset($_GET['success']) ? $_GET['success'] : '';
 $errorMessage = isset($_GET['error']) ? $_GET['error'] : '';
 
 // Get course details
-$courseSql = "SELECT c.course_name, u.firstname, u.lastname 
-              FROM vle_courses c
-              JOIN teacher t ON c.created_by = t.teacherid
-              JOIN users u ON t.userid = u.userid
-              WHERE c.courseid = ?";
+$courseSql = "SELECT c.course_name FROM vle_courses c WHERE c.courseid = ?";
 $courseStmt = $conn->prepare($courseSql);
 $courseStmt->bind_param("s", $courseId);
 $courseStmt->execute();
@@ -29,22 +46,37 @@ $courseResult = $courseStmt->get_result();
 
 if ($courseResult->num_rows > 0) {
     $course = $courseResult->fetch_assoc();
-    $teacherName = ucwords(strtolower($course['firstname'] . ' ' . $course['lastname']));
     $courseName = ucwords(strtolower($course['course_name']));
 } else {
-    $teacherName = "Unknown Teacher";
     $courseName = "Course Not Found";
 }
 
-// Get assessments for this course
+// Get current teacher's name
+$currentTeacherSql = "SELECT u.firstname, u.lastname 
+                      FROM teacher t
+                      JOIN users u ON t.userid = u.userid
+                      WHERE t.teacherid = ?";
+$currentTeacherStmt = $conn->prepare($currentTeacherSql);
+$currentTeacherStmt->bind_param("s", $currentTeacherId);
+$currentTeacherStmt->execute();
+$currentTeacherResult = $currentTeacherStmt->get_result();
+
+if ($currentTeacherResult->num_rows > 0) {
+    $currentTeacher = $currentTeacherResult->fetch_assoc();
+    $teacherName = ucwords(strtolower($currentTeacher['firstname'] . ' ' . $currentTeacher['lastname']));
+} else {
+    $teacherName = "Unknown Teacher";
+}
+
+// Get assessments for this course created by the current teacher
 $assessmentSql = "SELECT a.*, t.teacherid, u.firstname, u.lastname 
                  FROM vle_assessments a
                  JOIN teacher t ON a.teacherid = t.teacherid
                  JOIN users u ON t.userid = u.userid
-                 WHERE a.courseid = ?
+                 WHERE a.courseid = ? AND a.teacherid = ?
                  ORDER BY a.due_date DESC";
 $assessmentStmt = $conn->prepare($assessmentSql);
-$assessmentStmt->bind_param("s", $courseId);
+$assessmentStmt->bind_param("ss", $courseId, $currentTeacherId);
 $assessmentStmt->execute();
 $assessmentResult = $assessmentStmt->get_result();
 
@@ -54,19 +86,274 @@ while ($row = $assessmentResult->fetch_assoc()) {
 }
 ?>
 
+<!-- Move skeleton styles to head -->
+<style>
+    /* Loading State Control */
+    body.loading .page-inner {
+        display: none !important;
+    }
+
+    body.loaded .skeleton-loader {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Skeleton Loader Styles */
+    .skeleton-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        display: flex;
+        z-index: 9999;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    }
+
+    /* Adding sidebar skeleton */
+    .skeleton-sidebar {
+        width: 240px;
+        height: 100%;
+        background-color: #004d40;
+        flex-shrink: 0;
+    }
+
+    .skeleton-logo {
+        height: 60px;
+        background: linear-gradient(90deg, #005a4b, #007565, #005a4b);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .skeleton-logo-text {
+        height: 24px;
+        width: 120px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        margin-left: 10px;
+    }
+
+    .skeleton-nav-item {
+        height: 40px;
+        margin: 8px 15px;
+        background: linear-gradient(90deg, #005a4b, #007565, #005a4b);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 4px;
+    }
+
+    .skeleton-nav-header {
+        height: 30px;
+        margin: 15px 15px 5px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+    }
+
+    .skeleton-content {
+        width: calc(100% - 240px);
+        max-width: 1200px;
+        padding: 20px;
+        /* overflow-y: auto; */
+    }
+
+    .skeleton-header {
+        height: 60px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-banner {
+        height: 200px;
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+    }
+
+    .skeleton-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-tab {
+        height: 45px;
+        width: 120px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 8px;
+    }
+
+    .skeleton-tab:first-child {
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+    }
+
+    .skeleton-card {
+        height: 150px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+    }
+
+    .skeleton-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-table-row {
+        display: flex;
+        width: 100%;
+        height: 40px;
+        margin-bottom: 8px;
+    }
+
+    .skeleton-table-header {
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 5px;
+        height: 45px;
+        margin-bottom: 15px;
+    }
+
+    .skeleton-table-cell {
+        flex: 1;
+        height: 100%;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 5px;
+        margin-right: 8px;
+    }
+
+    .loader-spinner {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        border-top-color: #28a745;
+        border-bottom-color: #28a745;
+        animation: spin 1s linear infinite;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
 <div class="container">
     <link rel="stylesheet" href="style.css" />
-    <div class="page-inner">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+
+    <!-- Show skeleton loader first -->
+    <div class="skeleton-loader">
+        <!-- Add sidebar skeleton -->
+        <div class="skeleton-sidebar">
+            <div class="skeleton-logo">
+                <div class="book-icon-skeleton">
+                    <i class="fas fa-book-open" style="color: white;"></i>
+                </div>
+                <div class="skeleton-logo-text"></div>
+            </div>
+
+            <!-- Navigation items -->
+            <div class="skeleton-nav-item" style="margin-top: 20px;"></div>
+            <div class="skeleton-nav-item"></div>
+
+            <div class="skeleton-nav-header"></div>
+
+            <div class="skeleton-nav-item"></div>
+            <div class="skeleton-nav-item"></div>
+            <div class="skeleton-nav-item"></div>
+            <div class="skeleton-nav-item"></div>
+            <div class="skeleton-nav-item"></div>
+            <div class="skeleton-nav-item"></div>
         </div>
+
+        <div class="skeleton-content">
+            <div class="skeleton-banner"></div>
+
+            <div class="skeleton-tabs">
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+            </div>
+
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+
+            <div class="skeleton-table">
+                <div class="skeleton-table-header"></div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div class="page-inner">
         <!-- Banner section -->
         <div class="col-md-12">
             <div class="card mb-4">
-                <div class="custom-banner-container" style="Height: 200px">
+                <div class="custom-banner-container" style="height: 200px; margin-top: 0; padding-top: 0;">
                     <div class="custom-banner-bg"></div>
                     <div class="custom-banner-content col-md-8">
                         <h1 class="custom-banner-title"><?php echo htmlspecialchars($courseName); ?></h1>
-                        <p class="custom-banner-subtitle"><?php echo htmlspecialchars($teacherName); ?></p>
+                        <p class="custom-banner-subtitle">Instructor: <?php echo htmlspecialchars($teacherName); ?></p>
                     </div>
                 </div>
             </div>
@@ -81,7 +368,7 @@ while ($row = $assessmentResult->fetch_assoc()) {
                     <a class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false">Participants</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" href="#pills-contact" role="tab" aria-controls="pills-contact" aria-selected="false">Grades</a>
+                    <a class="nav-link" id="pills-grades-tab" data-bs-toggle="pill" href="#pills-grades" role="tab" aria-controls="pills-grades" aria-selected="false">Grades</a>
                 </li>
             </ul>
             <div class="tab-content mt-2 mb-3" id="pills-tabContent">
@@ -130,12 +417,12 @@ while ($row = $assessmentResult->fetch_assoc()) {
                                             </span>
                                         </div>
                                         <div>
-                                            <a href="edit_assessment.php?id=<?php echo htmlspecialchars($assessment['assessmentid']); ?>" class="text-warning me-2">
-                                                <i class="fas fa-edit"></i>
+                                            <a href="edit_assessment.php?id=<?php echo htmlspecialchars($assessment['assessmentid']); ?>" class="btn btn-outline-success btn-sm me-2">
+                                                <i class="fas fa-edit"></i> Edit
                                             </a>
                                             <!-- Delete Button -->
-                                            <button type="button" class="btn btn-link text-danger p-0" style="border: none; background: none;" onclick="confirmDelete('<?php echo htmlspecialchars($assessment['assessmentid']); ?>', '<?php echo htmlspecialchars($courseId); ?>')">
-                                                <i class="fas fa-trash"></i>
+                                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmDelete('<?php echo htmlspecialchars($assessment['assessmentid']); ?>', '<?php echo htmlspecialchars($courseId); ?>')">
+                                                <i class="fas fa-trash"></i> Delete
                                             </button>
                                         </div>
                                     </div>
@@ -148,6 +435,19 @@ while ($row = $assessmentResult->fetch_assoc()) {
                                                 <?php endif; ?>
                                             </div>
                                             <div class="col-md-4 d-flex justify-content-end align-items-end flex-column">
+                                                <?php
+                                                // Get submission count
+                                                $submissionCountSql = "SELECT COUNT(*) as count FROM vle_assessment_submissions WHERE assessmentid = ?";
+                                                $submissionCountStmt = $conn->prepare($submissionCountSql);
+                                                $submissionCountStmt->bind_param("s", $assessment['assessmentid']);
+                                                $submissionCountStmt->execute();
+                                                $submissionCount = $submissionCountStmt->get_result()->fetch_assoc()['count'] ?? 0;
+                                                ?>
+                                                <div class="mb-2">
+                                                    <span class="badge <?php echo $submissionCount > 0 ? 'bg-primary' : 'bg-secondary'; ?>">
+                                                        <?php echo $submissionCount; ?> Submissions
+                                                    </span>
+                                                </div>
                                                 <a href="view_assessment.php?id=<?php echo htmlspecialchars($assessment['assessmentid']); ?>" class="btn custom-view-details mb-2">
                                                     View Details
                                                 </a>
@@ -162,7 +462,7 @@ while ($row = $assessmentResult->fetch_assoc()) {
                             <div class="card mb-4">
                                 <div class="card-body">
                                     <div class="alert alert-info" role="alert">
-                                        No assessments found for this course.
+                                        <i class="fas fa-info-circle me-2"></i> No assessments found for this course. Create your first assignment by clicking the "Add Assignment" button.
                                     </div>
                                 </div>
                             </div>
@@ -190,14 +490,13 @@ while ($row = $assessmentResult->fetch_assoc()) {
                                     </thead>
                                     <tbody>
                                         <?php
-                                        // Get course teacher
+                                        // Get current teacher's information
                                         $teacherSql = "SELECT t.teacherid, u.firstname, u.lastname, u.email
-                                                      FROM vle_courses c
-                                                      JOIN teacher t ON c.created_by = t.teacherid
-                                                      JOIN users u ON t.userid = u.userid
-                                                      WHERE c.courseid = ?";
+                                                    FROM teacher t
+                                                    JOIN users u ON t.userid = u.userid
+                                                    WHERE t.teacherid = ?";
                                         $teacherStmt = $conn->prepare($teacherSql);
-                                        $teacherStmt->bind_param("s", $courseId);
+                                        $teacherStmt->bind_param("s", $currentTeacherId);
                                         $teacherStmt->execute();
                                         $teacherResult = $teacherStmt->get_result();
 
@@ -217,32 +516,48 @@ while ($row = $assessmentResult->fetch_assoc()) {
                             <h5 class="mb-3 mt-4">Students</h5>
                             <div class="table-responsive">
                                 <table class="table table-bordered table-hover" id="studentsTable">
-                                    <thead class="bg-light">
+                                    <thead>
                                         <tr>
                                             <th>Student ID</th>
                                             <th>Name</th>
                                             <th>Email</th>
                                             <th>Form/Class</th>
                                             <th>Enrolled Since</th>
+                                            <th>Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php
                                         // Get enrolled students
                                         $studentsSql = "SELECT s.studentid, u.firstname, u.lastname, u.email, 
-                                                       s.form, s.class, e.enrolled_at
-                                                     FROM vle_enrollment e
-                                                     JOIN student s ON e.studentid = s.studentid
-                                                     JOIN users u ON s.userid = u.userid
-                                                     WHERE e.courseid = ?
-                                                     ORDER BY u.lastname, u.firstname";
+                                                        s.form, s.class, e.enrolled_at,
+                                                        (SELECT AVG(score) FROM vle_assessment_submissions 
+                                                         WHERE studentid = s.studentid AND assessmentid IN 
+                                                         (SELECT assessmentid FROM vle_assessments WHERE courseid = ?)) as avg_score
+                                                        FROM vle_enrollment e
+                                                        JOIN student s ON e.studentid = s.studentid
+                                                        JOIN users u ON s.userid = u.userid
+                                                        WHERE e.courseid = ? AND s.halaqahid = (SELECT halaqahid FROM teacher WHERE teacherid = ?)
+                                                        ORDER BY u.lastname, u.firstname";
                                         $studentsStmt = $conn->prepare($studentsSql);
-                                        $studentsStmt->bind_param("s", $courseId);
+                                        $studentsStmt->bind_param("sss", $courseId, $courseId, $currentTeacherId);
                                         $studentsStmt->execute();
                                         $studentsResult = $studentsStmt->get_result();
 
                                         if ($studentsResult->num_rows > 0) {
                                             while ($student = $studentsResult->fetch_assoc()):
+                                                // Determine status based on average score
+                                                $avgScore = $student['avg_score'] ?? 0;
+                                                if ($avgScore >= 70) {
+                                                    $statusClass = 'bg-success';
+                                                    $statusText = 'Excellent';
+                                                } elseif ($avgScore >= 50) {
+                                                    $statusClass = 'bg-warning';
+                                                    $statusText = 'Average';
+                                                } else {
+                                                    $statusClass = 'bg-danger';
+                                                    $statusText = 'Needs Help';
+                                                }
                                         ?>
                                                 <tr>
                                                     <td><?php echo htmlspecialchars($student['studentid']); ?></td>
@@ -250,10 +565,11 @@ while ($row = $assessmentResult->fetch_assoc()) {
                                                     <td><?php echo htmlspecialchars($student['email']); ?></td>
                                                     <td><?php echo htmlspecialchars($student['form'] . '/' . $student['class']); ?></td>
                                                     <td><?php echo date('d M Y', strtotime($student['enrolled_at'])); ?></td>
+                                                    <td><span class="badge <?php echo $statusClass; ?>"><?php echo $statusText; ?></span></td>
                                                 </tr>
                                         <?php endwhile;
                                         } else {
-                                            echo '<tr><td colspan="5" class="text-center">No students enrolled in this course.</td></tr>';
+                                            echo '<tr><td colspan="6" class="text-center">No students enrolled in this course.</td></tr>';
                                         }
                                         ?>
                                     </tbody>
@@ -264,159 +580,8 @@ while ($row = $assessmentResult->fetch_assoc()) {
                 </div>
 
                 <!-- Grades Tab -->
-                <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
-                    <div class="card">
-                        <div class="card-header bg-primary text-white">
-                            <h4 class="card-title mb-0">Course Grades</h4>
-                        </div>
-                        <div class="card-body">
-                            <!-- Grade Summary Info Box -->
-                            <div class="alert alert-info mb-4">
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="fas fa-info-circle me-2"></i>
-                                    <h5 class="mb-0">Grade Information</h5>
-                                </div>
-                                <p class="mb-1"><span class="badge bg-success">Completed/Graded</span> - Assessment has been completed and graded</p>
-                                <p class="mb-1"><span class="badge bg-warning">Submitted/Pending</span> - Assessment has been submitted but awaiting evaluation</p>
-                                <p class="mb-1"><span class="badge bg-danger">Not Submitted</span> - Student has not submitted this assessment yet</p>
-                                <p class="mb-0"><small>* For Tasmik and Murajaah, completion is marked as 100% for average calculation</small></p>
-                            </div>
-                            
-                            <!-- Filter options -->
-                            <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <label for="filterAssessmentType" class="form-label">Filter by Type:</label>
-                                    <select class="form-select" id="filterAssessmentType">
-                                        <option value="">All Assessment Types</option>
-                                        <option value="exercise">Exercise</option>
-                                        <option value="tasmik">Tasmik</option>
-                                        <option value="murajaah">Murajaah</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-hover" id="gradesTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Student</th>
-                                            <?php
-                                            // Get all assessments for this course
-                                            $assessmentsSql = "SELECT assessmentid, title, type 
-                                                             FROM vle_assessments 
-                                                             WHERE courseid = ? AND type != 'note'
-                                                             ORDER BY due_date DESC";
-                                            $assessmentsStmt = $conn->prepare($assessmentsSql);
-                                            $assessmentsStmt->bind_param("s", $courseId);
-                                            $assessmentsStmt->execute();
-                                            $assessmentsResult = $assessmentsStmt->get_result();
-
-                                            $assessments = [];
-                                            if ($assessmentsResult->num_rows > 0) {
-                                                while ($assessment = $assessmentsResult->fetch_assoc()) {
-                                                    $assessments[] = $assessment;
-                                                    echo '<th class="assessment-column" data-type="' . htmlspecialchars($assessment['type']) . '">' .
-                                                        htmlspecialchars(ucwords(strtolower($assessment['title']))) .
-                                                        '<br><small>(' . ucfirst($assessment['type']) . ')</small></th>';
-                                                }
-                                                echo '<th class="table-info">Average</th>';
-                                            } else {
-                                                echo '<th>No assessments found</th>';
-                                            }
-                                            ?>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        // Get all enrolled students
-                                        $studentsSql = "SELECT s.studentid, u.firstname, u.lastname
-                                                     FROM vle_enrollment e
-                                                     JOIN student s ON e.studentid = s.studentid
-                                                     JOIN users u ON s.userid = u.userid
-                                                     WHERE e.courseid = ?
-                                                     ORDER BY u.lastname, u.firstname";
-                                        $studentsStmt = $conn->prepare($studentsSql);
-                                        $studentsStmt->bind_param("s", $courseId);
-                                        $studentsStmt->execute();
-                                        $studentsResult = $studentsStmt->get_result();
-
-                                        if ($studentsResult->num_rows > 0 && count($assessments) > 0) {
-                                            while ($student = $studentsResult->fetch_assoc()) {
-                                                echo '<tr>';
-                                                echo '<td>' . htmlspecialchars(ucwords(strtolower($student['firstname'] . ' ' . $student['lastname']))) . '</td>';
-
-                                                $totalScore = 0;
-                                                $scoreCount = 0;
-
-                                                // For each assessment, get this student's submission
-                                                foreach ($assessments as $assessment) {
-                                                    $submissionSql = "SELECT score, status, is_done, submitted_at 
-                                                                     FROM vle_assessment_submissions 
-                                                                     WHERE assessmentid = ? AND studentid = ?";
-                                                    $submissionStmt = $conn->prepare($submissionSql);
-                                                    $submissionStmt->bind_param("ss", $assessment['assessmentid'], $student['studentid']);
-                                                    $submissionStmt->execute();
-                                                    $submissionResult = $submissionStmt->get_result();
-                                                    $submission = $submissionResult->fetch_assoc();
-
-                                                    echo '<td class="assessment-cell" data-type="' . htmlspecialchars($assessment['type']) . '">';
-
-                                                    if ($submission) {
-                                                        if ($assessment['type'] === 'exercise' && $submission['status'] === 'graded') {
-                                                            echo '<span class="badge bg-success">' . $submission['score'] . '</span>';
-                                                            $totalScore += $submission['score'];
-                                                            $scoreCount++;
-                                                        } elseif (($assessment['type'] === 'tasmik' || $assessment['type'] === 'murajaah') && $submission['is_done']) {
-                                                            echo '<span class="badge bg-success">Completed</span>';
-                                                            $totalScore += 100; // Counting completed as 100%
-                                                            $scoreCount++;
-                                                        } elseif ($submission['is_done']) {
-                                                            echo '<span class="badge bg-warning">Submitted</span>';
-                                                        } else {
-                                                            echo '<span class="badge bg-warning">Pending</span>';
-                                                        }
-
-                                                        if (isset($submission['submitted_at'])) {
-                                                            echo '<br><small>' . date('d M Y', strtotime($submission['submitted_at'])) . '</small>';
-                                                        }
-                                                    } else {
-                                                        echo '<span class="badge bg-danger">Not Submitted</span>';
-                                                    }
-
-                                                    echo '</td>';
-                                                }
-
-                                                // Calculate average
-                                                $average = $scoreCount > 0 ? round($totalScore / $scoreCount) : '-';
-                                                echo '<td class="fw-bold">' . $average . '</td>';
-
-                                                echo '</tr>';
-                                            }
-                                        } else {
-                                            echo '<tr><td colspan="' . (count($assessments) + 2) . '" class="text-center">';
-                                            if ($studentsResult->num_rows === 0) {
-                                                echo 'No students enrolled in this course.';
-                                            } else {
-                                                echo 'No assessments found for this course.';
-                                            }
-                                            echo '</td></tr>';
-                                        }
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                            
-                            <!-- Export options -->
-                            <div class="mt-4 text-end">
-                                <button class="btn btn-sm btn-outline-primary me-2" id="exportCsv">
-                                    <i class="fas fa-file-csv me-1"></i> Export as CSV
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger" id="exportPdf">
-                                    <i class="fas fa-file-pdf me-1"></i> Export as PDF
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tab-pane fade" id="pills-grades" role="tabpanel" aria-labelledby="pills-grades-tab">
+                    <!-- Empty grades tab content will go here -->
                 </div>
             </div>
         </div>
@@ -434,6 +599,12 @@ include '../include/footer.php';
 
 <!-- JavaScript for SweetAlert2 Confirmation -->
 <script>
+    // Initialize page load handling
+    document.addEventListener('DOMContentLoaded', function() {
+        // Keep the skeleton loader visible during page load
+        document.body.classList.add('loading');
+    });
+
     function confirmDelete(assessmentId, courseId) {
         Swal.fire({
             title: 'Are you sure?',
@@ -452,32 +623,19 @@ include '../include/footer.php';
         });
     }
 
-    // Filter grades table by assessment type
     document.addEventListener('DOMContentLoaded', function() {
-        const filterSelect = document.getElementById('filterAssessmentType');
-        if (filterSelect) {
-            filterSelect.addEventListener('change', function() {
-                const type = this.value;
-                const cells = document.querySelectorAll('.assessment-column, .assessment-cell');
+        // Capital first letter of names in tables
+        setTimeout(capitalizeNames, 100);
 
-                if (!type) {
-                    // Show all columns
-                    cells.forEach(cell => cell.style.display = '');
-                } else {
-                    // Filter columns by type
-                    cells.forEach(cell => {
-                        if (cell.dataset.type === type || !cell.dataset.type) {
-                            cell.style.display = '';
-                        } else {
-                            cell.style.display = 'none';
-                        }
-                    });
+        // Initialize DataTables for participants table
+        if ($.fn.DataTable) {
+            $('#studentsTable').DataTable({
+                "pageLength": 10,
+                "initComplete": function() {
+                    setTimeout(capitalizeNames, 100);
                 }
             });
         }
-
-        // Capital first letter of names in tables
-        setTimeout(capitalizeNames, 100);
     });
 
     // Function to capitalize names in tables
@@ -492,109 +650,37 @@ include '../include/footer.php';
             }
         });
     }
-    
-    // Export functions
-    function exportTableToCSV(filename) {
-        let csv = [];
-        const rows = document.querySelectorAll('#gradesTable tr');
-        
-        for (let i = 0; i < rows.length; i++) {
-            const row = [], cols = rows[i].querySelectorAll('td, th');
-            
-            for (let j = 0; j < cols.length; j++) {
-                // Replace HTML content with text only and clean it
-                let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, ' ').replace(/(\s\s)/gm, ' ');
-                data = data.replace(/"/g, '""'); // escape double quotes
-                row.push('"' + data + '"');
-            }
-            
-            csv.push(row.join(','));        
-        }
-        
-        // Download CSV file
-        downloadCSV(csv.join('\n'), filename);
-    }
 
-    function downloadCSV(csv, filename) {
-        const csvFile = new Blob([csv], {type: "text/csv"});
-        const downloadLink = document.createElement("a");
-        
-        // File name
-        downloadLink.download = filename;
-        
-        // Create a link to the file
-        downloadLink.href = window.URL.createObjectURL(csvFile);
-        
-        // Hide download link
-        downloadLink.style.display = "none";
-        
-        // Add the link to DOM
-        document.body.appendChild(downloadLink);
-        
-        // Click download link
-        downloadLink.click();
-        
-        // Remove link from DOM
-        document.body.removeChild(downloadLink);
-    }
-</script>
+    // Improved page load handling
+    window.addEventListener('load', function() {
+        // Short delay for smoother transition
+        setTimeout(function() {
+            document.body.classList.remove('loading');
+            document.body.classList.add('loaded');
+        }, 300);
+    });
 
-<!-- Optional: Add DataTables -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    // Fallback to ensure skeleton always hides even if load event fails
+    setTimeout(function() {
+        document.body.classList.remove('loading');
+        document.body.classList.add('loaded');
+    }, 3000);
 
-<script>
-    $(document).ready(function() {
-        $('#studentsTable').DataTable({
-            "pageLength": 10,
-            "initComplete": function() {
-                setTimeout(capitalizeNames, 100); // Apply capitalization after DataTables loads
-            }
-        });
+    document.addEventListener("DOMContentLoaded", function() {
+        // Show skeleton immediately
+        document.body.classList.add("loading");
 
-        $('#gradesTable').DataTable({
-            "scrollX": true,
-            "pageLength": 10,
-            "autoWidth": false,
-            "columnDefs": [{
-                "width": "180px",
-                "targets": 0
-            }],
-            "initComplete": function(settings, json) {
-                // Fix table width after initialization
-                $(window).resize(function() {
-                    $('#gradesTable').DataTable().columns.adjust().draw();
-                });
-
-                // Force resize once for initial sizing
-                setTimeout(function() {
-                    $(window).trigger('resize');
-                    capitalizeNames();
-                }, 200);
-            }
-        });
-        
-        // Export buttons functionality
-        $('#exportCsv').click(function() {
-            exportTableToCSV('course_grades.csv');
-        });
-        
-        $('#exportPdf').click(function() {
-            // You'll need to add a PDF export library like jsPDF
-            alert('PDF export functionality requires additional libraries. Please implement as needed.');
-        });
-
-        // Ensure table takes full width on tab change
-        $('a[data-bs-toggle="pill"]').on('shown.bs.tab', function(e) {
-            if ($(e.target).attr('href') === "#pills-contact") {
-                $('#gradesTable').DataTable().columns.adjust().draw();
-            }
+        // Hide skeleton and show content when everything is loaded
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+                document.body.classList.remove("loading");
+                document.body.classList.add("loaded");
+            }, 300); // Short delay for smoother transition
         });
     });
 </script>
 
-<!-- Enhanced Custom Styles -->
+<!-- Custom Styles -->
 <style>
     /* Banner styling */
     .custom-banner-container {
@@ -605,7 +691,7 @@ include '../include/footer.php';
     }
 
     .custom-banner-bg {
-        background: url('/assets/img/Vle-Banner.jpg') no-repeat center center;
+        background: linear-gradient(rgba(86, 156, 86, 0.7), rgba(0, 100, 0, 0.29)), url('/assets/img/Vle-Banner.jpg') no-repeat center center;
         background-size: cover;
         height: 100%;
         width: 100%;
@@ -639,15 +725,36 @@ include '../include/footer.php';
         transition: all 0.3s ease;
     }
 
+    /* Change nav pills active color from blue to green */
     .nav-pills .nav-link.active {
-        background-color: #4e73df;
-        box-shadow: 0 4px 8px rgba(78, 115, 223, 0.3);
-        transform: translateY(-2px);
+        background-color: #28a745;
+        /* Change from #4e73df to Bootstrap green */
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+        /* Green shadow */
     }
 
     .nav-pills .nav-link:not(.active):hover {
         background-color: #f8f9fc;
         transform: translateY(-1px);
+    }
+
+    /* For the current tabs */
+    .nav-secondary .nav-link.active {
+        background-color: #28a745 !important;
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3) !important;
+    }
+
+    /* For hover state */
+    .nav-secondary .nav-link:hover:not(.active) {
+        background-color: #eefff4 !important;
+        color: #28a745 !important;
+    }
+
+    /* Override any other Bootstrap default tab colors */
+    .nav-tabs .nav-link.active,
+    .nav-tabs .nav-item.show .nav-link {
+        color: #28a745 !important;
+        border-color: #28a745 !important;
     }
 
     /* Card styling */
@@ -671,8 +778,10 @@ include '../include/footer.php';
         border-top-right-radius: 10px !important;
     }
 
+    /* Change card header gradient from blue to green */
     .card-header.bg-primary {
-        background: linear-gradient(135deg, rgb(140, 165, 225) 0%, rgb(45, 75, 175) 100%) !important;
+        background: linear-gradient(135deg, #64c368 0%, #218838 100%) !important;
+        /* Green gradient */
         border-bottom: none;
     }
 
@@ -697,13 +806,9 @@ include '../include/footer.php';
     }
 
     .table thead th {
-        font-weight: 600;
-        border-bottom: 2px solid #e3e6f0;
-        background-color:rgb(47, 78, 141) !important;
+        background-color: rgb(40, 44, 0) !important;
+        /* Blue instead of green */
         color: white;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
     }
 
     .table-hover tbody tr:hover {
@@ -730,10 +835,28 @@ include '../include/footer.php';
         transform: translateY(-1px);
     }
 
+    /* Success button styling */
+    .btn-outline-success {
+        background-color: #f8f9fa;
+        color: #28a745;
+        border: 1px solid #28a745;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .btn-outline-success:hover {
+        background-color: #28a745;
+        color: #fff;
+        box-shadow: 0 0.25rem 0.5rem rgba(40, 167, 69, 0.25);
+        transform: translateY(-1px);
+    }
+
     .btn-success {
-        background-color: #1cc88a;
-        border-color: #1cc88a;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        background-color: #28a745;
+        color: #fff;
+        border: 1px solid #28a745;
         border-radius: 8px;
         font-weight: 600;
         padding: 0.5rem 1rem;
@@ -741,9 +864,27 @@ include '../include/footer.php';
     }
 
     .btn-success:hover {
-        background-color: #1ab67c;
-        border-color: #1ab67c;
-        box-shadow: 0 0.25rem 0.5rem rgba(28, 200, 138, 0.25);
+        background-color: #218838;
+        border-color: #1e7e34;
+        box-shadow: 0 0.25rem 0.5rem rgba(40, 167, 69, 0.25);
+        transform: translateY(-1px);
+    }
+
+    /* Danger button styling */
+    .btn-outline-danger {
+        background-color: #f8f9fa;
+        color: #dc3545;
+        border: 1px solid #dc3545;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: #fff;
+        box-shadow: 0 0.25rem 0.5rem rgba(220, 53, 69, 0.25);
         transform: translateY(-1px);
     }
 
@@ -769,122 +910,23 @@ include '../include/footer.php';
         background-color: #e74a3b !important;
     }
 
-    /* Table headers and cells */
-    #gradesTable th,
-    #gradesTable td {
-        vertical-align: middle;
-        text-align: center;
-        padding: 1rem 0.75rem;
-    }
-
-    /* Enhanced Grades Table Styling */
-    #gradesTable {
-        border-collapse: separate;
-        border-spacing: 0;
-        width: 100% !important;
-    }
-    
-    #gradesTable th {
-        background-color: #4267b2 !important;
-        color: white;
-        position: sticky;
-        top: 0;
-        z-index: 10;
-    }
-    
-    #gradesTable th:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 20;
-        background-color: #4267b2 !important;
-    }
-    
-    #gradesTable td:first-child {
-        position: sticky;
-        left: 0;
-        background-color: #f8f9fc;
-        font-weight: 600;
-        z-index: 5;
-        border-right: 2px solid #e3e6f0;
-    }
-    
-    #gradesTable th:last-child, 
-    #gradesTable td:last-child {
-        border-left: 2px solid #e3e6f0;
-        background-color: rgba(209, 236, 241, 0.2);
-        font-weight: bold;
-    }
-    
-    /* Better badges for grades */
-    #gradesTable .badge {
-        display: inline-block;
-        width: 100%;
-        max-width: 120px;
-        padding: 0.5rem;
-    }
-    
-    /* Grade info box */
-    .alert-info {
-        background-color: #f1f8ff;
-        border-color: #bee5eb;
-        color: #0c5460;
-    }
-
-    .table-info {
-        background-color: rgba(209, 236, 241, 0.2) !important;
-    }
-
-    /* Icon styling */
-    .btn-link i.fas.fa-trash {
-        font-size: 1.2rem;
-        transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-link i.fas.fa-trash:hover {
-        color: #e74a3b;
-        transform: scale(1.1);
-    }
-
     /* DataTables customization */
     .dataTables_wrapper .dataTables_paginate .paginate_button {
         border-radius: 5px;
         margin: 0 3px;
     }
 
+    /* Change DataTables pagination buttons */
     .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-        background: #4e73df;
-        border-color: #4e73df;
-        color: white !important;
+        background: #28a745 !important;
+        /* Green instead of #4e73df */
+        border-color: #28a745 !important;
     }
 
     .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-        background: #eef4ff;
-        border-color: #d1e1ff;
-        color: #4e73df !important;
-    }
-
-    /* Fix for grades table width */
-    .dataTables_wrapper {
-        width: 100% !important;
-    }
-
-    /* Ensure DataTables doesn't shrink the table */
-    .dataTables_scroll,
-    .dataTables_scrollBody,
-    .dataTables_scrollHead {
-        width: 100% !important;
-    }
-
-    /* Make student name column wider */
-    #gradesTable th:first-child,
-    #gradesTable td:first-child {
-        min-width: 180px;
-    }
-
-    /* Fix tables on mobile */
-    @media (max-width: 768px) {
-        .table-responsive {
-            overflow-x: auto;
-        }
+        background: #eefff4 !important;
+        /* Light green background */
+        border-color: #d1ffd8 !important;
+        color: #28a745 !important;
     }
 </style>

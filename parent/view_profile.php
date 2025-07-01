@@ -1,112 +1,382 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 $pageTitle = "Profile";
 $breadcrumb = "Pages / <a href='../parent/view_profile.php' class='no-link-style'>Profile</a>";
 include '../include/header.php';
-require_once '../database/db_connection.php';
+
+// Debug info
+echo "<!-- Debug: Headers included -->";
 
 // Check if user is logged in
 if (!isset($_SESSION['userid'])) {
-    header("Location: ../login.php");
+    echo '<div class="alert alert-danger">You are not logged in. Please <a href="../authentication/index1.php">login</a> to view your profile.</div>';
+    include '../include/footer.php';
     exit();
 }
 
-$userid = $_SESSION['userid'];
-$role = $_SESSION['role'];
+// Debug session info
+echo "<!-- Debug: User ID from session: " . $_SESSION['userid'] . " -->";
 
-// Database connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+// Make sure we have a database connection
+if (!isset($conn) || $conn === false) {
+    echo '<div class="alert alert-danger">Database connection error. Please contact administrator.</div>';
+    include '../include/footer.php';
+    exit();
 }
 
-// Get user base information
-$stmt = $conn->prepare("SELECT u.userid, u.email, u.role, u.firstname, u.lastname, u.createdat, u.profile_image 
-                       FROM users u WHERE u.userid = ?");
-$stmt->bind_param("s", $userid);
-$stmt->execute();
-$result = $stmt->get_result();
-$user = $result->fetch_assoc();
+try {
+    // Get user data from database
+    $userid = $_SESSION['userid'];
+    $userData = null;
+    $studentData = null;
+    $parentData = null;
+    $halaqahName = null;
+    $parentName = null;
+    $children = [];
 
-// Get role-specific information
-$roleSpecificData = [];
-switch ($role) {
-    case 'admin':
-        $stmt = $conn->prepare("SELECT a.adminid FROM admin a WHERE a.userid = ?");
-        $stmt->bind_param("s", $userid);
-        $stmt->execute();
-        $roleResult = $stmt->get_result();
-        $roleSpecificData = $roleResult->fetch_assoc();
-        break;
-    case 'teacher':
-        $stmt = $conn->prepare("SELECT t.teacherid, t.halaqahid, t.gender, h.halaqahname 
-                              FROM teacher t 
-                              LEFT JOIN halaqah h ON t.halaqahid = h.halaqahid 
-                              WHERE t.userid = ?");
-        $stmt->bind_param("s", $userid);
-        $stmt->execute();
-        $roleResult = $stmt->get_result();
-        $roleSpecificData = $roleResult->fetch_assoc();
-        break;
-    case 'student':
-        $stmt = $conn->prepare("SELECT s.studentid, s.halaqahid, s.parentid, s.form, s.class, s.ic, s.gender, 
-                              h.halaqahname, CONCAT(p_user.firstname, ' ', p_user.lastname) as parent_name 
-                              FROM student s 
-                              LEFT JOIN halaqah h ON s.halaqahid = h.halaqahid 
-                              LEFT JOIN parent p ON s.parentid = p.parentid 
-                              LEFT JOIN users p_user ON p.userid = p_user.userid 
-                              WHERE s.userid = ?");
-        $stmt->bind_param("s", $userid);
-        $stmt->execute();
-        $roleResult = $stmt->get_result();
-        $roleSpecificData = $roleResult->fetch_assoc();
-        break;
-    case 'parent':
-        $stmt = $conn->prepare("SELECT p.parentid, p.contact FROM parent p WHERE p.userid = ?");
-        $stmt->bind_param("s", $userid);
-        $stmt->execute();
-        $roleResult = $stmt->get_result();
-        $roleSpecificData = $roleResult->fetch_assoc();
-
-        // Get children information
-        $stmt = $conn->prepare("SELECT s.studentid, CONCAT(u.firstname, ' ', u.lastname) as student_name, 
-                              s.form, s.class, h.halaqahname 
-                              FROM student s 
-                              JOIN users u ON s.userid = u.userid 
-                              LEFT JOIN halaqah h ON s.halaqahid = h.halaqahid 
-                              WHERE s.parentid = ?");
-        $stmt->bind_param("s", $roleSpecificData['parentid']);
-        $stmt->execute();
-        $childrenResult = $stmt->get_result();
-        $children = [];
-        while ($child = $childrenResult->fetch_assoc()) {
-            $children[] = $child;
-        }
-        $roleSpecificData['children'] = $children;
-        break;
-}
-
-// Get documents uploaded by the user
-$stmt = $conn->prepare("SELECT documentid, name, path, uploaded_at FROM document WHERE userid = ? ORDER BY uploaded_at DESC LIMIT 5");
-$stmt->bind_param("s", $userid);
-$stmt->execute();
-$docsResult = $stmt->get_result();
-$documents = [];
-while ($doc = $docsResult->fetch_assoc()) {
-    $documents[] = $doc;
-}
-
-$conn->close();
-
-// Function to handle profile image or display default user icon
-function getProfileImage($image)
-{
-    if (empty($image) || !file_exists($image)) {
-        // Return user icon HTML instead of an image path
-        return '<i class="fas fa-user-circle fa-5x"></i>';
+    // Get user information
+    $stmt = $conn->prepare("SELECT * FROM users WHERE userid = ?");
+    $stmt->bind_param("s", $userid);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result && $result->num_rows > 0) {
+        $userData = $result->fetch_assoc();
+        echo "<!-- Debug: User data found -->";
+    } else {
+        echo "<!-- Debug: No user data found for ID: $userid -->";
     }
-    // Return actual image tag if we have a valid image
-    return '<img src="' . $image . '" alt="Profile Picture" class="avatar-img rounded-circle">';
+    $stmt->close();
+
+    // Determine the role and get the appropriate data
+    $role = $_SESSION['role'] ?? '';
+    
+    if ($role === 'student') {
+        // Get student information
+        $stmt = $conn->prepare("SELECT s.*, h.halaqahname 
+                            FROM student s 
+                            LEFT JOIN halaqah h ON s.halaqahid = h.halaqahid
+                            WHERE s.userid = ?");
+        $stmt->bind_param("s", $userid);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result && $result->num_rows > 0) {
+            $studentData = $result->fetch_assoc();
+            $halaqahName = $studentData['halaqahname'];
+            echo "<!-- Debug: Student data found -->";
+            
+            // Get parent information if parentid exists
+            if (!empty($studentData['parentid'])) {
+                $stmt2 = $conn->prepare("SELECT p.*, u.firstname, u.lastname 
+                                        FROM parent p 
+                                        JOIN users u ON p.userid = u.userid
+                                        WHERE p.parentid = ?");
+                $stmt2->bind_param("s", $studentData['parentid']);
+                $stmt2->execute();
+                $result2 = $stmt2->get_result();
+                
+                if ($result2 && $result2->num_rows > 0) {
+                    $parentData = $result2->fetch_assoc();
+                    $parentName = $parentData['firstname'] . ' ' . $parentData['lastname'];
+                    echo "<!-- Debug: Parent data found -->";
+                }
+                $stmt2->close();
+            }
+        } else {
+            echo "<!-- Debug: No student data found for user ID: $userid -->";
+        }
+        $stmt->close();
+    } elseif ($role === 'parent') {
+        // Get parent information
+        $stmt = $conn->prepare("SELECT * FROM parent WHERE userid = ?");
+        $stmt->bind_param("s", $userid);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result && $result->num_rows > 0) {
+            $parentData = $result->fetch_assoc();
+            echo "<!-- Debug: Parent data found -->";
+            
+            // Get children information
+            $stmt2 = $conn->prepare("SELECT s.studentid, s.form, s.class, s.ic, s.gender, u.firstname, u.lastname 
+                                    FROM student s 
+                                    JOIN users u ON s.userid = u.userid 
+                                    WHERE s.parentid = ?");
+            $stmt2->bind_param("s", $parentData['parentid']);
+            $stmt2->execute();
+            $result2 = $stmt2->get_result();
+            
+            while ($row = $result2->fetch_assoc()) {
+                $children[] = $row;
+            }
+            $stmt2->close();
+        } else {
+            echo "<!-- Debug: No parent data found for user ID: $userid -->";
+        }
+        $stmt->close();
+    }
+
+    // Format membership date if we have user data
+    $memberSince = $userData ? date('F Y', strtotime($userData['createdat'])) : 'Unknown';
+} catch (Exception $e) {
+    echo '<div class="alert alert-danger">Error: ' . $e->getMessage() . '</div>';
+    include '../include/footer.php';
+    exit();
 }
 ?>
+
+<style>
+    /* Clean Profile Page Styles */
+    .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    /* Profile Cards */
+    .profile-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .profile-header {
+        /* Green gradient */
+        background: linear-gradient(135deg, rgb(44, 173, 50) 0%, rgb(11, 58, 14) 100%);
+        padding: 2.5rem 1.5rem 2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .avatar-container {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+    }
+
+    .avatar-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .avatar-icon {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .profile-name {
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .member-since {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .edit-profile-btn {
+        /* Green button */
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        position: relative;
+        z-index: 5;
+        transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .edit-profile-btn:hover {
+        background: #388e3c;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Info Cards */
+    .info-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        /* Green gradient for headers */
+        background: linear-gradient(135deg, rgb(44, 173, 50) 0%, rgb(11, 58, 14) 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .card-header i {
+        margin-right: 12px;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .info-row:hover {
+        background-color: rgba(76, 175, 80, 0.05);
+        /* Light green background on hover */
+        transform: translateX(5px);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        color: #212529;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    /* Icon colors */
+    .text-primary {
+        color: #2196f3 !important;
+    }
+
+    .text-success {
+        color: #4caf50 !important;
+    }
+
+    .text-warning {
+        color: #ff9800 !important;
+    }
+
+    .text-danger {
+        color: #f44336 !important;
+    }
+
+    .text-info {
+        color: #00bcd4 !important;
+    }
+
+    .text-secondary {
+        color: #757575 !important;
+    }
+
+    .text-purple {
+        color: #9c27b0 !important;
+    }
+
+    .text-orange {
+        color: #ff5722 !important;
+    }
+
+    /* Badges and pills */
+    .badge-pill {
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        transition: transform 0.2s ease;
+    }
+
+    .badge-pill:hover {
+        transform: scale(1.05);
+    }
+
+    .badge-success {
+        background: #4caf50;
+        /* Standard green */
+        color: white;
+    }
+
+    .badge-info {
+        background: #00acc1;
+        /* Complementary teal color */
+        color: white;
+    }
+
+    /* Action buttons */
+    .btn-primary {
+        background: #2e7d32;
+        /* Dark green */
+        color: white;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background: #1b5e20;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-success {
+        background: #4caf50;
+        /* Standard green */
+        color: white;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background: #388e3c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+</style>
 
 <div class="container">
     <div class="page-inner">
@@ -114,339 +384,328 @@ function getProfileImage($image)
             <h4 class="page-title"><?php echo $pageTitle; ?></h4>
         </div>
 
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card card-profile">
-                    <div class="card-header" style="background-image: url('../assets/img/profilebg.jpg')">
-                        <div class="profile-picture">
-                            <div class="avatar avatar-xl">
-                                <?php echo getProfileImage($user['profile_image']); ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="user-profile text-center">
-                            <div class="name"><?php echo $user['firstname'] . ' ' . $user['lastname']; ?></div>
-                            <div class="job"><?php echo ucfirst($user['role']); ?></div>
-                            <div class="desc">Member since <?php echo date('F Y', strtotime($user['createdat'])); ?></div>
-                            <div class="social-media">
-                                <a href="edit_profile.php" class="btn btn-primary btn-rounded px-4">
-                                    <i class="fa fa-edit mr-2"></i> Edit Profile
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title">Contact Information</h4>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-5 col-md-4"><strong>Email:</strong></div>
-                            <div class="col-7 col-md-8"><?php echo $user['email']; ?></div>
-                        </div>
-                        <div class="separator-dashed"></div>
-
-                        <?php if ($role === 'parent' && isset($roleSpecificData['contact'])): ?>
-                            <div class="row">
-                                <div class="col-5 col-md-4"><strong>Contact:</strong></div>
-                                <div class="col-7 col-md-8"><?php echo $roleSpecificData['contact']; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-                        <?php endif; ?>
-
-                        <div class="row">
-                            <div class="col-5 col-md-4"><strong>User ID:</strong></div>
-                            <div class="col-7 col-md-8"><?php echo $user['userid']; ?></div>
-                        </div>
-                    </div>
-                </div>
+        <?php if (empty($userData)): ?>
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Your profile information could not be loaded. Please contact the administrator.
             </div>
-
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title"><?php echo ucfirst($role); ?> Details</h4>
-                    </div>
-                    <div class="card-body">
-                        <?php if ($role === 'admin'): ?>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Admin ID:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['adminid'] ?? 'N/A'; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-                            <div class="alert alert-info">
-                                <i class="fa fa-info-circle"></i> As an admin, you have access to manage users, announcements, and system settings.
-                            </div>
-
-                        <?php elseif ($role === 'teacher'): ?>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Teacher ID:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['teacherid'] ?? 'N/A'; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Halaqah:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['halaqahname'] ?? 'Not Assigned'; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Gender:</strong></div>
-                                <div class="col-md-8"><?php echo ucfirst($roleSpecificData['gender'] ?? 'Not Specified'); ?></div>
-                            </div>
-
-                        <?php elseif ($role === 'student'): ?>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Student ID:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['studentid'] ?? 'N/A'; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Form/Class:</strong></div>
-                                <div class="col-md-8">
-                                    <?php echo ($roleSpecificData['form'] ?? 'Not Specified') . ' / ' . ($roleSpecificData['class'] ?? 'Not Specified'); ?>
+        <?php else: ?>
+        <!-- Profile content -->
+        <div class="profile-container mt-4">
+            <div class="row">
+                <!-- Left column -->
+                <div class="col-lg-4 col-md-5">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="avatar-container">
+                                <div class="avatar-circle">
+                                    <?php if (!empty($userData['profile_image'])): ?>
+                                        <img src="<?php echo htmlspecialchars($userData['profile_image']); ?>" alt="Profile Image" class="img-fluid rounded-circle" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <?php else: ?>
+                                        <i class="fas fa-user avatar-icon"></i>
+                                    <?php endif; ?>
                                 </div>
                             </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>IC Number:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['ic'] ?? 'Not Specified'; ?></div>
+                            <div class="profile-name">
+                                <?php echo htmlspecialchars($userData['firstname'] . ' ' . $userData['lastname']); ?>
                             </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Gender:</strong></div>
-                                <div class="col-md-8"><?php echo ucfirst($roleSpecificData['gender'] ?? 'Not Specified'); ?></div>
+                            <div class="profile-badge">
+                                <i class="fas fa-graduation-cap"></i>
+                                <?php echo ucfirst($userData['role']); ?>
                             </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Halaqah:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['halaqahname'] ?? 'Not Assigned'; ?></div>
+                            <div class="member-since">
+                                <i class="fas fa-calendar-alt"></i>
+                                Member since <?php echo $memberSince; ?>
                             </div>
-                            <div class="separator-dashed"></div>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Parent:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['parent_name'] ?? 'Not Specified'; ?></div>
-                            </div>
-
-                        <?php elseif ($role === 'parent'): ?>
-                            <div class="row">
-                                <div class="col-md-4"><strong>Parent ID:</strong></div>
-                                <div class="col-md-8"><?php echo $roleSpecificData['parentid'] ?? 'N/A'; ?></div>
-                            </div>
-                            <div class="separator-dashed"></div>
-
-                            <h5 class="mt-3 mb-3">Children Information</h5>
-                            <?php if (!empty($roleSpecificData['children'])): ?>
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Name</th>
-                                                <th>Form/Class</th>
-                                                <th>Halaqah</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php foreach ($roleSpecificData['children'] as $child): ?>
-                                                <tr>
-                                                    <td><?php echo $child['student_name']; ?></td>
-                                                    <td><?php echo $child['form'] . '/' . $child['class']; ?></td>
-                                                    <td><?php echo $child['halaqahname'] ?? 'Not Assigned'; ?></td>
-                                                    <td>
-                                                        <a href="../student/view_student_progress.php?id=<?php echo $child['studentid']; ?>" class="btn btn-primary btn-sm">
-                                                            <i class="fa fa-chart-line"></i> View Progress
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            <?php endforeach; ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            <?php else: ?>
-                                <div class="alert alert-info">No children information available.</div>
-                            <?php endif; ?>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-                <!-- Documents Section -->
-                <!-- <div class="card">
-                    <div class="card-header">
-                        <div class="d-flex align-items-center">
-                            <h4 class="card-title">My Documents</h4>
-                            <a href="../document/upload_document.php" class="btn btn-primary btn-round ml-auto">
-                                <i class="fa fa-plus"></i> Upload New
+                            <a href="edit_profile.php" class="edit-profile-btn">
+                                <i class="fas fa-edit"></i> Edit Profile
                             </a>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <?php if (!empty($documents)): ?>
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Uploaded</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php foreach ($documents as $doc): ?>
-                                        <tr>
-                                            <td><?php echo $doc['name']; ?></td>
-                                            <td><?php echo date('d M Y, h:i A', strtotime($doc['uploaded_at'])); ?></td>
-                                            <td>
-                                                <div class="btn-group">
-                                                    <a href="<?php echo $doc['path']; ?>" target="_blank" class="btn btn-primary btn-sm">
-                                                        <i class="fa fa-eye"></i>
-                                                    </a>
-                                                    <a href="../document/download.php?id=<?php echo $doc['documentid']; ?>" class="btn btn-info btn-sm">
-                                                        <i class="fa fa-download"></i>
-                                                    </a>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
+
+                    <!-- Contact Information Card -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-address-book mr-2"></i>Contact Information
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-envelope text-primary"></i>Email
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($userData['email']); ?></div>
                             </div>
-                            <?php if (count($documents) >= 5): ?>
-                                <div class="text-center mt-3">
-                                    <a href="../document/view_all_documents.php" class="btn btn-sm btn-default">View All Documents</a>
+
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-id-card text-warning"></i>User ID
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($userData['userid']); ?></code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right column -->
+                <div class="col-lg-8 col-md-7">
+                    <?php if ($studentData): ?>
+                    <!-- Student Details Card -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-graduation-cap mr-2"></i>Student Details
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-graduation-cap text-success"></i>Student ID
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($studentData['studentid']); ?></code>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-school text-purple"></i>Form/Class
+                                </div>
+                                <div class="info-value">
+                                    <span class="badge badge-success badge-pill">
+                                        <?php echo htmlspecialchars($studentData['form'] . ' / ' . $studentData['class']); ?>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-id-card text-info"></i>IC Number
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($studentData['ic']); ?></code>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-venus-mars text-secondary"></i>Gender
+                                </div>
+                                <div class="info-value"><?php echo ucfirst($studentData['gender']); ?></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-users text-primary"></i>Halaqah
+                                </div>
+                                <div class="info-value">
+                                    <span class="badge badge-info badge-pill">
+                                        <?php echo htmlspecialchars($halaqahName ?? 'Not Assigned'); ?>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-user-friends text-orange"></i>Parent
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($parentName ?? 'Not Assigned'); ?></div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php elseif ($role === 'parent'): ?>
+                    <!-- Parent Details -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-friends mr-2"></i>Parent Details
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-id-card text-success"></i>Parent ID
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($parentData['parentid']); ?></code>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-user text-primary"></i>Full Name
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($userData['firstname'] . ' ' . $userData['lastname']); ?></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-envelope text-info"></i>Email
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($userData['email']); ?></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-calendar-alt text-purple"></i>Account Created
+                                </div>
+                                <div class="info-value"><?php echo date('F j, Y', strtotime($userData['createdat'])); ?></div>
+                            </div>
+                            <?php if (isset($parentData['phone']) && !empty($parentData['phone'])): ?>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-phone text-warning"></i>Phone
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($parentData['phone']); ?></div>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (isset($parentData['address']) && !empty($parentData['address'])): ?>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-home text-secondary"></i>Address
+                                </div>
+                                <div class="info-value"><?php echo nl2br(htmlspecialchars($parentData['address'])); ?></div>
+                            </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                    
+                    <!-- Children Information Card -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-child mr-2"></i>Children Information
+                        </div>
+                        <div class="card-body">
+                            <?php if (count($children) > 0): ?>
+                                <?php foreach ($children as $child): ?>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title"><?php echo htmlspecialchars($child['firstname'] . ' ' . $child['lastname']); ?></h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p class="mb-1"><strong>Student ID:</strong> <?php echo htmlspecialchars($child['studentid']); ?></p>
+                                                <p class="mb-1"><strong>Form/Class:</strong> <?php echo htmlspecialchars($child['form'] . ' / ' . $child['class']); ?></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p class="mb-1"><strong>IC Number:</strong> <?php echo htmlspecialchars($child['ic']); ?></p>
+                                                <p class="mb-1"><strong>Gender:</strong> <?php echo ucfirst($child['gender']); ?></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <div class="alert alert-info">
+                                    No children linked to your account yet. Please contact the administrator if you need to link your children.
                                 </div>
                             <?php endif; ?>
-                        <?php else: ?>
-                            <div class="alert alert-info">
-                                You haven't uploaded any documents yet. <a href="../document/upload_document.php">Upload now</a>
+                        </div>
+                    </div>
+                    <?php else: ?>
+                    <!-- User Details Card for other roles (admin, teacher, etc.) -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-circle mr-2"></i><?php echo ucfirst($role); ?> Details
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-user text-success"></i>Full Name
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($userData['firstname'] . ' ' . $userData['lastname']); ?></div>
                             </div>
-                        <?php endif; ?>
-                    </div>
-                </div> -->
-
-                <?php if ($role === 'student'): ?>
-                    <!-- Tasmik Progress for Students -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Tasmik Progress</h4>
-                        </div>
-                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-envelope text-primary"></i>Email
+                                </div>
+                                <div class="info-value"><?php echo htmlspecialchars($userData['email']); ?></div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-id-badge text-warning"></i>User Role
+                                </div>
+                                <div class="info-value">
+                                    <span class="badge badge-info badge-pill">
+                                        <?php echo ucfirst($userData['role']); ?>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-calendar-alt text-purple"></i>Account Created
+                                </div>
+                                <div class="info-value"><?php echo date('F j, Y', strtotime($userData['createdat'])); ?></div>
+                            </div>
+                            
+                            <?php if ($role === 'teacher'): ?>
+                            <!-- Teacher-specific information if available -->
                             <?php
-                            // Reopen connection for this section
-                            $conn = new mysqli($servername, $username, $password, $dbname);
-                            $stmt = $conn->prepare("SELECT tasmik_date, juzuk, start_page, end_page, status 
-                                              FROM tasmik 
-                                              WHERE studentid = ? 
-                                              ORDER BY tasmik_date DESC LIMIT 5");
-                            $stmt->bind_param("s", $roleSpecificData['studentid']);
+                            // Get teacher information
+                            $stmt = $conn->prepare("SELECT * FROM teacher WHERE userid = ?");
+                            $stmt->bind_param("s", $userid);
                             $stmt->execute();
-                            $tasmikResult = $stmt->get_result();
-
-                            if ($tasmikResult->num_rows > 0): ?>
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Date</th>
-                                                <th>Juzuk</th>
-                                                <th>Pages</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php while ($tasmik = $tasmikResult->fetch_assoc()): ?>
-                                                <tr>
-                                                    <td><?php echo date('d M Y', strtotime($tasmik['tasmik_date'])); ?></td>
-                                                    <td><?php echo $tasmik['juzuk']; ?></td>
-                                                    <td><?php echo $tasmik['start_page'] . ' - ' . $tasmik['end_page']; ?></td>
-                                                    <td>
-                                                        <?php
-                                                        $statusClass = 'secondary';
-                                                        if ($tasmik['status'] == 'approved') $statusClass = 'success';
-                                                        if ($tasmik['status'] == 'rejected') $statusClass = 'danger';
-                                                        ?>
-                                                        <span class="badge badge-<?php echo $statusClass; ?>">
-                                                            <?php echo ucfirst($tasmik['status']); ?>
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            <?php endwhile; ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="text-center mt-3">
-                                    <a href="../student/view_all_tasmik.php" class="btn btn-sm btn-default">View All Records</a>
-                                </div>
-                            <?php else: ?>
-                                <div class="alert alert-info">No tasmik records available.</div>
-                            <?php endif;
-                            $conn->close();
+                            $teacherResult = $stmt->get_result();
+                            if ($teacherResult && $teacherResult->num_rows > 0) {
+                                $teacherData = $teacherResult->fetch_assoc();
+                            }
+                            $stmt->close();
+                            
+                            if (isset($teacherData) && !empty($teacherData)):
                             ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($role === 'teacher'): ?>
-                    <!-- Halaqah Students for Teachers -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">My Halaqah Students</h4>
-                        </div>
-                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-chalkboard-teacher text-info"></i>Teacher ID
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($teacherData['teacherid']); ?></code>
+                                </div>
+                            </div>
+                            <!-- Add more teacher-specific fields as needed -->
+                            <?php endif; ?>
+                            <?php elseif ($role === 'admin'): ?>
+                            <!-- Admin-specific information if available -->
                             <?php
-                            // Reopen connection for this section
-                            $conn = new mysqli($servername, $username, $password, $dbname);
-                            $stmt = $conn->prepare("SELECT s.studentid, CONCAT(u.firstname, ' ', u.lastname) as student_name, 
-                                              s.form, s.class 
-                                              FROM student s 
-                                              JOIN users u ON s.userid = u.userid 
-                                              WHERE s.halaqahid = ? 
-                                              LIMIT 5");
-                            $stmt->bind_param("s", $roleSpecificData['halaqahid']);
+                            // Get admin information if you have an admin table
+                            $stmt = $conn->prepare("SELECT * FROM admin WHERE userid = ?");
+                            $stmt->bind_param("s", $userid);
                             $stmt->execute();
-                            $studentsResult = $stmt->get_result();
-
-                            if ($studentsResult->num_rows > 0): ?>
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Name</th>
-                                                <th>Form/Class</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php while ($student = $studentsResult->fetch_assoc()): ?>
-                                                <tr>
-                                                    <td><?php echo $student['student_name']; ?></td>
-                                                    <td><?php echo $student['form'] . '/' . $student['class']; ?></td>
-                                                    <td>
-                                                        <a href="../teacher/view_student_details.php?id=<?php echo $student['studentid']; ?>" class="btn btn-primary btn-sm">
-                                                            <i class="fa fa-user"></i> View Details
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            <?php endwhile; ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="text-center mt-3">
-                                    <a href="../teacher/view_all_students.php" class="btn btn-sm btn-default">View All Students</a>
-                                </div>
-                            <?php else: ?>
-                                <div class="alert alert-info">No students assigned to your halaqah yet.</div>
-                            <?php endif;
-                            $conn->close();
+                            $adminResult = $stmt->get_result();
+                            if ($adminResult && $adminResult->num_rows > 0) {
+                                $adminData = $adminResult->fetch_assoc();
+                            }
+                            $stmt->close();
+                            
+                            if (isset($adminData) && !empty($adminData)):
                             ?>
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-user-shield text-danger"></i>Admin ID
+                                </div>
+                                <div class="info-value">
+                                    <code class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($adminData['adminid']); ?></code>
+                                </div>
+                            </div>
+                            <!-- Add more admin-specific fields as needed -->
+                            <?php endif; ?>
+                            <?php endif; ?>
+                            
+                            <div class="info-row">
+                                <div class="info-label">
+                                    <i class="fas fa-key text-secondary"></i>Last Password Update
+                                </div>
+                                <div class="info-value">
+                                    <?php echo isset($userData['passwordupdatedat']) ? date('F j, Y', strtotime($userData['passwordupdatedat'])) : 'Never updated'; ?>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 </div>
+
+<script>
+    $(document).ready(function() {
+        console.log('Profile page loaded successfully');
+        
+        // Ensure Edit Profile button works properly
+        $('.edit-profile-btn').on('click', function(e) {
+            window.location.href = 'edit_profile.php';
+        });
+    });
+</script>
 
 <?php include '../include/footer.php'; ?>

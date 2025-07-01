@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Manage Student";
-$breadcrumb = "Pages / Manage Student";
+$breadcrumb = "Pages / <a href='../teacher/manage_student.php' class='no-link-style'>Manage Student</a>";
 include '../include/header.php';
 
 // Assuming the teacher's halaqah ID is stored in the session
@@ -43,8 +43,28 @@ while ($row = $class_result->fetch_assoc()) {
 }
 $stmt->close();
 
+// Get student registration data by month
+$month_stmt = $conn->prepare("
+    SELECT 
+        MONTH(users.createdat) as month, 
+        COUNT(*) as count 
+    FROM student 
+    JOIN users ON student.userid = users.userid
+    WHERE student.halaqahid = ? AND YEAR(users.createdat) = YEAR(CURRENT_DATE())
+    GROUP BY MONTH(users.createdat)
+    ORDER BY month
+");
+$month_stmt->bind_param("s", $teacher_halaqah_id);
+$month_stmt->execute();
+$month_result = $month_stmt->get_result();
+
+$months_data = array_fill(1, 12, 0); // Initialize all months with 0
+while ($row = $month_result->fetch_assoc()) {
+    $months_data[$row['month']] = $row['count'];
+}
+$month_stmt->close();
+
 // Fetch student data from the database for the teacher's halaqah
-// Note: Added users.userid to the SELECT statement
 $stmt = $conn->prepare("
     SELECT 
         student.studentid, 
@@ -79,7 +99,7 @@ $result = $stmt->get_result();
         <div class="page-header">
             <h4 class="page-title"><?php echo $pageTitle; ?></h4>
         </div>
-        
+
         <!-- Dashboard Cards - 4 Card Layout -->
         <div class="row mb-4">
             <!-- Halaqah Name Card -->
@@ -102,7 +122,7 @@ $result = $stmt->get_result();
                     </div>
                 </div>
             </div>
-            
+
             <!-- Form Card -->
             <div class="col-md-3">
                 <div class="card card-stats card-round">
@@ -159,9 +179,9 @@ $result = $stmt->get_result();
                                 <div class="numbers">
                                     <p class="card-category">Class Distribution</p>
                                     <div class="small" style="max-height: 50px; overflow-y: auto;">
-                                        <?php 
+                                        <?php
                                         $top_classes = array_slice($class_data, 0, 3, true);
-                                        foreach ($top_classes as $class => $count): 
+                                        foreach ($top_classes as $class => $count):
                                         ?>
                                             <div class="d-flex justify-content-between">
                                                 <span><?php echo ucwords($class); ?>:</span>
@@ -192,25 +212,22 @@ $result = $stmt->get_result();
                     </div>
                 </div>
             </div>
-            
-            <!-- Right Chart Card (Empty) -->
+
+            <!-- Student Registration Timeline Chart -->
             <div class="col-md-6">
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title">Chart Area 2</div>
+                        <div class="card-title">Student Registration Timeline (<?= date('Y') ?>)</div>
                     </div>
                     <div class="card-body">
-                        <div class="chart-container" style="height: 240px; display: flex; align-items: center; justify-content: center;">
-                            <div class="text-center text-muted">
-                                <i class="fas fa-chart-pie fa-3x mb-3"></i>
-                                <p>Chart area ready for future content</p>
-                            </div>
+                        <div class="chart-container" style="height: 240px;">
+                            <canvas id="registrationTimelineChart"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        
+
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
@@ -245,7 +262,7 @@ $result = $stmt->get_result();
                                                     <a href="../student/view_user.php?id=<?php echo $row['studentid']; ?>&role=student" class="btn btn-link btn-info btn-lg" data-bs-toggle="tooltip" title="View">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
-                                                    <a href="edit_student.php?id=<?php echo $row['studentid']; ?>" class="btn btn-link btn-primary btn-lg" data-bs-toggle="tooltip" title="Edit">
+                                                    <a href="edit_student.php?id=<?php echo $row['studentid']; ?>" class="btn btn-link btn-lg" style="color: #28a745; font-weight: bold;" data-bs-toggle="tooltip" title="Edit">
                                                         <i class="fa fa-edit"></i>
                                                     </a>
                                                     <button type="button" data-studentid="<?php echo $row['studentid']; ?>" data-bs-toggle="tooltip" title="Remove" class="btn btn-link btn-danger remove-student">
@@ -289,21 +306,21 @@ $result = $stmt->get_result();
                 });
             }
         });
-        
+
         // Class distribution pie chart
         var classCtx = document.getElementById('classDistributionChart').getContext('2d');
         var classLabels = <?php echo json_encode(array_keys($class_data)); ?>;
         var classCounts = <?php echo json_encode(array_values($class_data)); ?>;
-        
+
         // Custom color palette
         var colorPalette = [
-            '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', 
+            '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b',
             '#6f42c1', '#5a5c69', '#76a5af', '#2c9faf', '#cc5b22',
             '#a3c2e3', '#6ed8c2', '#9ce0f5', '#ffe8a3', '#f8c0bc'
         ];
-        
+
         var backgroundColors = classLabels.map((_, i) => colorPalette[i % colorPalette.length]);
-        
+
         var classChart = new Chart(classCtx, {
             type: 'pie',
             data: {
@@ -343,6 +360,56 @@ $result = $stmt->get_result();
                                 var total = context.dataset.data.reduce((a, b) => a + b, 0);
                                 var percentage = Math.round((value / total) * 100);
                                 return label + ': ' + value + ' students (' + percentage + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Student Registration Timeline chart
+        var registrationCtx = document.getElementById('registrationTimelineChart').getContext('2d');
+        var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var registrationData = <?= json_encode(array_values($months_data)) ?>;
+
+        var registrationChart = new Chart(registrationCtx, {
+            type: 'line',
+            data: {
+                labels: monthNames,
+                datasets: [{
+                    label: 'New Students',
+                    data: registrationData,
+                    fill: true,
+                    backgroundColor: 'rgba(78, 115, 223, 0.1)',
+                    borderColor: '#4e73df',
+                    tension: 0.3,
+                    pointBackgroundColor: '#4e73df',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyColor: "#858796",
+                        titleColor: '#6e707e',
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + ' new students registered';
                             }
                         }
                     }

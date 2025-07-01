@@ -100,7 +100,9 @@ CREATE TABLE document (
   userid VARCHAR(20) NOT NULL,
   name VARCHAR(255) NOT NULL,
   path VARCHAR(255) NOT NULL,
-  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  visibility VARCHAR(20) DEFAULT 'private',
+  shared_with TEXT DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Table: zoom_meetings --
@@ -185,27 +187,45 @@ CREATE TABLE `vle_assessment_submissions` (
   FOREIGN KEY (`studentid`) REFERENCES `student` (`studentid`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Table: vle_notifications (New table for sending notifications)
-CREATE TABLE `vle_notifications` (
-  `notificationid` VARCHAR(50) NOT NULL,
-  `userid` VARCHAR(50) NOT NULL,  
-  `message` TEXT NOT NULL,  
-  `is_read` BOOLEAN DEFAULT FALSE,
-  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`notificationid`),
-  FOREIGN KEY (`userid`) REFERENCES `users` (`userid`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Main feedback table
+CREATE TABLE feedback (
+    feedback_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,  -- From existing users table
+    subject VARCHAR(100) NOT NULL,
+    message TEXT NOT NULL,
+    rating INT CHECK (rating BETWEEN 1 AND 5),  -- Optional 1-5 star rating
+    feedback_type ENUM('general', 'feature_request', 'bug_report', 'curriculum', 'teacher') NOT NULL,
+    status ENUM('pending', 'in_review', 'resolved', 'rejected') NOT NULL DEFAULT 'pending',
+    is_anonymous BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(userid) ON DELETE CASCADE
+);
 
+-- Table for admin responses
+CREATE TABLE feedback_responses (
+    response_id INT AUTO_INCREMENT PRIMARY KEY,
+    feedback_id INT NOT NULL,
+    admin_id VARCHAR(50) NOT NULL,
+    response TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (feedback_id) REFERENCES feedback(feedback_id) ON DELETE CASCADE,
+    FOREIGN KEY (admin_id) REFERENCES users(userid) ON DELETE CASCADE
+);
 
--- Table: notifications (Generalized Notification System)
-CREATE TABLE `notifications` (
-  `notificationid` VARCHAR(50) NOT NULL,
-  `userid` VARCHAR(50) NOT NULL,  -- Can be any user (student, teacher, parent, admin)
-  `type` ENUM('assessment', 'tasmik', 'feedback', 'announcement', 'system') NOT NULL,  
-  `referenceid` VARCHAR(50) DEFAULT NULL,  -- Links to assessmentid, tasmikid, etc.
-  `message` TEXT NOT NULL,  
-  `is_read` BOOLEAN DEFAULT FALSE,  
-  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
-  PRIMARY KEY (`notificationid`),
-  FOREIGN KEY (`userid`) REFERENCES `users` (`userid`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Table for add recorded session (mockup)
+CREATE TABLE recorded_sessions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    tags VARCHAR(255),
+    duration VARCHAR(10),
+    thumbnail_type VARCHAR(50) DEFAULT 'icon', -- 'icon' or 'image'
+    thumbnail_url VARCHAR(255),
+    thumbnail_icon VARCHAR(50) DEFAULT 'fas fa-book-open',
+    teacher_name VARCHAR(100),
+    teacher_avatar VARCHAR(255),
+    date_recorded DATE,
+    video_url VARCHAR(255), -- This would store the path to the actual video file
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

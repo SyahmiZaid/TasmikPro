@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Make Announcement";
-$breadcrumb = "Pages / Announcement / Add Announcement";
+$breadcrumb = "Pages / <a href='../announcement/announcement.php' class='no-link-style'>Announcement</a> / <a href='../announcement/add_announcement.php' class='no-link-style'>Add Announcement</a>";
 include '../include/header.php';
 
 // Check if the user is logged in
@@ -19,45 +19,107 @@ if ($role != 'admin' && $role != 'teacher') {
     exit();
 }
 
-// Handle form submission for making announcements
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $title = trim($_POST['title']);
-    $message = trim($_POST['message']);
-    $created_at = date("Y-m-d H:i:s");
-
-    // Generate unique announcement ID
-    $announcement_prefix = "ANN";
-    $stmt = $conn->prepare("SELECT MAX(CAST(SUBSTRING(announcementid, 4) AS UNSIGNED)) AS max_id FROM announcement");
-    $stmt->execute();
-    $stmt->bind_result($max_id);
-    $stmt->fetch();
-    $stmt->close();
-    $new_id = $max_id + 1;
-    $announcement_id = $announcement_prefix . str_pad($new_id, 3, '0', STR_PAD_LEFT);
-
-    // Ensure teachers can only select "Students" and "Parents"
-    if ($role == 'teacher') {
-        $target_audience = array_intersect($_POST['target_audience'], ['Students', 'Parents']);
-    } else {
-        $target_audience = $_POST['target_audience'];
-    }
-
-    $target_audience = implode(', ', $target_audience); // Combine selected values into a string
-
-    // Insert the announcement into the database
-    $stmt = $conn->prepare("INSERT INTO announcement (announcementid, title, message, created_at, target_audience, userid) VALUES (?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("ssssss", $announcement_id, $title, $message, $created_at, $target_audience, $userid);
-
-    if ($stmt->execute()) {
-        $success_message = "Announcement created successfully.";
-        header("refresh:1;url=announcement.php");
-    } else {
-        $error_message = "Error: " . $stmt->error;
-    }
-
-    $stmt->close();
-}
+// We'll handle form submission via AJAX, so we don't need server-side processing here
 ?>
+
+<!-- Include SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Client-side validation and AJAX submission script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('announcement-form');
+    
+    if (form) {
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+            
+            const title = document.getElementById('title').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const checkboxes = document.querySelectorAll('input[name="target_audience[]"]:checked');
+            
+            // Validate form fields
+            if (title === '') {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Please enter an announcement title',
+                    icon: 'error',
+                    confirmButtonColor: '#3085d6'
+                });
+                return false;
+            }
+            
+            if (message === '') {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Please enter an announcement message',
+                    icon: 'error',
+                    confirmButtonColor: '#3085d6'
+                });
+                return false;
+            }
+            
+            if (checkboxes.length === 0) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Please select at least one target audience',
+                    icon: 'error',
+                    confirmButtonColor: '#3085d6'
+                });
+                return false;
+            }
+            
+            // Show loading state
+            Swal.fire({
+                title: 'Creating announcement...',
+                text: 'Please wait',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            // Get form data and submit via AJAX
+            const formData = new FormData(form);
+            
+            fetch('add_announcement_ajax.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: data.message,
+                        icon: 'success',
+                        confirmButtonColor: '#3085d6'
+                    }).then(() => {
+                        window.location.href = 'announcement.php';
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: data.message,
+                        icon: 'error',
+                        confirmButtonColor: '#3085d6'
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'An unexpected error occurred',
+                    icon: 'error',
+                    confirmButtonColor: '#3085d6'
+                });
+            });
+        });
+    }
+});
+</script>
 
 <div class="container">
     <div class="page-inner">
@@ -72,24 +134,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <h4 class="card-title">Announcement Form</h4>
                     </div>
                     <div class="card-body">
-                        <?php if (!empty($error_message)): ?>
-                            <div class="alert alert-danger" role="alert">
-                                <?php echo $error_message; ?>
-                            </div>
-                        <?php elseif (!empty($success_message)): ?>
-                            <div class="alert alert-success" role="alert">
-                                <?php echo $success_message; ?>
-                                <meta http-equiv="refresh" content="1;url=announcement.php">
-                            </div>
-                        <?php endif; ?>
-                        <form action="add_announcement.php" method="POST">
+                        <form action="add_announcement.php" method="POST" id="announcement-form">
                             <div class="form-group">
                                 <label for="title">Title:</label>
-                                <input type="text" class="form-control" id="title" name="title" required>
+                                <input type="text" class="form-control" id="title" name="title">
                             </div>
                             <div class="form-group">
                                 <label for="message">Message:</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                <textarea class="form-control" id="message" name="message" rows="5"></textarea>
                             </div>
                             <div class="form-group">
                                 <label for="target_audience">Target Audience:</label>
@@ -125,7 +177,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </div>
 
 <?php include '../include/footer.php'; ?>
-
-<?php
-$conn->close();
-?>

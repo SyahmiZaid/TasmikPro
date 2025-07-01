@@ -70,15 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     // For the main profile update form
     else if (isset($_POST['firstname'])) {
-        // Get form data
         $firstname = trim($_POST['firstname']);
         $lastname = trim($_POST['lastname']);
         $email = trim($_POST['email']);
-
-        // Optional: Handle password change
-        $currentPassword = $_POST['current_password'] ?? '';
-        $newPassword = $_POST['new_password'] ?? '';
-        $confirmPassword = $_POST['confirm_password'] ?? '';
 
         // Begin transaction
         $conn->begin_transaction();
@@ -87,32 +81,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $conn->prepare("UPDATE users SET firstname = ?, lastname = ?, email = ? WHERE userid = ?");
             $stmt->bind_param("ssss", $firstname, $lastname, $email, $userid);
             $stmt->execute();
-
-            // Handle password change if requested
-            if (!empty($currentPassword) && !empty($newPassword) && !empty($confirmPassword)) {
-                // Verify current password
-                $stmt = $conn->prepare("SELECT password FROM users WHERE userid = ?");
-                $stmt->bind_param("s", $userid);
-                $stmt->execute();
-                $result = $stmt->get_result();
-                $user = $result->fetch_assoc();
-
-                if (password_verify($currentPassword, $user['password'])) {
-                    if ($newPassword === $confirmPassword) {
-                        // Hash the new password
-                        $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
-
-                        // Update password
-                        $stmt = $conn->prepare("UPDATE users SET password = ? WHERE userid = ?");
-                        $stmt->bind_param("ss", $hashedPassword, $userid);
-                        $stmt->execute();
-                    } else {
-                        throw new Exception("New passwords do not match");
-                    }
-                } else {
-                    throw new Exception("Current password is incorrect");
-                }
-            }
 
             // Handle role-specific updates
             switch ($role) {
@@ -205,10 +173,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Fetch current user data
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
 // Get user base information
 $stmt = $conn->prepare("SELECT u.userid, u.email, u.role, u.firstname, u.lastname, u.profile_image 
                        FROM users u WHERE u.userid = ?");
@@ -246,12 +210,320 @@ switch ($role) {
 }
 ?>
 
+<style>
+    /* Clean Profile Page Styles */
+    .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    /* Profile Cards */
+    .profile-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .profile-header {
+        /* Green gradient */
+        background: linear-gradient(135deg, rgb(44, 173, 50) 0%, rgb(11, 58, 14) 100%);
+        padding: 2.5rem 1.5rem 2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .avatar-container {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+    }
+
+    .avatar-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .avatar-icon {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .profile-name {
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .member-since {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .edit-profile-btn, .save-changes-btn, .back-btn {
+        /* Green button */
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        position: relative;
+        z-index: 5;
+        transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .edit-profile-btn:hover, .save-changes-btn:hover {
+        background: #388e3c;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .back-btn {
+        background: #f8f9fa;
+        color: #212529;
+        border: 1px solid #ddd;
+    }
+    
+    .back-btn:hover {
+        background: #e9ecef;
+        color: #212529;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Info Cards */
+    .info-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        /* Green gradient for headers */
+        background: linear-gradient(135deg, rgb(44, 173, 50) 0%, rgb(11, 58, 14) 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .card-header i {
+        margin-right: 12px;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .info-row:hover {
+        background-color: rgba(76, 175, 80, 0.05);
+        /* Light green background on hover */
+        transform: translateX(5px);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        color: #212529;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    /* Icon colors */
+    .text-primary {
+        color: #2196f3 !important;
+    }
+
+    .text-success {
+        color: #4caf50 !important;
+    }
+
+    .text-warning {
+        color: #ff9800 !important;
+    }
+
+    .text-danger {
+        color: #f44336 !important;
+    }
+
+    .text-info {
+        color: #00bcd4 !important;
+    }
+
+    .text-secondary {
+        color: #757575 !important;
+    }
+
+    .text-purple {
+        color: #9c27b0 !important;
+    }
+
+    .text-orange {
+        color: #ff5722 !important;
+    }
+
+    /* Badges and pills */
+    .badge-pill {
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        transition: transform 0.2s ease;
+    }
+
+    .badge-pill:hover {
+        transform: scale(1.05);
+    }
+
+    .badge-success {
+        background: #4caf50;
+        /* Standard green */
+        color: white;
+    }
+
+    .badge-info {
+        background: #00acc1;
+        /* Complementary teal color */
+        color: white;
+    }
+
+    /* Action buttons */
+    .btn-primary {
+        background: #2e7d32;
+        /* Dark green */
+        color: white;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background: #1b5e20;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-success {
+        background: #4caf50;
+        /* Standard green */
+        color: white;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background: #388e3c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        padding: 0.65rem 1rem;
+        border: 1px solid #e1e1e1;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-control:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+    }
+
+    .input-group-text {
+        cursor: pointer;
+        background-color: #f8f9fa;
+        border-radius: 0 8px 8px 0;
+        transition: background-color 0.2s ease;
+    }
+    
+    .input-group-text:hover {
+        background-color: #e9ecef;
+    }
+    
+    .selectgroup-button {
+        border: 1px solid #e1e1e1;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    
+    .selectgroup-input:checked + .selectgroup-button {
+        background-color: #4caf50;
+        color: white;
+        border-color: #388e3c;
+    }
+    
+    .selectgroup-button:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .selectgroup-input:checked + .selectgroup-button:hover {
+        background-color: #388e3c;
+    }
+</style>
+
 <div class="container">
     <div class="page-inner">
         <div class="page-header">
             <h4 class="page-title"><?php echo $pageTitle; ?></h4>
         </div>
-
+        
         <?php if (!empty($message)): ?>
             <div class="alert <?php echo $alertClass; ?> alert-dismissible fade show" role="alert">
                 <?php echo $message; ?>
@@ -261,188 +533,205 @@ switch ($role) {
             </div>
         <?php endif; ?>
 
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card card-profile">
-                    <div class="card-header" style="background-image: url('../assets/img/profilebg.jpg')">
-                        <div class="profile-picture">
-                            <div class="avatar avatar-xl">
-                                <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
-                                    <img src="<?php echo $user['profile_image']; ?>" alt="Profile Picture" class="avatar-img rounded-circle">
-                                <?php else: ?>
-                                    <div class="avatar-img rounded-circle bg-primary d-flex align-items-center justify-content-center">
-                                        <i class="fas fa-user-circle text-white fa-3x"></i>
-                                    </div>
-                                <?php endif; ?>
+        <!-- Profile content -->
+        <div class="profile-container mt-4">
+            <div class="row">
+                <!-- Left column -->
+                <div class="col-lg-4 col-md-5">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="avatar-container">
+                                <div class="avatar-circle" id="avatar-preview">
+                                    <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+                                        <img src="<?php echo $user['profile_image']; ?>" alt="Profile Picture" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                                    <?php else: ?>
+                                        <i class="fas fa-user avatar-icon"></i>
+                                    <?php endif; ?>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="card-body text-center">
-                        <div class="view-profile-photo mt-3">
+                            <div class="profile-name">
+                                <?php echo $user['firstname'] . ' ' . $user['lastname']; ?>
+                            </div>
+                            <div class="profile-badge">
+                                <i class="fas fa-<?php echo $role === 'student' ? 'graduation-cap' : ($role === 'teacher' ? 'chalkboard-teacher' : 'user'); ?>"></i>
+                                <?php echo ucfirst($role); ?>
+                            </div>
+                            <div class="member-since">
+                                <i class="fas fa-calendar-alt"></i>
+                                Member since January 2025
+                            </div>
+                            
                             <form id="profile-image-form" enctype="multipart/form-data" method="POST">
                                 <input type="file" name="profile_image" id="profile-image-input" class="d-none" accept="image/*">
-                                <button type="button" id="change-photo-btn" class="btn btn-primary btn-rounded btn-sm">
-                                    <i class="fa fa-camera mr-1"></i> Change Photo
+                                <button type="button" id="change-photo-btn" class="edit-profile-btn">
+                                    <i class="fa fa-camera"></i> Change Photo
                                 </button>
-                                <button type="submit" id="save-photo-btn" class="btn btn-success btn-rounded btn-sm mt-2 d-none">
-                                    <i class="fa fa-save mr-1"></i> Save Photo
+                                <button type="submit" id="save-photo-btn" class="edit-profile-btn mt-2 d-none">
+                                    <i class="fa fa-save"></i> Save Photo
                                 </button>
                             </form>
                         </div>
-                        <div class="user-profile mt-3">
-                            <div class="name"><?php echo $user['firstname'] . ' ' . $user['lastname']; ?></div>
-                            <div class="job"><?php echo ucfirst($user['role']); ?></div>
+                    </div>
+
+                    <!-- Password Update Card -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-lock"></i>Password Update
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="form-group">
+                                    <label for="current_password">Current Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="current_password" name="current_password" required>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text toggle-password" data-target="current_password">
+                                                <i class="fa fa-eye-slash"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new_password">New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="new_password" name="new_password" required>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text toggle-password" data-target="new_password">
+                                                <i class="fa fa-eye-slash"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm_password">Confirm New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text toggle-password" data-target="confirm_password">
+                                                <i class="fa fa-eye-slash"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" name="update_password" class="btn btn-primary">
+                                    <i class="fa fa-lock mr-1"></i> Update Password
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
 
-                <!-- Password Update Section -->
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title">Password Update</h4>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label for="current_password">Current Password</label>
-                                        <div class="input-group">
-                                            <input type="password" class="form-control" id="current_password" name="current_password" required>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text toggle-password" data-target="current_password">
-                                                    <i class="fa fa-eye-slash"></i>
-                                                </span>
+                <!-- Right column -->
+                <div class="col-lg-8 col-md-7">
+                    <!-- Profile Information Card -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-edit"></i>Profile Information
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="info-row">
+                                            <div class="info-label">
+                                                <i class="fas fa-user text-success"></i>First Name
+                                            </div>
+                                            <div class="info-value w-100">
+                                                <input type="text" class="form-control" id="firstname" name="firstname" value="<?php echo $user['firstname']; ?>" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-row">
+                                            <div class="info-label">
+                                                <i class="fas fa-user text-success"></i>Last Name
+                                            </div>
+                                            <div class="info-value w-100">
+                                                <input type="text" class="form-control" id="lastname" name="lastname" value="<?php echo $user['lastname']; ?>" required>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label for="new_password">New Password</label>
-                                        <div class="input-group">
-                                            <input type="password" class="form-control" id="new_password" name="new_password" required>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text toggle-password" data-target="new_password">
-                                                    <i class="fa fa-eye-slash"></i>
-                                                </span>
+
+                                <div class="info-row">
+                                    <div class="info-label">
+                                        <i class="fas fa-envelope text-primary"></i>Email Address
+                                    </div>
+                                    <div class="info-value w-100">
+                                        <input type="email" class="form-control" id="email" name="email" value="<?php echo $user['email']; ?>" required>
+                                    </div>
+                                </div>
+
+                                <?php if ($role === 'parent'): ?>
+                                    <div class="info-row">
+                                        <div class="info-label">
+                                            <i class="fas fa-phone text-info"></i>Contact Number
+                                        </div>
+                                        <div class="info-value w-100">
+                                            <input type="text" class="form-control" id="contact" name="contact" value="<?php echo $roleSpecificData['contact'] ?? ''; ?>">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($role === 'student'): ?>
+                                    <div class="info-row">
+                                        <div class="info-label">
+                                            <i class="fas fa-id-card text-info"></i>IC Number
+                                        </div>
+                                        <div class="info-value w-100">
+                                            <input type="text" class="form-control" id="ic" name="ic" value="<?php echo $roleSpecificData['ic'] ?? ''; ?>">
+                                        </div>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="info-label">
+                                            <i class="fas fa-venus-mars text-secondary"></i>Gender
+                                        </div>
+                                        <div class="info-value w-100">
+                                            <div class="selectgroup selectgroup-pills">
+                                                <label class="selectgroup-item">
+                                                    <input type="radio" name="gender" value="male" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'male') ? 'checked' : ''; ?>>
+                                                    <span class="selectgroup-button">Male</span>
+                                                </label>
+                                                <label class="selectgroup-item">
+                                                    <input type="radio" name="gender" value="female" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'female') ? 'checked' : ''; ?>>
+                                                    <span class="selectgroup-button">Female</span>
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label for="confirm_password">Confirm New Password</label>
-                                        <div class="input-group">
-                                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text toggle-password" data-target="confirm_password">
-                                                    <i class="fa fa-eye-slash"></i>
-                                                </span>
+                                <?php endif; ?>
+
+                                <?php if ($role === 'teacher'): ?>
+                                    <div class="info-row">
+                                        <div class="info-label">
+                                            <i class="fas fa-venus-mars text-secondary"></i>Gender
+                                        </div>
+                                        <div class="info-value w-100">
+                                            <div class="selectgroup selectgroup-pills">
+                                                <label class="selectgroup-item">
+                                                    <input type="radio" name="gender" value="male" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'male') ? 'checked' : ''; ?>>
+                                                    <span class="selectgroup-button">Male</span>
+                                                </label>
+                                                <label class="selectgroup-item">
+                                                    <input type="radio" name="gender" value="female" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'female') ? 'checked' : ''; ?>>
+                                                    <span class="selectgroup-button">Female</span>
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <button type="submit" name="update_password" class="btn btn-primary" style="margin-left: 10px; width: auto;">
-                                        <i class="fa fa-lock mr-1"></i> Update Password
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+                                <?php endif; ?>
 
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title">Profile Information</h4>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="firstname">First Name</label>
-                                        <input type="text" class="form-control" id="firstname" name="firstname" value="<?php echo $user['firstname']; ?>" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="lastname">Last Name</label>
-                                        <input type="text" class="form-control" id="lastname" name="lastname" value="<?php echo $user['lastname']; ?>" required>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Email Address</label>
-                                <input type="email" class="form-control" id="email" name="email" value="<?php echo $user['email']; ?>" required>
-                            </div>
-
-                            <?php if ($role === 'parent'): ?>
-                                <div class="form-group">
-                                    <label for="contact">Contact Number</label>
-                                    <input type="text" class="form-control" id="contact" name="contact" value="<?php echo $roleSpecificData['contact'] ?? ''; ?>">
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ($role === 'student'): ?>
-                                <div class="form-group">
-                                    <label for="ic">IC Number</label>
-                                    <input type="text" class="form-control" id="ic" name="ic" value="<?php echo $roleSpecificData['ic'] ?? ''; ?>">
-                                </div>
-                                <div class="form-group">
-                                    <label>Gender</label>
-                                    <div class="selectgroup selectgroup-pills">
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="male" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'male') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Male</span>
-                                        </label>
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="female" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'female') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Female</span>
-                                        </label>
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="other" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'other') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Other</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ($role === 'teacher'): ?>
-                                <div class="form-group">
-                                    <label>Gender</label>
-                                    <div class="selectgroup selectgroup-pills">
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="male" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'male') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Male</span>
-                                        </label>
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="female" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'female') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Female</span>
-                                        </label>
-                                        <label class="selectgroup-item">
-                                            <input type="radio" name="gender" value="other" class="selectgroup-input" <?php echo (isset($roleSpecificData['gender']) && $roleSpecificData['gender'] === 'other') ? 'checked' : ''; ?>>
-                                            <span class="selectgroup-button">Other</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            <?php endif; ?>
-
-                            <div class="form-group mb-0">
-                                <div class="d-flex justify-content-between">
-                                    <a href="view_profile.php" class="btn btn-default">
-                                        <i class="fa fa-arrow-left mr-1"></i> Back to Profile
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <a href="view_profile.php" class="back-btn">
+                                        <i class="fa fa-arrow-left"></i> Back to Profile
                                     </a>
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="fa fa-save mr-1"></i> Save Changes
+                                    <button type="submit" class="save-changes-btn">
+                                        <i class="fa fa-save"></i> Save Changes
                                     </button>
                                 </div>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -456,8 +745,7 @@ switch ($role) {
         const profileImageInput = document.getElementById('profile-image-input');
         const changePhotoBtn = document.getElementById('change-photo-btn');
         const savePhotoBtn = document.getElementById('save-photo-btn');
-        const profileImageForm = document.getElementById('profile-image-form');
-        const avatarImg = document.querySelector('.avatar-img');
+        const avatarPreview = document.getElementById('avatar-preview');
 
         changePhotoBtn.addEventListener('click', function() {
             profileImageInput.click();
@@ -469,18 +757,20 @@ switch ($role) {
                 const reader = new FileReader();
 
                 reader.onload = function(e) {
-                    // If there's an avatar image element, update it
-                    if (avatarImg.tagName === 'IMG') {
-                        avatarImg.src = e.target.result;
-                    } else {
-                        // Create new image element if it doesn't exist
-                        const newImg = document.createElement('img');
-                        newImg.src = e.target.result;
-                        newImg.alt = 'Profile Picture';
-                        newImg.className = 'avatar-img rounded-circle';
-                        avatarImg.parentNode.replaceChild(newImg, avatarImg);
-                    }
-
+                    // Clear avatar preview
+                    avatarPreview.innerHTML = '';
+                    
+                    // Create image element
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Profile Picture';
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.borderRadius = '50%';
+                    img.style.objectFit = 'cover';
+                    
+                    // Add to preview
+                    avatarPreview.appendChild(img);
                     savePhotoBtn.classList.remove('d-none');
                 };
 
@@ -510,14 +800,15 @@ switch ($role) {
         });
 
         // Form validation
-        const mainForm = document.querySelector('.card-body form');
+        const mainForm = document.querySelector('.info-card form');
+        const passwordForm = document.querySelector('.info-card:nth-of-type(2) form');
 
-        if (mainForm) {
-            mainForm.addEventListener('submit', function(event) {
+        if (passwordForm) {
+            passwordForm.addEventListener('submit', function(event) {
                 const newPassword = document.getElementById('new_password')?.value || '';
                 const confirmPassword = document.getElementById('confirm_password')?.value || '';
 
-                if (newPassword && newPassword !== confirmPassword) {
+                if (newPassword !== confirmPassword) {
                     event.preventDefault();
                     alert('New passwords do not match!');
                 }

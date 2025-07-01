@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Manage Halaqah";
-$breadcrumb = "Pages / Manage Halaqah";
+$breadcrumb = "Pages / <a href='../admin/manage_halaqah.php' class='no-link-style'>Manage Halaqah</a>";
 include '../include/header.php';
 require_once '../database/db_connection.php';
 
@@ -50,12 +50,12 @@ $result = $stmt->get_result();
                                             <td><?php echo ucwords(htmlspecialchars($row['halaqah_name'])); ?></td>
                                             <td>
                                                 <div class="form-button-action">
-                                                    <a href="edit_halaqah.php?id=<?php echo $row['halaqahid']; ?>" class="btn btn-link btn-primary btn-lg" data-bs-toggle="tooltip" title="Edit">
+                                                    <a href="edit_halaqah.php?id=<?php echo $row['halaqahid']; ?>" class="action-icon text-primary mx-3" data-toggle="tooltip" title="Edit">
                                                         <i class="fa fa-edit"></i>
                                                     </a>
-                                                    <button type="button" data-bs-toggle="tooltip" title="Remove" class="btn btn-link btn-danger remove-halaqah">
+                                                    <a href="javascript:void(0);" class="action-icon text-danger mx-3 remove-halaqah" data-toggle="tooltip" title="Remove">
                                                         <i class="fa fa-times"></i>
-                                                    </button>
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -80,6 +80,9 @@ $result = $stmt->get_result();
             "ordering": true,
             "info": true
         });
+
+        // Initialize tooltips
+        $('[data-toggle="tooltip"]').tooltip();
 
         // Handle remove halaqah button click
         $('.remove-halaqah').click(function() {

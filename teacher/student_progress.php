@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Student Tasmik Progress";
-$breadcrumb = "Pages / Student Tasmik Progress";
+$breadcrumb = "Pages / <a href='../teacher/student_progress.php' class='no-link-style'>Student Tasmik Progress</a>";
 include '../include/header.php';
 
 // Database connection
@@ -527,12 +527,17 @@ usort($students, function ($a, $b) {
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title">Recent Tasmik Sessions</div>
-                            <div class="card-category">Last 7 tasmik sessions across all students</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="card-title">Recent Tasmik Sessions</div>
+                                    <div class="card-category">Last 7 tasmik sessions across all students</div>
+                                </div>
+                                <div id="recentTasmikSearch"></div>
+                            </div>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover">
+                                <table class="table table-hover" id="recentTasmikTable">
                                     <thead>
                                         <tr>
                                             <th>Student</th>
@@ -785,19 +790,14 @@ usort($students, function ($a, $b) {
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center flex-nowrap">
                                     <h4 class="card-title mb-0 mr-3 text-nowrap">Student Progress</h4>
-                                    <div class="input-group" style="width: auto; min-width: 200px;">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text bg-transparent border-right-0">
-                                                <i class="fa fa-search"></i>
-                                            </span>
-                                        </div>
-                                        <input type="text" id="studentSearch" class="form-control border-left-0" placeholder="Search student...">
-                                    </div>
                                 </div>
-                                <a href="print_progress_report.php?halaqah=<?= $halaqahId ?>"
-                                    class="btn btn-primary btn-round print-button ml-3" target="_blank">
-                                    <i class="fas fa-print mr-2" style="margin-right: 5px;"></i>Print Report
-                                </a>
+                                <div class="d-flex align-items-center">
+                                    <div id="studentTableSearch"></div>
+                                    <a href="print_progress_report.php?halaqah=<?= $halaqahId ?>"
+                                        class="btn btn-primary btn-round print-button ml-3" target="_blank">
+                                        <i class="fas fa-print mr-2" style="margin-right: 5px;"></i>Report
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <div class="card-body">
@@ -879,12 +879,12 @@ usort($students, function ($a, $b) {
                                                         <i class="fas fa-book-open text-muted mr-1" style="margin-right: 5px;"></i> <?= $student['progress']['total_pages'] ?>
                                                     </div>
                                                 </td>
-                                                <td class="text-center">
-                                                    <a href="detail_progress.php?id=<?= htmlspecialchars($student['studentid']) ?>"
+                                                <<td class="text-center">
+                                                    <a href="../student/tasmik_progress.php?studentid=<?= htmlspecialchars($student['studentid']) ?>"
                                                         class="btn btn-primary btn-round btn-sm" data-toggle="tooltip" title="View Details">
                                                         <i class="fa fa-external-link-alt mr-1" style="margin-right: 5px;"></i> View Details
                                                     </a>
-                                                </td>
+                                                    </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     </tbody>
@@ -1279,6 +1279,75 @@ function getGenderColor($gender)
         background-color: #6c757d !important;
         color: #fff;
     }
+
+    /* DataTables styling */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        margin-bottom: 15px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        border-radius: 30px;
+        padding-left: 15px;
+        padding-right: 15px;
+        margin-left: 10px;
+        height: 34px;
+    }
+
+    .dataTables_wrapper .dataTables_length select {
+        border-radius: 4px;
+        height: 34px;
+        min-width: 60px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        border-radius: 30px;
+        padding: 0.3em 1em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: #1572E8;
+        color: white !important;
+        border: none;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+        background: #1269d3 !important;
+        color: white !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.85em;
+    }
+
+    /* Custom styling for student table search */
+    #studentTableSearch .dataTables_filter {
+        margin-bottom: 0;
+        margin-right: 10px;
+    }
+
+    #studentTableSearch .dataTables_filter label {
+        margin-bottom: 0;
+        font-weight: normal;
+    }
+
+    #studentTableSearch .dataTables_filter input {
+        width: 200px;
+        height: 36px;
+        border-radius: 18px;
+    }
+
+    /* Make search label appear inline with the input box */
+    .dataTables_filter label {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    /* Add proper spacing between label text and input */
+    .dataTables_filter label input {
+        margin-left: 8px;
+    }
 </style>
 
 <!-- Include Chart.js -->
@@ -1291,21 +1360,35 @@ function getGenderColor($gender)
             $('[data-toggle="tooltip"]').tooltip();
         }
 
-        // Student search functionality
-        document.getElementById('studentSearch').addEventListener('keyup', function() {
-            const searchValue = this.value.toLowerCase();
-            const table = document.getElementById('studentTable');
-            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-
-            for (let i = 0; i < rows.length; i++) {
-                const studentCell = rows[i].getElementsByTagName('td')[0];
-                const studentName = studentCell.textContent || studentCell.innerText;
-
-                if (studentName.toLowerCase().indexOf(searchValue) > -1) {
-                    rows[i].style.display = '';
-                } else {
-                    rows[i].style.display = 'none';
+        // Initialize DataTable
+        var studentTable = $('#studentTable').DataTable({
+            responsive: true,
+            language: {
+                search: "Search students:",
+                lengthMenu: "Show _MENU_ students per page",
+                info: "Showing _START_ to _END_ of _TOTAL_ students",
+                emptyTable: "No students available"
+            },
+            dom: '<"top"lf>rt<"bottom"ip><"clear">', // Add 'f' to include the filter/search
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50, 100],
+            columnDefs: [{
+                    orderable: false,
+                    targets: [5]
+                } // Disable sorting on Actions column
+            ],
+            order: [
+                [2, 'desc']
+            ], // Sort by Progress (KPI) column by default
+            drawCallback: function() {
+                // Re-initialize tooltips after table redraw
+                if (typeof $().tooltip === 'function') {
+                    $('[data-toggle="tooltip"]').tooltip();
                 }
+            },
+            initComplete: function() {
+                // Move the search box to the header
+                $('#studentTableSearch').html($('#studentTable_filter'));
             }
         });
 
@@ -1390,6 +1473,16 @@ function getGenderColor($gender)
                 }, 1000);
             });
         }
+
+        // Initialize Recent Tasmik Sessions DataTable
+        var recentTasmikTable = $('#recentTasmikTable').DataTable({
+            responsive: true,
+            paging: false, // Disable pagination since there are only 7 rows
+            searching: false, // Disable search functionality since there are only 7 rows
+            info: false, // Hide information about showing X of Y entries
+            ordering: true, // Keep column sorting enabled
+            dom: 't' // Only show the table
+        });
 
         // Student Comparison Chart 
         var studentNames = [];

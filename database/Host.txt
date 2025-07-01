@@ -1,0 +1,29 @@
+<?php
+// Database connection settings - only define constants if they don't already exist
+if (!defined('DB_HOST')) {
+    define('DB_HOST', 'sql102.infinityfree.com');
+}
+
+if (!defined('DB_USER')) {
+    define('DB_USER', 'if0_39106762');
+}
+
+if (!defined('DB_PASSWORD')) {
+    define('DB_PASSWORD', 'Syahmizaid2103'); // Update if your MySQL password differs
+}
+
+if (!defined('DB_NAME')) {
+    define('DB_NAME', 'if0_39106762_tasmikpro');
+}
+
+// Connect to the database
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
+
+// Check connection
+if (!$conn) {
+    die('Failed to connect to MySQL: ' . mysqli_connect_error());
+}
+
+// Set the character encoding
+mysqli_set_charset($conn, 'utf8');
+?>

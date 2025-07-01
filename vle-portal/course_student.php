@@ -1,7 +1,8 @@
-<!-- filepath: c:\Users\Asus\OneDrive\Desktop\FYP\(4) Development\TasmikPro\vle-portal\course_student.php -->
 <?php
+// <!-- filepath: c:\Users\Asus\OneDrive\Desktop\FYP\(4) Development\TasmikPro\vle-portal\course_student.php -->
 $pageTitle = "Course";
 $breadcrumb = "Pages / VLE - Student Portal / Course";
+$bodyClass = "loading"; // Add bodyClass variable to set initial loading state
 include '../include/header.php';
 
 // Get the logged-in user's ID
@@ -33,11 +34,12 @@ $courseId = isset($_GET['courseid']) ? $_GET['courseid'] : '';
 // Get course details
 $courseSql = "SELECT c.course_name, u.firstname, u.lastname 
               FROM vle_courses c
-              JOIN teacher t ON c.created_by = t.teacherid
+              JOIN student s ON s.studentid = ?
+              JOIN teacher t ON t.halaqahid = s.halaqahid
               JOIN users u ON t.userid = u.userid
               WHERE c.courseid = ?";
 $courseStmt = $conn->prepare($courseSql);
-$courseStmt->bind_param("s", $courseId);
+$courseStmt->bind_param("ss", $studentId, $courseId);
 $courseStmt->execute();
 $courseResult = $courseStmt->get_result();
 
@@ -46,18 +48,31 @@ if ($courseResult->num_rows > 0) {
     $teacherName = $course['firstname'] . ' ' . $course['lastname'];
     $courseName = $course['course_name'];
 } else {
+    // Try to at least get the course name if halaqah teacher isn't found
+    $backupSql = "SELECT course_name FROM vle_courses WHERE courseid = ?";
+    $backupStmt = $conn->prepare($backupSql);
+    $backupStmt->bind_param("s", $courseId);
+    $backupStmt->execute();
+    $backupResult = $backupStmt->get_result();
+
+    if ($backupResult->num_rows > 0) {
+        $courseName = $backupResult->fetch_assoc()['course_name'];
+    } else {
+        $courseName = "Course Not Found";
+    }
+
     $teacherName = "Unknown Teacher";
-    $courseName = "Course Not Found";
 }
 
 // Get assessments for this course created by the course's teacher
 $assessmentSql = "SELECT a.* 
                   FROM vle_assessments a
-                  JOIN vle_courses c ON a.courseid = c.courseid
-                  WHERE a.courseid = ? AND c.created_by = a.teacherid
+                  JOIN teacher t ON a.teacherid = t.teacherid
+                  JOIN student s ON s.halaqahid = t.halaqahid
+                  WHERE a.courseid = ? AND s.studentid = ?
                   ORDER BY a.due_date DESC";
 $assessmentStmt = $conn->prepare($assessmentSql);
-$assessmentStmt->bind_param("s", $courseId);
+$assessmentStmt->bind_param("ss", $courseId, $studentId);
 $assessmentStmt->execute();
 $assessmentResult = $assessmentStmt->get_result();
 
@@ -67,8 +82,338 @@ while ($row = $assessmentResult->fetch_assoc()) {
 }
 ?>
 
+<!-- Move skeleton styles to head -->
+<style>
+    /* Loading State Control */
+    body.loading .page-inner {
+        display: none !important;
+    }
+
+    body.loaded .skeleton-loader {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Skeleton Loader Styles */
+    .skeleton-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        display: flex;
+        z-index: 9999;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    }
+
+    /* Sidebar Skeleton Styles */
+    .skeleton-sidebar {
+        width: 260px;
+        min-width: 260px;
+        background: linear-gradient(90deg, #f8f8f8, #efefef, #f8f8f8);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 0;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .skeleton-sidebar-header {
+        height: 60px;
+        margin: 0 20px 20px;
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 8px;
+    }
+
+    .skeleton-user-profile {
+        display: flex;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    .skeleton-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #e0e0e0, #d0d0d0, #e0e0e0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        margin-right: 15px;
+    }
+
+    .skeleton-user-info {
+        flex: 1;
+    }
+
+    .skeleton-user-name {
+        height: 15px;
+        width: 80%;
+        background: linear-gradient(90deg, #e0e0e0, #d0d0d0, #e0e0e0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 4px;
+        margin-bottom: 8px;
+    }
+
+    .skeleton-user-role {
+        height: 12px;
+        width: 60%;
+        background: linear-gradient(90deg, #e0e0e0, #d0d0d0, #e0e0e0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 4px;
+    }
+
+    .skeleton-menu-items {
+        display: flex;
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .skeleton-menu-item {
+        height: 40px;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #e9e9e9, #dfdfdf, #e9e9e9);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 6px;
+    }
+
+    .skeleton-content {
+        width: 90%;
+        max-width: 1200px;
+        padding: 20px;
+        margin-left: 260px;
+        /* Match the sidebar width */
+    }
+
+    .skeleton-header {
+        height: 60px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-banner {
+        height: 200px;
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+    }
+
+    .skeleton-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-tab {
+        height: 45px;
+        width: 120px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 8px;
+    }
+
+    .skeleton-tab:first-child {
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+    }
+
+    .skeleton-card {
+        height: 150px;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+    }
+
+    .skeleton-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .skeleton-table-row {
+        display: flex;
+        width: 100%;
+        height: 40px;
+        margin-bottom: 8px;
+    }
+
+    .skeleton-table-header {
+        background: linear-gradient(90deg, #e9f5f0, #d5eae0, #e9f5f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 5px;
+        height: 45px;
+        margin-bottom: 15px;
+    }
+
+    .skeleton-table-cell {
+        flex: 1;
+        height: 100%;
+        background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+        border-radius: 5px;
+        margin-right: 8px;
+    }
+
+    .skeleton-logo {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+    }
+
+    .book-icon-skeleton {
+        position: relative;
+        display: inline-block;
+        margin-right: 10px;
+    }
+
+    .book-icon-skeleton .fa-book-open {
+        font-size: 1.5rem;
+        color: #28a745;
+    }
+
+    .book-icon-skeleton .fa-chevron-up {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.6rem;
+        color: #28a745;
+    }
+
+    .skeleton-logo h2 {
+        color: #28a745;
+        margin: 0;
+        font-size: 1.6rem;
+    }
+
+    .loader-spinner {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        border-top-color: #28a745;
+        border-bottom-color: #28a745;
+        animation: spin 1s linear infinite;
+        position: absolute;
+        bottom: 40px;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
 <div class="container">
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Show skeleton loader first -->
+    <div class="skeleton-loader">
+        <!-- Add sidebar skeleton -->
+        <div class="skeleton-sidebar">
+            <div class="skeleton-sidebar-header"></div>
+            <div class="skeleton-user-profile">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-user-info">
+                    <div class="skeleton-user-name"></div>
+                    <div class="skeleton-user-role"></div>
+                </div>
+            </div>
+            <div class="skeleton-menu-items">
+                <div class="skeleton-menu-item"></div>
+                <div class="skeleton-menu-item"></div>
+                <div class="skeleton-menu-item"></div>
+                <div class="skeleton-menu-item"></div>
+                <div class="skeleton-menu-item"></div>
+                <div class="skeleton-menu-item"></div>
+            </div>
+        </div>
+
+        <div class="skeleton-logo">
+            <div class="book-icon-skeleton">
+                <i class="fas fa-book-open"></i>
+                <i class="fas fa-chevron-up"></i>
+            </div>
+            <h2>TasmikPro</h2>
+        </div>
+
+        <div class="skeleton-content">
+            <div class="skeleton-banner"></div>
+
+            <div class="skeleton-tabs">
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+                <div class="skeleton-tab"></div>
+            </div>
+
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+
+            <div class="skeleton-table">
+                <div class="skeleton-table-header"></div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+                <div class="skeleton-table-row">
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                    <div class="skeleton-table-cell"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loader-spinner"></div>
+    </div>
+
     <div class="page-inner">
         <!-- Banner section -->
         <div class="col-md-12">
@@ -91,9 +436,9 @@ while ($row = $assessmentResult->fetch_assoc()) {
                 <li class="nav-item">
                     <a class="nav-link" id="pills-grades-tab" data-bs-toggle="pill" href="#pills-grades" role="tab" aria-controls="pills-grades" aria-selected="false">Grades</a>
                 </li>
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link" id="pills-announcements-tab" data-bs-toggle="pill" href="#pills-announcements" role="tab" aria-controls="pills-announcements" aria-selected="false">Announcements</a>
-                </li>
+                </li> -->
             </ul>
             <div class="tab-content mt-2 mb-3" id="pills-tabContent">
                 <!-- Course Assignments and Assessments -->
@@ -307,14 +652,6 @@ while ($row = $assessmentResult->fetch_assoc()) {
 
                                                 echo '</tr>';
                                             }
-
-                                            // Add average row
-                                            // $average = $scoreCount > 0 ? round($totalScore / $scoreCount) : '-';
-                                            // echo '<tr class="table-info font-weight-bold">';
-                                            // echo '<td colspan="4" class="text-end fw-bold">Average Score:</td>';
-                                            // echo '<td class="fw-bold">' . $average . '</td>';
-                                            // echo '<td></td>';
-                                            // echo '</tr>';
                                         } else {
                                             echo '<tr><td colspan="6" class="text-center">No assessments found for this course.</td></tr>';
                                         }
@@ -335,11 +672,6 @@ while ($row = $assessmentResult->fetch_assoc()) {
                         </div>
                     </div>
                 </div>
-
-                <!-- Announcements Tab -->
-                <div class="tab-pane fade" id="pills-announcements" role="tabpanel" aria-labelledby="pills-announcements-tab">
-                    <!-- Announcements content here -->
-                </div>
             </div>
         </div>
     </div>
@@ -352,6 +684,12 @@ include '../include/footer.php';
 ?>
 
 <script>
+    // Initialize page load handling as early as possible
+    document.addEventListener('DOMContentLoaded', function() {
+        // Keep the skeleton loader visible during page load
+        document.body.classList.add('loading');
+    });
+
     function toggleMarkAsDone(assessmentId) {
         const form = document.getElementById(`markAsDoneForm-${assessmentId}`);
         const formData = new FormData(form);
@@ -448,6 +786,21 @@ include '../include/footer.php';
             document.body.removeChild(link);
         });
     });
+
+    // Improved page load handling
+    window.addEventListener('load', function() {
+        // Short delay for smoother transition
+        setTimeout(function() {
+            document.body.classList.remove('loading');
+            document.body.classList.add('loaded');
+        }, 300);
+    });
+
+    // Fallback to ensure skeleton always hides even if load event fails
+    setTimeout(function() {
+        document.body.classList.remove('loading');
+        document.body.classList.add('loaded');
+    }, 3000);
 </script>
 
 <!-- Custom Styles -->
@@ -461,7 +814,7 @@ include '../include/footer.php';
     }
 
     .custom-banner-bg {
-        background: url('/assets/img/Vle-Banner.jpg') no-repeat center center;
+        background: linear-gradient(rgba(86, 156, 86, 0.7), rgba(0, 100, 0, 0.29)), url('/assets/img/Vle-Banner.jpg') no-repeat center center;
         background-size: cover;
         height: 100%;
         width: 100%;
@@ -495,15 +848,36 @@ include '../include/footer.php';
         transition: all 0.3s ease;
     }
 
+    /* Change nav pills active color from blue to green */
     .nav-pills .nav-link.active {
-        background-color: #4e73df;
-        box-shadow: 0 4px 8px rgba(78, 115, 223, 0.3);
-        transform: translateY(-2px);
+        background-color: #28a745;
+        /* Change from #4e73df to Bootstrap green */
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+        /* Green shadow */
     }
 
     .nav-pills .nav-link:not(.active):hover {
         background-color: #f8f9fc;
         transform: translateY(-1px);
+    }
+
+    /* For the current tabs */
+    .nav-secondary .nav-link.active {
+        background-color: #28a745 !important;
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3) !important;
+    }
+
+    /* For hover state */
+    .nav-secondary .nav-link:hover:not(.active) {
+        background-color: #eefff4 !important;
+        color: #28a745 !important;
+    }
+
+    /* Override any other Bootstrap default tab colors */
+    .nav-tabs .nav-link.active,
+    .nav-tabs .nav-item.show .nav-link {
+        color: #28a745 !important;
+        border-color: #28a745 !important;
     }
 
     /* Card styling */
@@ -527,8 +901,10 @@ include '../include/footer.php';
         border-top-right-radius: 10px !important;
     }
 
+    /* Change card header gradient from blue to green */
     .card-header.bg-primary {
-        background: linear-gradient(135deg, rgb(140, 165, 225) 0%, rgb(45, 75, 175) 100%) !important;
+        background: linear-gradient(135deg, #64c368 0%, #218838 100%) !important;
+        /* Green gradient */
         border-bottom: none;
     }
 
@@ -553,13 +929,9 @@ include '../include/footer.php';
     }
 
     .table thead th {
-        font-weight: 600;
-        border-bottom: 2px solid #e3e6f0;
-        background-color: rgb(47, 78, 141) !important;
+        background-color: #218838 !important;
+        /* Dark green instead of rgb(47, 78, 141) */
         color: white;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
     }
 
     .table-hover tbody tr:hover {
@@ -657,16 +1029,18 @@ include '../include/footer.php';
         margin: 0 3px;
     }
 
+    /* Change DataTables pagination buttons */
     .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-        background: #4e73df;
-        border-color: #4e73df;
-        color: white !important;
+        background: #28a745;
+        /* Green instead of #4e73df */
+        border-color: #28a745;
     }
 
     .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-        background: #eef4ff;
-        border-color: #d1e1ff;
-        color: #4e73df !important;
+        background: #eefff4;
+        /* Light green background */
+        border-color: #d1ffd8;
+        color: #28a745 !important;
     }
 
     /* Announcements styling */

@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $end_page = $_POST['endPage'];
         $start_ayah = $_POST['startAyah'];
         $end_ayah = $_POST['endAyah'];
-        $live_conference = "no"; // Set live_conference to "no" for VLE submissions
+        $live_conference = "yes"; // Set live_conference to "no" for VLE submissions
         $status = "pending"; // Set status to "pending" by default
 
         // Handle optional audio file upload

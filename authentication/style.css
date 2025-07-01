@@ -1,4 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&display=swap");
+
+:root {
+  --primary-color: #048060;
+  /* Islamic green (primary) */
+  --secondary-color: #0ea974;
+  /* Medium green */
+  --thidary-color: #90e0be;
+  /* Lighter green */
+  --accent-color: #27bb85;
+  /* Light green */
+  --carouselText-color: #025c4d;
+  /* Accent green for carousel text*/
+  --bg-color: #036747;
+  /* Dark green background */
+  --text-color: #0f172a;
+  /* Dark text */
+  --light-text: #f1f5f9;
+  /* Light text */
+}
 
 *,
 *::before,
@@ -17,7 +37,8 @@ main {
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background-color: #ff8c6b;
+  background-color: var(--bg-color);
+  /* Changed to dark blue */
   padding: 2rem;
   display: flex;
   align-items: center;
@@ -68,6 +89,28 @@ form {
   transition: opacity 0.02s 0.4s;
 }
 
+.arabic-text {
+  font-family: 'Scheherazade New', serif;
+  font-size: 1.5em;
+  color: var(--accent-color);
+  /* Changed to light blue */
+  margin-top: -10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.text-group h2 {
+  color: var(--light-text);
+  /* Light text for dark carousel */
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.text-group h2 span {
+  color: var(--carouselText-color);
+  /* Changed to dark blue */
+}
+
 form.sign-up-form {
   opacity: 0;
   pointer-events: none;
@@ -87,13 +130,15 @@ form.sign-up-form {
   font-size: 1.1rem;
   margin-top: -9px;
   letter-spacing: -0.5px;
-  color: #151111;
+  color: var(--primary-color);
+  /* Changed to navy blue */
 }
 
 .heading h2 {
   font-size: 2.1rem;
   font-weight: 600;
-  color: #151111;
+  color: var(--primary-color);
+  /* Changed to navy blue */
 }
 
 .heading h6 {
@@ -104,7 +149,8 @@ form.sign-up-form {
 }
 
 .toggle {
-  color: #151111;
+  color: var(--primary-color);
+  /* Changed to navy blue */
   text-decoration: none;
   font-size: 0.75rem;
   font-weight: 500;
@@ -112,22 +158,23 @@ form.sign-up-form {
 }
 
 .toggle:hover {
-  color: #8371fd;
+  color: var(--secondary-color);
+  /* Changed to medium blue */
 }
 
 .input-wrap-container {
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  .input-wrap {
-    flex: 1;
-    margin-right: 10px;
-  }
-  
-  .input-wrap:last-child {
-    margin-right: 0;
-  }
+  display: flex;
+  justify-content: space-between;
+}
+
+.input-wrap {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.input-wrap:last-child {
+  margin-right: 0;
+}
 
 .input-wrap {
   position: relative;
@@ -145,7 +192,8 @@ form.sign-up-form {
   border-bottom: 1px solid #bbb;
   padding: 0;
   font-size: 0.95rem;
-  color: #151111;
+  color: var(--text-color);
+  /* Changed to dark text */
   transition: 0.4s;
 }
 
@@ -161,10 +209,11 @@ label {
 }
 
 .input-field.active {
-  border-bottom-color: #151111;
+  border-bottom-color: var(--primary-color);
+  /* Changed to navy blue */
 }
 
-.input-field.active + label {
+.input-field.active+label {
   font-size: 0.75rem;
   top: -2px;
 }
@@ -173,7 +222,8 @@ label {
   display: inline-block;
   width: 100%;
   height: 43px;
-  background-color: #151111;
+  background-color: var(--primary-color);
+  /* Changed to navy blue */
   color: #fff;
   border: none;
   cursor: pointer;
@@ -184,7 +234,8 @@ label {
 }
 
 .sign-btn:hover {
-  background-color: #8371fd;
+  background-color: var(--secondary-color);
+  /* Changed to medium blue */
 }
 
 .text {
@@ -193,12 +244,14 @@ label {
 }
 
 .text a {
-  color: #bbb;
+  color: var(--primary-color);
+  /* Changed to navy blue */
   transition: 0.3s;
 }
 
 .text a:hover {
-  color: #8371fd;
+  color: var(--secondary-color);
+  /* Changed to medium blue */
 }
 
 main.sign-up-mode form.sign-in-form {
@@ -225,7 +278,10 @@ main.sign-up-mode .carousel {
   width: 55%;
   left: 45%;
   top: 0;
-  background-color: #ffe0d2;
+  background-color: var(--secondary-color);
+  /* Changed to navy blue */
+  background-image: linear-gradient(135deg, var(--secondary-color), var(--thidary-color));
+  /* Added blue gradient */
   border-radius: 2rem;
   display: grid;
   grid-template-rows: auto 1fr;
@@ -238,14 +294,26 @@ main.sign-up-mode .carousel {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
+  margin-bottom: 2rem; /* Add space below images */
+  overflow: hidden; /* Hide overflow */
+  /* border-radius: 1rem; Optional: rounded corners for images */
+  position: relative;
 }
 
 .image {
   width: 100%;
+  height: 400px; /* Set fixed height */
+  object-fit: cover; /* This ensures images maintain aspect ratio while filling the container */
   grid-column: 1/2;
   grid-row: 1/2;
-  opacity: 0;
+  opacity: 0; /* Hidden by default */
   transition: opacity 0.3s, transform 0.5s;
+  filter: brightness(0.8); /* Darkens the image slightly */
+}
+
+.image.show {
+  opacity: 0.5; /* Semi-transparent when shown (80% opacity) */
+  transform: none;
 }
 
 .img-1 {
@@ -302,7 +370,8 @@ main.sign-up-mode .carousel {
   display: block;
   width: 0.5rem;
   height: 0.5rem;
-  background-color: #aaa;
+  background-color: rgba(255, 255, 255, 0.5);
+  /* Changed to semi-transparent white */
   margin: 0 0.25rem;
   border-radius: 50%;
   cursor: pointer;
@@ -311,7 +380,8 @@ main.sign-up-mode .carousel {
 
 .bullets span.active {
   width: 1.1rem;
-  background-color: #151111;
+  background-color: white;
+  /* Changed to white */
   border-radius: 1rem;
 }
 

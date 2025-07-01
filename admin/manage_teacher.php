@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Manage Teacher";
-$breadcrumb = "Pages / Manage Teacher";
+$breadcrumb = "Pages / <a href='../admin/manage_teacher.php' class='no-link-style'>Manage Teacher</a>";
 include '../include/header.php';
 require_once '../database/db_connection.php';
 
@@ -53,25 +53,24 @@ $result = $stmt->get_result();
                                 </thead>
                                 <tbody>
                                     <?php while ($row = $result->fetch_assoc()): ?>
-                                        <tr>
+                                        <tr data-id="<?php echo htmlspecialchars($row['teacherid']); ?>">
                                             <td><?php echo htmlspecialchars($row['teacherid']); ?></td>
                                             <td><?php echo ucwords(htmlspecialchars($row['teacher_name'])); ?></td>
                                             <td><?php echo htmlspecialchars($row['halaqahid']); ?></td>
                                             <td>
                                                 <div class="form-button-action">
                                                     <!-- View Button -->
-                                                    <a href="../student/view_user.php?id=<?php echo $row['teacherid']; ?>&role=teacher" class="btn btn-link btn-info btn-lg" data-bs-toggle="tooltip" title="View">
+                                                    <a href="../student/view_user.php?id=<?php echo $row['teacherid']; ?>&role=teacher" class="action-icon text-info mx-3" data-toggle="tooltip" title="View">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
-                                                    </button>
                                                     <!-- Edit Button -->
-                                                    <a href="edit_teacher.php?id=<?php echo $row['teacherid']; ?>" class="btn btn-link btn-primary btn-lg" data-bs-toggle="tooltip" title="Edit">
+                                                    <a href="edit_teacher.php?id=<?php echo $row['teacherid']; ?>" class="action-icon text-primary mx-3" data-toggle="tooltip" title="Edit">
                                                         <i class="fa fa-edit"></i>
                                                     </a>
                                                     <!-- Remove Button -->
-                                                    <button type="button" data-bs-toggle="tooltip" title="Remove" class="btn btn-link btn-danger remove-teacher">
+                                                    <a href="javascript:void(0);" class="action-icon text-danger mx-3 remove-teacher" data-toggle="tooltip" title="Remove">
                                                         <i class="fa fa-times"></i>
-                                                    </button>
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -120,6 +119,9 @@ $result = $stmt->get_result();
             "ordering": true,
             "info": true
         });
+        
+        // Initialize tooltips
+        $('[data-toggle="tooltip"]').tooltip();
 
         // Handle remove teacher button click
         $('.remove-teacher').click(function(event) {

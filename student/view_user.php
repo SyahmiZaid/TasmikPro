@@ -190,8 +190,214 @@ if ($role === 'student') {
 }
 ?>
 
-<link rel="stylesheet" href="../assets/css/header-container.css" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="header-container.css" />
+<style>
+    /* Custom styles for the view user page */
+    .page-inner {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .profile-container {
+        padding: 0 20px;
+        margin-top: -80px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .user-profile-header {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        padding: 25px 30px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+    }
+
+    .user-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: #6c757d;
+        margin-right: 25px;
+        flex-shrink: 0;
+    }
+
+    .user-info {
+        flex-grow: 1;
+    }
+
+    .user-name {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        word-break: break-word;
+    }
+
+    .user-id {
+        font-size: 1.1rem;
+        color: #6c757d;
+    }
+
+    .info-section {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .info-section-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+    }
+
+    .info-section-header i {
+        margin-right: 10px;
+        color: #6c757d;
+    }
+
+    .info-section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0;
+    }
+
+    .info-section-content {
+        padding: 20px;
+    }
+
+    .info-item {
+        margin-bottom: 18px;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-label {
+        width: 150px;
+        font-weight: 500;
+        color: #6c757d;
+    }
+
+    .info-value {
+        flex-grow: 1;
+        color: #333;
+        word-break: break-word;
+    }
+
+    .badge-custom {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.8rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 30px;
+        padding: 0 20px 20px;
+    }
+
+    .action-buttons .btn {
+        margin-left: 10px;
+        border-radius: 8px;
+        padding: 8px 20px;
+    }
+
+    .children-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .children-list li {
+        padding: 10px 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .children-list li:last-child {
+        border-bottom: none;
+    }
+
+    .children-list li .student-name {
+        font-weight: 500;
+        display: block;
+    }
+
+    .children-list li .student-class {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 991px) {
+        .profile-container {
+            margin-top: -60px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .user-profile-header {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .user-avatar {
+            margin-right: 0;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            flex-direction: column;
+        }
+
+        .info-label {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            padding: 0 10px 20px;
+        }
+
+        .action-buttons .btn {
+            margin-left: 0;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .info-section {
+            margin-bottom: 20px;
+        }
+    }
+
+    .profile-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+</style>
 
 <div class="container">
     <div class="page-inner">
@@ -201,7 +407,7 @@ if ($role === 'student') {
             <div class="custom-header-overlay"></div>
             <div class="custom-header-content">
                 <h1 class="custom-header-title">User Profile</h1>
-                <p class="custom-header-subtitle" style="color: cadetblue; margin-top: -10px">View and manage user information</p>
+                <p class="custom-header-subtitle" style="color: #d4edda; margin-top: -10px">View and manage user information</p>
             </div>
         </div>
 
@@ -470,7 +676,7 @@ if ($role === 'student') {
                     <a href="<?php echo $backPage; ?>" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left mr-2" style="margin-right: 5px;"></i>Back to List
                     </a>
-                    <a href="edit_user.php?id=<?php echo $userId; ?>&role=<?php echo $role; ?>" class="btn btn-primary">
+                    <a href="../teacher/edit_student.php?id=<?php echo $userId; ?>" class="btn btn-primary">
                         <i class="fas fa-edit mr-2" style="margin-right: 5px;"></i>Edit
                     </a>
                 </div>

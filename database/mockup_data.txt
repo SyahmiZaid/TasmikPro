@@ -1,0 +1,1468 @@
+-- Insert into users table
+INSERT INTO users (userid, email, password, role, firstname, lastname, createdat)
+VALUES 
+('USR19250604', 'nurul.aisyah@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Nurul', 'Aisyah', '2025-06-04 08:15:00'),
+('USR20250604', 'siti.fatimah@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Siti', 'Fatimah', '2025-06-04 08:20:00'),
+('USR21250604', 'nur.syahirah@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Nur', 'Syahirah', '2025-06-04 08:25:00'),
+('USR22250604', 'aisha.sofea@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Aisha', 'Sofea', '2025-06-04 08:30:00'),
+('USR23250604', 'farah.hana@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Farah', 'Hana', '2025-06-04 08:35:00'),
+('USR24250604', 'nur.amira@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Nur', 'Amira', '2025-06-04 08:40:00'),
+('USR25250604', 'putri.balqis@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Putri', 'Balqis', '2025-06-04 08:45:00'),
+('USR26250604', 'syaza.izzati@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Syaza', 'Izzati', '2025-06-04 08:50:00'),
+('USR27250604', 'alya.damia@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Alya', 'Damia', '2025-06-04 08:55:00'),
+('USR28250604', 'nur.syafiqah@tasmik.edu', '$2y$10$l6ZQ3ddIrrXbvtXTFNWCtOTM6w.9RDvz5QnJjusyl2qbvLGO3GhTK', 'student', 'Nur', 'Syafiqah', '2025-06-04 09:00:00');
+
+-- Insert into student table  
+INSERT INTO student (studentid, userid, halaqahid, form, class, ic, gender)
+VALUES
+('STD005', 'USR19250604', 'HLQ003', '2', 'adib', '110523-14-8642', 'female'),
+('STD006', 'USR20250604', 'HLQ003', '2', 'alim', '110614-14-5721', 'female'),
+('STD007', 'USR21250604', 'HLQ003', '2', 'adib', '110708-14-9534', 'female'),
+('STD008', 'USR22250604', 'HLQ003', '2', 'alim', '110825-14-7865', 'female'),
+('STD009', 'USR23250604', 'HLQ003', '2', 'adib', '110902-14-3214', 'female'),
+('STD010', 'USR24250604', 'HLQ003', '2', 'alim', '110417-14-6589', 'female'),
+('STD011', 'USR25250604', 'HLQ003', '2', 'adib', '110529-14-1243', 'female'),
+('STD012', 'USR26250604', 'HLQ003', '2', 'alim', '110303-14-7891', 'female'),
+('STD013', 'USR27250604', 'HLQ003', '2', 'adib', '110616-14-4527', 'female'),
+('STD014', 'USR28250604', 'HLQ003', '2', 'alim', '110101-14-9876', 'female');
+
+-- Auto-enroll all students in both available courses
+INSERT INTO vle_enrollment (studentid, courseid)
+VALUES
+('STD005', 'CRS001'), ('STD005', 'CRS002'),
+('STD006', 'CRS001'), ('STD006', 'CRS002'),
+('STD007', 'CRS001'), ('STD007', 'CRS002'),
+('STD008', 'CRS001'), ('STD008', 'CRS002'),
+('STD009', 'CRS001'), ('STD009', 'CRS002'),
+('STD010', 'CRS001'), ('STD010', 'CRS002'),
+('STD011', 'CRS001'), ('STD011', 'CRS002'),
+('STD012', 'CRS001'), ('STD012', 'CRS002'),
+('STD013', 'CRS001'), ('STD013', 'CRS002'),
+('STD014', 'CRS001'), ('STD014', 'CRS002');
+
+
+STD005 - Nurul Aisyah: Good - Current Juzuk 6
+STD006 - Siti Fatimah: Excellent - Current Juzuk 7
+STD007 - Nur Syahirah: Below Average - Current Juzuk 4
+STD008 - Aisha Sofea: Very Good - Current Juzuk 6-7
+STD009 - Farah Hana: Average - Current Juzuk 5
+STD010 - Nur Amira: Good - Current Juzuk 6
+STD011 - Putri Balqis: Poor - Current Juzuk 3
+STD012 - Syaza Izzati: Outstanding - Current Juzuk 8
+STD013 - Alya Damia: Average - Current Juzuk 5-6
+STD014 - Nur Syafiqah: Very Good - Current Juzuk 7
+
+-----------------------------------------------------------------------------------------------------------------------
+
+-- Tasmik mockup data for 10 female students (STD005-STD014)
+-- Period: January 2024 - June 2025 (Form 2 students)
+-- KPI: 6 Juzuk per year, distributed across weekdays with realistic gaps
+
+--STD005 - Nurul Aisyah: Good - Current Juzuk 6
+-- Juzuk 1: Pages 1-22 (January 2024 - March 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK01240108', 'STD005', '2024-01-08', 1, 1, 2, 1, 7, 'no', 'accepted', '2024-01-08 14:30:00', 'Good start, clear pronunciation'),
+('TSK02240110', 'STD005', '2024-01-10', 1, 3, 4, 1, 15, 'no', 'accepted', '2024-01-10 15:15:00', 'Improving tajwid'),
+('TSK03240112', 'STD005', '2024-01-12', 1, 5, 5, 1, 20, 'no', 'accepted', '2024-01-12 14:45:00', 'Well done'),
+('TSK04240115', 'STD005', '2024-01-15', 1, 6, 7, 1, 12, 'no', 'accepted', '2024-01-15 16:00:00', 'Excellent progress'),
+('TSK05240117', 'STD005', '2024-01-17', 1, 8, 8, 1, 22, 'no', 'accepted', '2024-01-17 14:20:00', 'Keep it up'),
+('TSK06240119', 'STD005', '2024-01-19', 1, 9, 10, 1, 18, 'no', 'repeated', '2024-01-19 15:30:00', 'Review makharijul huruf'),
+('TSK07240122', 'STD005', '2024-01-22', 1, 9, 10, 1, 18, 'no', 'accepted', '2024-01-22 14:10:00', 'Much better now'),
+('TSK08240124', 'STD005', '2024-01-24', 1, 11, 12, 1, 25, 'no', 'accepted', '2024-01-24 15:45:00', 'Good improvement'),
+('TSK09240126', 'STD005', '2024-01-26', 1, 13, 13, 1, 17, 'no', 'accepted', '2024-01-26 14:35:00', 'Steady progress'),
+('TSK10240129', 'STD005', '2024-01-29', 1, 14, 15, 1, 20, 'no', 'accepted', '2024-01-29 16:20:00', 'Well prepared'),
+('TSK11240131', 'STD005', '2024-01-31', 1, 16, 17, 1, 15, 'no', 'accepted', '2024-01-31 14:50:00', 'Consistent performance'),
+('TSK12240202', 'STD005', '2024-02-02', 1, 18, 18, 1, 22, 'no', 'accepted', '2024-02-02 15:10:00', 'Good rhythm'),
+('TSK13240205', 'STD005', '2024-02-05', 1, 19, 20, 1, 18, 'no', 'accepted', '2024-02-05 14:25:00', 'Excellent reading'),
+('TSK14240207', 'STD005', '2024-02-07', 1, 21, 22, 1, 20, 'no', 'accepted', '2024-02-07 15:55:00', 'Juzuk 1 completed successfully');
+
+-- Juzuk 2: Pages 23-42 (February 2024 - April 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK15240209', 'STD005', '2024-02-09', 2, 23, 24, 1, 14, 'no', 'accepted', '2024-02-09 14:40:00', 'Starting Juzuk 2 well'),
+('TSK16240212', 'STD005', '2024-02-12', 2, 25, 26, 1, 16, 'no', 'accepted', '2024-02-12 15:20:00', 'Good continuation'),
+('TSK17240214', 'STD005', '2024-02-14', 2, 27, 27, 1, 21, 'no', 'accepted', '2024-02-14 14:15:00', 'Clear recitation'),
+('TSK18240216', 'STD005', '2024-02-16', 2, 28, 29, 1, 18, 'no', 'accepted', '2024-02-16 16:05:00', 'Maintaining quality'),
+('TSK19240219', 'STD005', '2024-02-19', 2, 30, 31, 1, 15, 'no', 'accepted', '2024-02-19 14:30:00', 'Good pace'),
+('TSK20240221', 'STD005', '2024-02-21', 2, 32, 32, 1, 19, 'no', 'accepted', '2024-02-21 15:40:00', 'Well done'),
+('TSK21240223', 'STD005', '2024-02-23', 2, 33, 34, 1, 22, 'no', 'accepted', '2024-02-23 14:55:00', 'Consistent effort'),
+('TSK22240226', 'STD005', '2024-02-26', 2, 35, 36, 1, 17, 'no', 'accepted', '2024-02-26 15:25:00', 'Good progress'),
+('TSK23240228', 'STD005', '2024-02-28', 2, 37, 37, 1, 20, 'no', 'accepted', '2024-02-28 14:45:00', 'End of February strong'),
+('TSK24240304', 'STD005', '2024-03-04', 2, 38, 39, 1, 16, 'no', 'accepted', '2024-03-04 15:10:00', 'March start good'),
+('TSK25240306', 'STD005', '2024-03-06', 2, 40, 41, 1, 14, 'no', 'accepted', '2024-03-06 14:20:00', 'Nearly done Juzuk 2'),
+('TSK26240308', 'STD005', '2024-03-08', 2, 42, 42, 1, 18, 'no', 'accepted', '2024-03-08 16:15:00', 'Juzuk 2 completed excellently');
+
+-- Juzuk 3: Pages 43-62 (March 2024 - May 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK27240311', 'STD005', '2024-03-11', 3, 43, 44, 1, 15, 'no', 'accepted', '2024-03-11 14:50:00', 'Juzuk 3 starting well'),
+('TSK28240313', 'STD005', '2024-03-13', 3, 45, 46, 1, 19, 'no', 'accepted', '2024-03-13 15:30:00', 'Good momentum'),
+('TSK29240315', 'STD005', '2024-03-15', 3, 47, 47, 1, 22, 'no', 'accepted', '2024-03-15 14:35:00', 'Steady reading'),
+('TSK30240318', 'STD005', '2024-03-18', 3, 48, 49, 1, 17, 'no', 'accepted', '2024-03-18 15:45:00', 'Consistent quality'),
+('TSK31240320', 'STD005', '2024-03-20', 3, 50, 51, 1, 20, 'no', 'accepted', '2024-03-20 14:25:00', 'Midpoint good'),
+('TSK32240322', 'STD005', '2024-03-22', 3, 52, 52, 1, 16, 'no', 'accepted', '2024-03-22 16:00:00', 'Well prepared'),
+('TSK33240325', 'STD005', '2024-03-25', 3, 53, 54, 1, 21, 'no', 'repeated', '2024-03-25 14:40:00', 'Need to improve long verses'),
+('TSK34240327', 'STD005', '2024-03-27', 3, 53, 54, 1, 21, 'no', 'accepted', '2024-03-27 15:15:00', 'Much improved'),
+('TSK35240401', 'STD005', '2024-04-01', 3, 55, 56, 1, 18, 'no', 'accepted', '2024-04-01 14:20:00', 'April start strong'),
+('TSK36240403', 'STD005', '2024-04-03', 3, 57, 57, 1, 14, 'no', 'accepted', '2024-04-03 15:35:00', 'Good focus'),
+('TSK37240405', 'STD005', '2024-04-05', 3, 58, 59, 1, 19, 'no', 'accepted', '2024-04-05 14:55:00', 'Nearly there'),
+('TSK38240408', 'STD005', '2024-04-08', 3, 60, 61, 1, 17, 'no', 'accepted', '2024-04-08 15:20:00', 'Excellent effort'),
+('TSK39240410', 'STD005', '2024-04-10', 3, 62, 62, 1, 15, 'no', 'accepted', '2024-04-10 14:45:00', 'Juzuk 3 completed well');
+
+-- Juzuk 4: Pages 63-82 (April 2024 - June 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK40240412', 'STD005', '2024-04-12', 4, 63, 64, 1, 20, 'no', 'accepted', '2024-04-12 15:50:00', 'Juzuk 4 beginning'),
+('TSK41240415', 'STD005', '2024-04-15', 4, 65, 66, 1, 16, 'no', 'accepted', '2024-04-15 14:30:00', 'Good start'),
+('TSK42240417', 'STD005', '2024-04-17', 4, 67, 67, 1, 22, 'no', 'accepted', '2024-04-17 15:40:00', 'Clear pronunciation'),
+('TSK43240419', 'STD005', '2024-04-19', 4, 68, 69, 1, 18, 'no', 'accepted', '2024-04-19 14:15:00', 'Maintaining standard'),
+('TSK44240422', 'STD005', '2024-04-22', 4, 70, 71, 1, 21, 'no', 'accepted', '2024-04-22 16:05:00', 'Good progress'),
+('TSK45240424', 'STD005', '2024-04-24', 4, 72, 72, 1, 17, 'no', 'accepted', '2024-04-24 14:40:00', 'Steady pace'),
+('TSK46240426', 'STD005', '2024-04-26', 4, 73, 74, 1, 19, 'no', 'accepted', '2024-04-26 15:25:00', 'Well done'),
+('TSK47240429', 'STD005', '2024-04-29', 4, 75, 76, 1, 14, 'no', 'accepted', '2024-04-29 14:50:00', 'End of April good'),
+('TSK48240502', 'STD005', '2024-05-02', 4, 77, 77, 1, 20, 'no', 'accepted', '2024-05-02 15:15:00', 'May beginning strong'),
+('TSK49240506', 'STD005', '2024-05-06', 4, 78, 79, 1, 16, 'no', 'accepted', '2024-05-06 14:35:00', 'Good comeback after break'),
+('TSK50240508', 'STD005', '2024-05-08', 4, 80, 81, 1, 18, 'no', 'accepted', '2024-05-08 15:45:00', 'Nearly finished'),
+('TSK51240510', 'STD005', '2024-05-10', 4, 82, 82, 1, 15, 'no', 'accepted', '2024-05-10 14:25:00', 'Juzuk 4 completed successfully');
+
+-- Juzuk 5: Pages 83-102 (May 2024 - August 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK52240513', 'STD005', '2024-05-13', 5, 83, 84, 1, 19, 'no', 'accepted', '2024-05-13 15:30:00', 'Juzuk 5 starting'),
+('TSK53240515', 'STD005', '2024-05-15', 5, 85, 86, 1, 17, 'no', 'accepted', '2024-05-15 14:20:00', 'Good continuation'),
+('TSK54240517', 'STD005', '2024-05-17', 5, 87, 87, 1, 21, 'no', 'accepted', '2024-05-17 16:00:00', 'Consistent quality'),
+('TSK55240520', 'STD005', '2024-05-20', 5, 88, 89, 1, 16, 'no', 'accepted', '2024-05-20 14:45:00', 'Steady progress'),
+('TSK56240522', 'STD005', '2024-05-22', 5, 90, 91, 1, 20, 'no', 'accepted', '2024-05-22 15:10:00', 'Midpoint reached'),
+('TSK57240524', 'STD005', '2024-05-24', 5, 92, 92, 1, 18, 'no', 'accepted', '2024-05-24 14:55:00', 'Good rhythm'),
+('TSK58240527', 'STD005', '2024-05-27', 5, 93, 94, 1, 14, 'no', 'accepted', '2024-05-27 15:35:00', 'Well prepared'),
+('TSK59240529', 'STD005', '2024-05-29', 5, 95, 96, 1, 22, 'no', 'repeated', '2024-05-29 14:30:00', 'Review difficult passages'),
+('TSK60240531', 'STD005', '2024-05-31', 5, 95, 96, 1, 22, 'no', 'accepted', '2024-05-31 16:15:00', 'Much better preparation'),
+('TSK61240603', 'STD005', '2024-06-03', 5, 97, 98, 1, 17, 'no', 'accepted', '2024-06-03 14:40:00', 'June start good'),
+('TSK62240605', 'STD005', '2024-06-05', 5, 99, 100, 1, 19, 'no', 'accepted', '2024-06-05 15:20:00', 'Nearly there'),
+('TSK63240607', 'STD005', '2024-06-07', 5, 101, 102, 1, 15, 'no', 'accepted', '2024-06-07 14:25:00', 'Juzuk 5 completed excellently'),
+
+-- Juzuk 6: Pages 103-122 (June 2024 - Current)
+('TSK64240610', 'STD005', '2024-06-10', 6, 103, 104, 1, 18, 'no', 'accepted', '2024-06-10 15:45:00', 'Final juzuk beginning'),
+('TSK65240612', 'STD005', '2024-06-12', 6, 105, 106, 1, 21, 'no', 'accepted', '2024-06-12 14:35:00', 'Strong start'),
+('TSK66240614', 'STD005', '2024-06-14', 6, 107, 107, 1, 16, 'no', 'accepted', '2024-06-14 15:50:00', 'Good focus'),
+('TSK67240617', 'STD005', '2024-06-17', 6, 108, 109, 1, 20, 'no', 'accepted', '2024-06-17 14:20:00', 'Steady progress'),
+('TSK68240619', 'STD005', '2024-06-19', 6, 110, 111, 1, 17, 'no', 'accepted', '2024-06-19 16:10:00', 'Consistent effort'),
+('TSK69240621', 'STD005', '2024-06-21', 6, 112, 112, 1, 19, 'no', 'accepted', '2024-06-21 14:50:00', 'Well done'),
+('TSK70240624', 'STD005', '2024-06-24', 6, 113, 114, 1, 22, 'no', 'accepted', '2024-06-24 15:25:00', 'Good momentum'),
+('TSK71240626', 'STD005', '2024-06-26', 6, 115, 116, 1, 15, 'no', 'accepted', '2024-06-26 14:40:00', 'Nearly finished'),
+('TSK72240628', 'STD005', '2024-06-28', 6, 117, 118, 1, 18, 'no', 'accepted', '2024-06-28 15:55:00', 'Excellent progress'),
+('TSK73240701', 'STD005', '2024-07-01', 6, 119, 120, 1, 14, 'no', 'accepted', '2024-07-01 14:30:00', 'July start strong'),
+('TSK74240703', 'STD005', '2024-07-03', 6, 121, 122, 1, 16, 'no', 'accepted', '2024-07-03 15:40:00', 'Final pages of 6 juzuk completed - Excellent achievement!');
+
+--STD006 - Siti Fatimah: Excellent - Current Juzuk 7
+-- Juzuk 1: Pages 1-22 (January 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK75240105', 'STD006', '2024-01-05', 1, 1, 3, 1, 15, 'no', 'accepted', '2024-01-05 14:30:00', 'Excellent start - clear and confident'),
+('TSK76240108', 'STD006', '2024-01-08', 1, 4, 6, 1, 20, 'no', 'accepted', '2024-01-08 15:15:00', 'Outstanding tajwid mastery'),
+('TSK77240110', 'STD006', '2024-01-10', 1, 7, 9, 1, 18, 'no', 'accepted', '2024-01-10 14:45:00', 'Exceptional fluency'),
+('TSK78240112', 'STD006', '2024-01-12', 1, 10, 12, 1, 22, 'no', 'accepted', '2024-01-12 16:00:00', 'Perfect rhythm and tone'),
+('TSK79240115', 'STD006', '2024-01-15', 1, 13, 15, 1, 17, 'no', 'accepted', '2024-01-15 14:20:00', 'Impressive memorization aid'),
+('TSK80240117', 'STD006', '2024-01-17', 1, 16, 18, 1, 25, 'no', 'accepted', '2024-01-17 15:30:00', 'Mashallah - excellent progress'),
+('TSK81240119', 'STD006', '2024-01-19', 1, 19, 22, 1, 20, 'no', 'accepted', '2024-01-19 14:10:00', 'Juzuk 1 completed excellently'),
+
+-- Juzuk 2: Pages 23-42 (January-February 2024)
+('TSK82240122', 'STD006', '2024-01-22', 2, 23, 25, 1, 16, 'no', 'accepted', '2024-01-22 15:45:00', 'Seamless transition to Juzuk 2'),
+('TSK83240124', 'STD006', '2024-01-24', 2, 26, 28, 1, 21, 'no', 'accepted', '2024-01-24 14:35:00', 'Maintaining excellent standard'),
+('TSK84240126', 'STD006', '2024-01-26', 2, 29, 31, 1, 19, 'no', 'accepted', '2024-01-26 16:20:00', 'Beautiful recitation'),
+('TSK85240129', 'STD006', '2024-01-29', 2, 32, 34, 1, 14, 'no', 'accepted', '2024-01-29 14:50:00', 'Consistent excellence'),
+('TSK86240131', 'STD006', '2024-01-31', 2, 35, 37, 1, 23, 'no', 'accepted', '2024-01-31 15:10:00', 'January achievement outstanding'),
+('TSK87240202', 'STD006', '2024-02-02', 2, 38, 40, 1, 18, 'no', 'accepted', '2024-02-02 14:25:00', 'February strong start'),
+('TSK88240205', 'STD006', '2024-02-05', 2, 41, 42, 1, 15, 'no', 'accepted', '2024-02-05 15:55:00', 'Juzuk 2 mastered perfectly'),
+
+-- Juzuk 3: Pages 43-62 (February 2024)
+('TSK89240207', 'STD006', '2024-02-07', 3, 43, 45, 1, 20, 'no', 'accepted', '2024-02-07 14:40:00', 'Juzuk 3 excellent beginning'),
+('TSK90240209', 'STD006', '2024-02-09', 3, 46, 48, 1, 17, 'no', 'accepted', '2024-02-09 15:20:00', 'Accelerated pace impressive'),
+('TSK91240212', 'STD006', '2024-02-12', 3, 49, 51, 1, 22, 'no', 'accepted', '2024-02-12 14:15:00', 'Outstanding comprehension'),
+('TSK92240214', 'STD006', '2024-02-14', 3, 52, 54, 1, 16, 'no', 'accepted', '2024-02-14 16:05:00', 'Exceptional performance'),
+('TSK93240216', 'STD006', '2024-02-16', 3, 55, 57, 1, 19, 'no', 'accepted', '2024-02-16 14:30:00', 'Remarkable fluency'),
+('TSK94240219', 'STD006', '2024-02-19', 3, 58, 60, 1, 21, 'no', 'accepted', '2024-02-19 15:40:00', 'Nearly completed'),
+('TSK95240221', 'STD006', '2024-02-21', 3, 61, 62, 1, 18, 'no', 'accepted', '2024-02-21 14:55:00', 'Juzuk 3 completed magnificently'),
+
+-- Juzuk 4: Pages 63-82 (February-March 2024)
+('TSK96240223', 'STD006', '2024-02-23', 4, 63, 65, 1, 15, 'no', 'accepted', '2024-02-23 15:25:00', 'Juzuk 4 powerful start'),
+('TSK97240226', 'STD006', '2024-02-26', 4, 66, 68, 1, 24, 'no', 'accepted', '2024-02-26 14:45:00', 'Advancing brilliantly'),
+('TSK98240228', 'STD006', '2024-02-28', 4, 69, 71, 1, 17, 'no', 'accepted', '2024-02-28 15:10:00', 'February finale excellent'),
+('TSK99240304', 'STD006', '2024-03-04', 4, 72, 74, 1, 20, 'no', 'accepted', '2024-03-04 14:20:00', 'March momentum strong'),
+('TSK100240306', 'STD006', '2024-03-06', 4, 75, 77, 1, 16, 'no', 'accepted', '2024-03-06 16:15:00', 'Exemplary dedication'),
+('TSK101240308', 'STD006', '2024-03-08', 4, 78, 80, 1, 22, 'no', 'accepted', '2024-03-08 14:50:00', 'Almost there'),
+('TSK102240311', 'STD006', '2024-03-11', 4, 81, 82, 1, 14, 'no', 'accepted', '2024-03-11 15:30:00', 'Juzuk 4 achieved excellently'),
+
+-- Juzuk 5: Pages 83-102 (March 2024)
+('TSK103240313', 'STD006', '2024-03-13', 5, 83, 85, 1, 19, 'no', 'accepted', '2024-03-13 14:35:00', 'Juzuk 5 stellar beginning'),
+('TSK104240315', 'STD006', '2024-03-15', 5, 86, 88, 1, 21, 'no', 'accepted', '2024-03-15 15:45:00', 'Maintaining excellence'),
+('TSK105240318', 'STD006', '2024-03-18', 5, 89, 91, 1, 18, 'no', 'accepted', '2024-03-18 14:25:00', 'Midpoint mastery'),
+('TSK106240320', 'STD006', '2024-03-20', 5, 92, 94, 1, 23, 'no', 'accepted', '2024-03-20 16:00:00', 'Incredible pace'),
+('TSK107240322', 'STD006', '2024-03-22', 5, 95, 97, 1, 15, 'no', 'accepted', '2024-03-22 14:40:00', 'Nearing completion'),
+('TSK108240325', 'STD006', '2024-03-25', 5, 98, 100, 1, 20, 'no', 'accepted', '2024-03-25 15:15:00', 'Final stretch superb'),
+('TSK109240327', 'STD006', '2024-03-27', 5, 101, 102, 1, 17, 'no', 'accepted', '2024-03-27 14:20:00', 'Juzuk 5 completed perfectly'),
+
+-- Juzuk 6: Pages 103-122 (March-April 2024)
+('TSK110240329', 'STD006', '2024-03-29', 6, 103, 105, 1, 16, 'no', 'accepted', '2024-03-29 15:35:00', 'Juzuk 6 excellent launch'),
+('TSK111240401', 'STD006', '2024-04-01', 6, 106, 108, 1, 22, 'no', 'accepted', '2024-04-01 14:55:00', 'April achievement high'),
+('TSK112240403', 'STD006', '2024-04-03', 6, 109, 111, 1, 19, 'no', 'accepted', '2024-04-03 15:20:00', 'Sustained excellence'),
+('TSK113240405', 'STD006', '2024-04-05', 6, 112, 114, 1, 14, 'no', 'accepted', '2024-04-05 14:45:00', 'Remarkable consistency'),
+('TSK114240408', 'STD006', '2024-04-08', 6, 115, 117, 1, 21, 'no', 'accepted', '2024-04-08 16:10:00', 'Near completion'),
+('TSK115240410', 'STD006', '2024-04-10', 6, 118, 120, 1, 18, 'no', 'accepted', '2024-04-10 14:30:00', 'Almost finished'),
+('TSK116240412', 'STD006', '2024-04-12', 6, 121, 122, 1, 15, 'no', 'accepted', '2024-04-12 15:45:00', 'Juzuk 6 mastered brilliantly'),
+
+-- Juzuk 7: Pages 123-142 (April-May 2024)
+('TSK117240415', 'STD006', '2024-04-15', 7, 123, 125, 1, 17, 'no', 'accepted', '2024-04-15 14:50:00', 'Juzuk 7 outstanding start'),
+('TSK118240417', 'STD006', '2024-04-17', 7, 126, 128, 1, 20, 'no', 'accepted', '2024-04-17 15:40:00', 'Ahead of schedule - excellent'),
+('TSK119240419', 'STD006', '2024-04-19', 7, 129, 131, 1, 16, 'no', 'accepted', '2024-04-19 14:15:00', 'Exceptional achievement'),
+('TSK120240422', 'STD006', '2024-04-22', 7, 132, 134, 1, 23, 'no', 'repeated', '2024-04-22 16:05:00', 'Minor adjustment needed - still excellent level'),
+('TSK121240424', 'STD006', '2024-04-24', 7, 132, 134, 1, 23, 'no', 'accepted', '2024-04-24 14:40:00', 'Perfect - back to excellent form'),
+('TSK122240426', 'STD006', '2024-04-26', 7, 135, 137, 1, 19, 'no', 'accepted', '2024-04-26 15:25:00', 'Recovering magnificently'),
+('TSK123240429', 'STD006', '2024-04-29', 7, 138, 140, 1, 14, 'no', 'accepted', '2024-04-29 14:50:00', 'Nearly completed 7th juzuk'),
+('TSK124240502', 'STD006', '2024-05-02', 7, 141, 142, 1, 18, 'no', 'accepted', '2024-05-02 15:15:00', 'Juzuk 7 completed - Exceptional achievement! Ahead of all expectations'),
+
+-- Continue with advanced work - Beginning Juzuk 8 (May 2024 - Current)
+('TSK125240506', 'STD006', '2024-05-06', 8, 143, 145, 1, 21, 'no', 'accepted', '2024-05-06 14:35:00', 'Beginning Juzuk 8 - Outstanding student'),
+('TSK126240508', 'STD006', '2024-05-08', 8, 146, 148, 1, 17, 'no', 'accepted', '2024-05-08 15:45:00', 'Exceeding all expectations'),
+('TSK127240510', 'STD006', '2024-05-10', 8, 149, 151, 1, 22, 'no', 'accepted', '2024-05-10 14:25:00', 'Remarkable progress beyond target'),
+('TSK128240513', 'STD006', '2024-05-13', 8, 152, 154, 1, 16, 'no', 'accepted', '2024-05-13 15:30:00', 'Top performer in class'),
+('TSK129240515', 'STD006', '2024-05-15', 8, 155, 157, 1, 20, 'no', 'accepted', '2024-05-15 14:20:00', 'Model student achievement'),
+('TSK130240517', 'STD006', '2024-05-17', 8, 158, 160, 1, 18, 'no', 'accepted', '2024-05-17 16:00:00', 'Inspiring performance'),
+('TSK131240520', 'STD006', '2024-05-20', 8, 161, 162, 1, 15, 'no', 'accepted', '2024-05-20 14:45:00', 'Partial Juzuk 8 - Well ahead of curriculum'),
+
+-- Recent submissions (2025) - Advanced revision and consolidation
+('TSK132250107', 'STD006', '2025-01-07', 7, 123, 127, 1, 25, 'no', 'accepted', '2025-01-07 15:10:00', 'Excellent revision of Juzuk 7'),
+('TSK133250109', 'STD006', '2025-01-09', 7, 128, 132, 1, 20, 'no', 'accepted', '2025-01-09 14:55:00', 'Maintaining mastery'),
+('TSK134250114', 'STD006', '2025-01-14', 7, 133, 137, 1, 18, 'no', 'accepted', '2025-01-14 15:35:00', 'Consolidating knowledge'),
+('TSK135250116', 'STD006', '2025-01-16', 7, 138, 142, 1, 22, 'no', 'accepted', '2025-01-16 14:30:00', 'Complete Juzuk 7 revision excellent'),
+('TSK136250121', 'STD006', '2025-01-21', 8, 143, 147, 1, 17, 'no', 'accepted', '2025-01-21 15:40:00', 'Juzuk 8 revision superb'),
+('TSK137250123', 'STD006', '2025-01-23', 8, 148, 152, 1, 21, 'no', 'accepted', '2025-01-23 14:25:00', 'Advanced level maintained'),
+('TSK138250128', 'STD006', '2025-01-28', 8, 153, 157, 1, 19, 'no', 'accepted', '2025-01-28 16:15:00', 'Exceptional retention'),
+('TSK139250130', 'STD006', '2025-01-30', 8, 158, 162, 1, 16, 'no', 'accepted', '2025-01-30 14:50:00', 'January completion outstanding'),
+('TSK140250204', 'STD006', '2025-02-04', 7, 125, 130, 1, 24, 'no', 'accepted', '2025-02-04 15:25:00', 'February mixed revision excellent'),
+('TSK141250206', 'STD006', '2025-02-06', 7, 131, 135, 1, 14, 'no', 'accepted', '2025-02-06 14:40:00', 'Perfect consistency'),
+('TSK142250211', 'STD006', '2025-02-11', 7, 136, 140, 1, 23, 'no', 'accepted', '2025-02-11 15:55:00', 'Mid-February excellence'),
+('TSK143250213', 'STD006', '2025-02-13', 7, 141, 142, 1, 18, 'no', 'accepted', '2025-02-13 14:30:00', 'Juzuk 7 complete mastery'),
+('TSK144250218', 'STD006', '2025-02-18', 8, 143, 148, 1, 20, 'no', 'accepted', '2025-02-18 15:40:00', 'Juzuk 8 strong revision'),
+('TSK145250220', 'STD006', '2025-02-20', 8, 149, 154, 1, 17, 'no', 'accepted', '2025-02-20 14:25:00', 'Advanced work excellent'),
+('TSK146250225', 'STD006', '2025-02-25', 8, 155, 160, 1, 22, 'no', 'accepted', '2025-02-25 16:10:00', 'February finale superb'),
+('TSK147250227', 'STD006', '2025-02-27', 8, 161, 162, 1, 15, 'no', 'accepted', '2025-02-27 14:45:00', 'Partial Juzuk 8 mastery'),
+('TSK148250304', 'STD006', '2025-03-04', 7, 130, 135, 1, 19, 'no', 'accepted', '2025-03-04 15:20:00', 'March revision excellent'),
+('TSK149250306', 'STD006', '2025-03-06', 7, 136, 142, 1, 21, 'no', 'accepted', '2025-03-06 14:35:00', 'Complete section mastery'),
+('TSK150250311', 'STD006', '2025-03-11', 8, 145, 150, 1, 16, 'no', 'accepted', '2025-03-11 15:50:00', 'Advanced progression'),
+('TSK151250313', 'STD006', '2025-03-13', 8, 151, 156, 1, 24, 'no', 'accepted', '2025-03-13 14:20:00', 'Outstanding capability'),
+('TSK152250318', 'STD006', '2025-03-18', 8, 157, 162, 1, 18, 'no', 'accepted', '2025-03-18 16:05:00', 'March achievement high'),
+('TSK153250320', 'STD006', '2025-03-20', 7, 123, 128, 1, 20, 'no', 'accepted', '2025-03-20 14:30:00', 'Mixed review outstanding'),
+('TSK154250325', 'STD006', '2025-03-25', 7, 129, 134, 1, 17, 'no', 'accepted', '2025-03-25 15:40:00', 'Consistent excellence'),
+('TSK155250327', 'STD006', '2025-03-27', 7, 135, 142, 1, 22, 'no', 'accepted', '2025-03-27 14:55:00', 'March completion superb'),
+('TSK156250401', 'STD006', '2025-04-01', 8, 143, 148, 1, 15, 'no', 'accepted', '2025-04-01 15:25:00', 'April beginning strong'),
+('TSK157250403', 'STD006', '2025-04-03', 8, 149, 154, 1, 21, 'no', 'accepted', '2025-04-03 14:45:00', 'Sustained mastery'),
+('TSK158250408', 'STD006', '2025-04-08', 8, 155, 160, 1, 19, 'no', 'accepted', '2025-04-08 15:10:00', 'Advanced work maintained'),
+('TSK159250410', 'STD006', '2025-04-10', 8, 161, 162, 1, 16, 'no', 'accepted', '2025-04-10 14:20:00', 'Partial completion excellent'),
+('TSK160250415', 'STD006', '2025-04-15', 7, 125, 132, 1, 23, 'no', 'accepted', '2025-04-15 16:15:00', 'Mid-April revision outstanding'),
+('TSK161250417', 'STD006', '2025-04-17', 7, 133, 140, 1, 14, 'no', 'accepted', '2025-04-17 14:50:00', 'Comprehensive review'),
+('TSK162250422', 'STD006', '2025-04-22', 7, 141, 142, 1, 18, 'no', 'accepted', '2025-04-22 15:30:00', 'Juzuk 7 complete mastery'),
+('TSK163250424', 'STD006', '2025-04-24', 8, 145, 152, 1, 20, 'no', 'accepted', '2025-04-24 14:35:00', 'Juzuk 8 progress excellent'),
+('TSK164250429', 'STD006', '2025-04-29', 8, 153, 160, 1, 17, 'no', 'accepted', '2025-04-29 15:45:00', 'April finale superb'),
+('TSK165250502', 'STD006', '2025-05-02', 8, 161, 162, 1, 22, 'no', 'accepted', '2025-05-02 14:25:00', 'May beginning strong'),
+('TSK166250506', 'STD006', '2025-05-06', 7, 127, 134, 1, 16, 'no', 'accepted', '2025-05-06 16:00:00', 'Mixed revision excellent'),
+('TSK167250508', 'STD006', '2025-05-08', 7, 135, 142, 1, 21, 'no', 'accepted', '2025-05-08 14:40:00', 'Complete section review'),
+('TSK168250513', 'STD006', '2025-05-13', 8, 143, 150, 1, 19, 'no', 'accepted', '2025-05-13 15:15:00', 'Advanced progression maintained'),
+('TSK169250515', 'STD006', '2025-05-15', 8, 151, 158, 1, 15, 'no', 'accepted', '2025-05-15 14:55:00', 'Outstanding advancement'),
+('TSK170250520', 'STD006', '2025-05-20', 8, 159, 162, 1, 24, 'no', 'accepted', '2025-05-20 15:35:00', 'Mid-May achievement high'),
+('TSK171250522', 'STD006', '2025-05-22', 7, 130, 137, 1, 18, 'no', 'accepted', '2025-05-22 14:30:00', 'Comprehensive mastery'),
+('TSK172250527', 'STD006', '2025-05-27', 7, 138, 142, 1, 20, 'no', 'accepted', '2025-05-27 15:40:00', 'Final section excellent'),
+('TSK173250529', 'STD006', '2025-05-29', 8, 145, 152, 1, 17, 'no', 'accepted', '2025-05-29 14:25:00', 'May completion outstanding'),
+('TSK174250603', 'STD006', '2025-06-03', 8, 153, 162, 1, 22, 'no', 'accepted', '2025-06-03 16:10:00', 'June achievement - Model student performance continues');
+
+--STD007 - Nur Syahirah: Below Average - Current Juzuk 4
+-- Juzuk 1: Pages 1-22 (January 2024 - May 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK175240110', 'STD007', '2024-01-10', 1, 1, 1, 1, 7, 'no', 'repeated', '2024-01-10 14:30:00', 'Need to practice Fatihah pronunciation'),
+('TSK176240115', 'STD007', '2024-01-15', 1, 1, 1, 1, 7, 'no', 'repeated', '2024-01-15 15:15:00', 'Improvement needed in makharijul huruf'),
+('TSK177240118', 'STD007', '2024-01-18', 1, 1, 1, 1, 7, 'no', 'accepted', '2024-01-18 14:45:00', 'Better, keep practicing'),
+('TSK178240122', 'STD007', '2024-01-22', 1, 2, 2, 1, 15, 'no', 'repeated', '2024-01-22 16:00:00', 'Work on tajwid rules'),
+('TSK179240125', 'STD007', '2024-01-25', 1, 2, 2, 1, 15, 'no', 'accepted', '2024-01-25 14:20:00', 'Slight improvement'),
+('TSK180240129', 'STD007', '2024-01-29', 1, 3, 3, 1, 20, 'no', 'repeated', '2024-01-29 15:30:00', 'Review mad rules'),
+('TSK181240201', 'STD007', '2024-02-01', 1, 3, 3, 1, 20, 'no', 'accepted', '2024-02-01 14:10:00', 'Getting better slowly'),
+('TSK182240205', 'STD007', '2024-02-05', 1, 4, 4, 1, 22, 'no', 'repeated', '2024-02-05 15:45:00', 'Still struggling with long vowels'),
+('TSK183240208', 'STD007', '2024-02-08', 1, 4, 4, 1, 22, 'no', 'accepted', '2024-02-08 14:35:00', 'Progress made'),
+('TSK184240212', 'STD007', '2024-02-12', 1, 5, 5, 1, 17, 'no', 'repeated', '2024-02-12 16:20:00', 'Practice more at home'),
+('TSK185240215', 'STD007', '2024-02-15', 1, 5, 5, 1, 17, 'no', 'accepted', '2024-02-15 14:50:00', 'Gradual improvement'),
+('TSK186240219', 'STD007', '2024-02-19', 1, 6, 6, 1, 19, 'no', 'repeated', '2024-02-19 15:10:00', 'Focus on fluency'),
+('TSK187240222', 'STD007', '2024-02-22', 1, 6, 6, 1, 19, 'no', 'accepted', '2024-02-22 14:25:00', 'Better preparation shown'),
+('TSK188240226', 'STD007', '2024-02-26', 1, 7, 7, 1, 21, 'no', 'repeated', '2024-02-26 15:55:00', 'Continue working on rhythm'),
+('TSK189240229', 'STD007', '2024-02-29', 1, 7, 7, 1, 21, 'no', 'accepted', '2024-02-29 14:40:00', 'Improvement noted'),
+('TSK190240304', 'STD007', '2024-03-04', 1, 8, 8, 1, 16, 'no', 'repeated', '2024-03-04 15:20:00', 'Need consistent practice'),
+('TSK191240307', 'STD007', '2024-03-07', 1, 8, 8, 1, 16, 'no', 'accepted', '2024-03-07 14:15:00', 'Slowly getting there'),
+('TSK192240311', 'STD007', '2024-03-11', 1, 9, 9, 1, 18, 'no', 'repeated', '2024-03-11 16:05:00', 'Review basic rules'),
+('TSK193240314', 'STD007', '2024-03-14', 1, 9, 9, 1, 18, 'no', 'accepted', '2024-03-14 14:30:00', 'Small steps forward'),
+('TSK194240318', 'STD007', '2024-03-18', 1, 10, 10, 1, 24, 'no', 'repeated', '2024-03-18 15:40:00', 'Extra practice needed'),
+('TSK195240321', 'STD007', '2024-03-21', 1, 10, 10, 1, 24, 'no', 'accepted', '2024-03-21 14:55:00', 'Getting more confident'),
+('TSK196240325', 'STD007', '2024-03-25', 1, 11, 11, 1, 14, 'no', 'repeated', '2024-03-25 15:25:00', 'Keep trying'),
+('TSK197240328', 'STD007', '2024-03-28', 1, 11, 11, 1, 14, 'no', 'accepted', '2024-03-28 14:45:00', 'Progress acknowledged'),
+('TSK198240401', 'STD007', '2024-04-01', 1, 12, 12, 1, 20, 'no', 'repeated', '2024-04-01 15:10:00', 'April - fresh start needed'),
+('TSK199240404', 'STD007', '2024-04-04', 1, 12, 12, 1, 20, 'no', 'accepted', '2024-04-04 14:20:00', 'Better focus shown'),
+('TSK200240408', 'STD007', '2024-04-08', 1, 13, 13, 1, 17, 'no', 'repeated', '2024-04-08 16:15:00', 'Continue daily practice'),
+('TSK201240411', 'STD007', '2024-04-11', 1, 13, 13, 1, 17, 'no', 'accepted', '2024-04-11 14:50:00', 'Persistence paying off'),
+('TSK202240415', 'STD007', '2024-04-15', 1, 14, 14, 1, 22, 'no', 'repeated', '2024-04-15 15:30:00', 'Mid-month review needed'),
+('TSK203240418', 'STD007', '2024-04-18', 1, 14, 14, 1, 22, 'no', 'accepted', '2024-04-18 14:35:00', 'Gradual improvement'),
+('TSK204240422', 'STD007', '2024-04-22', 1, 15, 15, 1, 15, 'no', 'repeated', '2024-04-22 15:45:00', 'Almost there'),
+('TSK205240425', 'STD007', '2024-04-25', 1, 15, 15, 1, 15, 'no', 'accepted', '2024-04-25 14:25:00', 'Good effort'),
+('TSK206240429', 'STD007', '2024-04-29', 1, 16, 16, 1, 19, 'no', 'repeated', '2024-04-29 16:00:00', 'End of April push'),
+('TSK207240502', 'STD007', '2024-05-02', 1, 16, 16, 1, 19, 'no', 'accepted', '2024-05-02 14:40:00', 'May start positive'),
+('TSK208240506', 'STD007', '2024-05-06', 1, 17, 17, 1, 16, 'no', 'repeated', '2024-05-06 15:15:00', 'Keep going'),
+('TSK209240509', 'STD007', '2024-05-09', 1, 17, 17, 1, 16, 'no', 'accepted', '2024-05-09 14:20:00', 'Slowly improving'),
+('TSK210240513', 'STD007', '2024-05-13', 1, 18, 18, 1, 21, 'no', 'repeated', '2024-05-13 15:35:00', 'Mid-May practice more'),
+('TSK211240516', 'STD007', '2024-05-16', 1, 18, 18, 1, 21, 'no', 'accepted', '2024-05-16 14:55:00', 'Getting closer'),
+('TSK212240520', 'STD007', '2024-05-20', 1, 19, 19, 1, 18, 'no', 'repeated', '2024-05-20 15:20:00', 'Review needed'),
+('TSK213240523', 'STD007', '2024-05-23', 1, 19, 19, 1, 18, 'no', 'accepted', '2024-05-23 14:45:00', 'Progress made'),
+('TSK214240527', 'STD007', '2024-05-27', 1, 20, 20, 1, 23, 'no', 'repeated', '2024-05-27 15:50:00', 'Almost finished Juzuk 1'),
+('TSK215240530', 'STD007', '2024-05-30', 1, 20, 20, 1, 23, 'no', 'accepted', '2024-05-30 14:30:00', 'Good persistence'),
+('TSK216240603', 'STD007', '2024-06-03', 1, 21, 21, 1, 17, 'no', 'repeated', '2024-06-03 15:40:00', 'Final push for Juzuk 1'),
+('TSK217240606', 'STD007', '2024-06-06', 1, 21, 21, 1, 17, 'no', 'accepted', '2024-06-06 14:25:00', 'Nearly there'),
+('TSK218240610', 'STD007', '2024-06-10', 1, 22, 22, 1, 20, 'no', 'repeated', '2024-06-10 16:05:00', 'Last page of Juzuk 1'),
+('TSK219240613', 'STD007', '2024-06-13', 1, 22, 22, 1, 20, 'no', 'accepted', '2024-06-13 14:50:00', 'Juzuk 1 completed - Well done for not giving up!'),
+
+-- Juzuk 2: Pages 23-42 (June 2024 - October 2024)
+('TSK220240617', 'STD007', '2024-06-17', 2, 23, 23, 1, 14, 'no', 'repeated', '2024-06-17 15:25:00', 'New juzuk - fresh start'),
+('TSK221240620', 'STD007', '2024-06-20', 2, 23, 23, 1, 14, 'no', 'accepted', '2024-06-20 14:35:00', 'Juzuk 2 beginning'),
+('TSK222240624', 'STD007', '2024-06-24', 2, 24, 24, 1, 18, 'no', 'repeated', '2024-06-24 15:45:00', 'Continue practice'),
+('TSK223240627', 'STD007', '2024-06-27', 2, 24, 24, 1, 18, 'no', 'accepted', '2024-06-27 14:20:00', 'Slow but steady'),
+('TSK224240701', 'STD007', '2024-07-01', 2, 25, 25, 1, 22, 'no', 'repeated', '2024-07-01 16:10:00', 'July - keep going'),
+('TSK225240704', 'STD007', '2024-07-04', 2, 25, 25, 1, 22, 'no', 'accepted', '2024-07-04 14:40:00', 'Progress noted'),
+('TSK226240708', 'STD007', '2024-07-08', 2, 26, 26, 1, 16, 'no', 'repeated', '2024-07-08 15:15:00', 'Mid-July review'),
+('TSK227240711', 'STD007', '2024-07-11', 2, 26, 26, 1, 16, 'no', 'accepted', '2024-07-11 14:55:00', 'Getting better'),
+('TSK228240715', 'STD007', '2024-07-15', 2, 27, 27, 1, 19, 'no', 'repeated', '2024-07-15 15:30:00', 'Practice more'),
+('TSK229240718', 'STD007', '2024-07-18', 2, 27, 27, 1, 19, 'no', 'accepted', '2024-07-18 14:25:00', 'Improvement shown'),
+('TSK230240722', 'STD007', '2024-07-22', 2, 28, 28, 1, 21, 'no', 'repeated', '2024-07-22 15:55:00', 'Keep trying'),
+('TSK231240725', 'STD007', '2024-07-25', 2, 28, 28, 1, 21, 'no', 'accepted', '2024-07-25 14:45:00', 'Progress made'),
+('TSK232240729', 'STD007', '2024-07-29', 2, 29, 29, 1, 15, 'no', 'repeated', '2024-07-29 15:20:00', 'End of July push'),
+('TSK233240801', 'STD007', '2024-08-01', 2, 29, 29, 1, 15, 'no', 'accepted', '2024-08-01 14:30:00', 'August start good'),
+('TSK234240805', 'STD007', '2024-08-05', 2, 30, 30, 1, 20, 'no', 'repeated', '2024-08-05 15:40:00', 'Midpoint of Juzuk 2'),
+('TSK235240808', 'STD007', '2024-08-08', 2, 30, 30, 1, 20, 'no', 'accepted', '2024-08-08 14:15:00', 'Halfway through'),
+('TSK236240812', 'STD007', '2024-08-12', 2, 31, 31, 1, 17, 'no', 'repeated', '2024-08-12 16:05:00', 'Continue efforts'),
+('TSK237240815', 'STD007', '2024-08-15', 2, 31, 31, 1, 17, 'no', 'accepted', '2024-08-15 14:50:00', 'Getting there'),
+('TSK238240819', 'STD007', '2024-08-19', 2, 32, 32, 1, 24, 'no', 'repeated', '2024-08-19 15:25:00', 'Practice longer verses'),
+('TSK239240822', 'STD007', '2024-08-22', 2, 32, 32, 1, 24, 'no', 'accepted', '2024-08-22 14:35:00', 'Better preparation'),
+('TSK240240826', 'STD007', '2024-08-26', 2, 33, 33, 1, 16, 'no', 'repeated', '2024-08-26 15:50:00', 'Late August review'),
+('TSK241240829', 'STD007', '2024-08-29', 2, 33, 33, 1, 16, 'no', 'accepted', '2024-08-29 14:25:00', 'Progress acknowledged'),
+('TSK242240902', 'STD007', '2024-09-02', 2, 34, 34, 1, 19, 'no', 'repeated', '2024-09-02 15:40:00', 'September start'),
+('TSK243240905', 'STD007', '2024-09-05', 2, 34, 34, 1, 19, 'no', 'accepted', '2024-09-05 14:20:00', 'New month progress'),
+('TSK244240909', 'STD007', '2024-09-09', 2, 35, 35, 1, 22, 'no', 'repeated', '2024-09-09 16:15:00', 'Mid-September effort'),
+('TSK245240912', 'STD007', '2024-09-12', 2, 35, 35, 1, 22, 'no', 'accepted', '2024-09-12 14:45:00', 'Slow improvement'),
+('TSK246240916', 'STD007', '2024-09-16', 2, 36, 36, 1, 18, 'no', 'repeated', '2024-09-16 15:30:00', 'Continue practice'),
+('TSK247240919', 'STD007', '2024-09-19', 2, 36, 36, 1, 18, 'no', 'accepted', '2024-09-19 14:55:00', 'Getting closer to end'),
+('TSK248240923', 'STD007', '2024-09-23', 2, 37, 37, 1, 21, 'no', 'repeated', '2024-09-23 15:15:00', 'Nearly there'),
+('TSK249240926', 'STD007', '2024-09-26', 2, 37, 37, 1, 21, 'no', 'accepted', '2024-09-26 14:40:00', 'Progress made'),
+('TSK250240930', 'STD007', '2024-09-30', 2, 38, 38, 1, 15, 'no', 'repeated', '2024-09-30 15:45:00', 'End of September'),
+('TSK251241003', 'STD007', '2024-10-03', 2, 38, 38, 1, 15, 'no', 'accepted', '2024-10-03 14:30:00', 'October start'),
+('TSK252241007', 'STD007', '2024-10-07', 2, 39, 39, 1, 23, 'no', 'repeated', '2024-10-07 15:35:00', 'Almost finished'),
+('TSK253241010', 'STD007', '2024-10-10', 2, 39, 39, 1, 23, 'no', 'accepted', '2024-10-10 14:25:00', 'Nearly done'),
+('TSK254241014', 'STD007', '2024-10-14', 2, 40, 40, 1, 17, 'no', 'repeated', '2024-10-14 16:00:00', 'Final pages coming'),
+('TSK255241017', 'STD007', '2024-10-17', 2, 40, 40, 1, 17, 'no', 'accepted', '2024-10-17 14:50:00', 'Good persistence'),
+('TSK256241021', 'STD007', '2024-10-21', 2, 41, 41, 1, 20, 'no', 'repeated', '2024-10-21 15:20:00', 'Last stretch'),
+('TSK257241024', 'STD007', '2024-10-24', 2, 41, 41, 1, 20, 'no', 'accepted', '2024-10-24 14:35:00', 'Almost there'),
+('TSK258241028', 'STD007', '2024-10-28', 2, 42, 42, 1, 16, 'no', 'repeated', '2024-10-28 15:55:00', 'Final page Juzuk 2'),
+('TSK259241031', 'STD007', '2024-10-31', 2, 42, 42, 1, 16, 'no', 'accepted', '2024-10-31 14:45:00', 'Juzuk 2 completed - Great perseverance!'),
+
+-- Juzuk 3: Pages 43-62 (November 2024 - March 2025)
+('TSK260241104', 'STD007', '2024-11-04', 3, 43, 43, 1, 19, 'no', 'repeated', '2024-11-04 15:25:00', 'Juzuk 3 beginning'),
+('TSK261241107', 'STD007', '2024-11-07', 3, 43, 43, 1, 19, 'no', 'accepted', '2024-11-07 14:40:00', 'November start'),
+('TSK262241111', 'STD007', '2024-11-11', 3, 44, 44, 1, 22, 'no', 'repeated', '2024-11-11 15:50:00', 'Mid-November review'),
+('TSK263241114', 'STD007', '2024-11-14', 3, 44, 44, 1, 22, 'no', 'accepted', '2024-11-14 14:20:00', 'Slow progress'),
+('TSK264241118', 'STD007', '2024-11-18', 3, 45, 45, 1, 14, 'no', 'repeated', '2024-11-18 16:10:00', 'Continue effort'),
+('TSK265241121', 'STD007', '2024-11-21', 3, 45, 45, 1, 14, 'no', 'accepted', '2024-11-21 14:55:00', 'Getting better'),
+('TSK266241125', 'STD007', '2024-11-25', 3, 46, 46, 1, 18, 'no', 'repeated', '2024-11-25 15:30:00', 'Late November push'),
+('TSK267241128', 'STD007', '2024-11-28', 3, 46, 46, 1, 18, 'no', 'accepted', '2024-11-28 14:35:00', 'Month end progress'),
+('TSK268241202', 'STD007', '2024-12-02', 3, 47, 47, 1, 21, 'no', 'repeated', '2024-12-02 15:45:00', 'December beginning'),
+('TSK269241205', 'STD007', '2024-12-05', 3, 47, 47, 1, 21, 'no', 'accepted', '2024-12-05 14:25:00', 'Winter progress'),
+('TSK270241209', 'STD007', '2024-12-09', 3, 48, 48, 1, 17, 'no', 'repeated', '2024-12-09 16:00:00', 'Mid-December review'),
+('TSK271241212', 'STD007', '2024-12-12', 3, 48, 48, 1, 17, 'no', 'accepted', '2024-12-12 14:50:00', 'Improvement noted'),
+('TSK272241216', 'STD007', '2024-12-16', 3, 49, 49, 1, 24, 'no', 'repeated', '2024-12-16 15:15:00', 'Keep going'),
+('TSK273241219', 'STD007', '2024-12-19', 3, 49, 49, 1, 24, 'no', 'accepted', '2024-12-19 14:40:00', 'Year end push'),
+('TSK274241223', 'STD007', '2024-12-23', 3, 50, 50, 1, 16, 'no', 'repeated', '2024-12-23 15:35:00', 'Christmas week effort'),
+('TSK275250102', 'STD007', '2025-01-02', 3, 50, 50, 1, 16, 'no', 'accepted', '2025-01-02 14:30:00', 'New year start'),
+('TSK276250106', 'STD007', '2025-01-06', 3, 51, 51, 1, 20, 'no', 'repeated', '2025-01-06 15:40:00', 'January fresh start'),
+('TSK277250109', 'STD007', '2025-01-09', 3, 51, 51, 1, 20, 'no', 'accepted', '2025-01-09 14:15:00', 'New year progress'),
+('TSK278250113', 'STD007', '2025-01-13', 3, 52, 52, 1, 18, 'no', 'repeated', '2025-01-13 16:05:00', 'Mid-January review'),
+('TSK279250116', 'STD007', '2025-01-16', 3, 52, 52, 1, 18, 'no', 'accepted', '2025-01-16 14:45:00', 'Gradual improvement'),
+('TSK280250120', 'STD007', '2025-01-20', 3, 53, 53, 1, 23, 'no', 'repeated', '2025-01-20 15:25:00', 'Continue practice'),
+('TSK281250123', 'STD007', '2025-01-23', 3, 53, 53, 1, 23, 'no', 'accepted', '2025-01-23 14:55:00', 'Progress made'),
+('TSK282250127', 'STD007', '2025-01-27', 3, 54, 54, 1, 15, 'no', 'repeated', '2025-01-27 15:50:00', 'Late January effort'),
+('TSK283250130', 'STD007', '2025-01-30', 3, 54, 54, 1, 15, 'no', 'accepted', '2025-01-30 14:20:00', 'Month end good'),
+('TSK284250203', 'STD007', '2025-02-03', 3, 55, 55, 1, 19, 'no', 'repeated', '2025-02-03 15:35:00', 'February beginning'),
+('TSK285250206', 'STD007', '2025-02-06', 3, 55, 55, 1, 19, 'no', 'accepted', '2025-02-06 14:40:00', 'New month progress'),
+('TSK286250210', 'STD007', '2025-02-10', 3, 56, 56, 1, 22, 'no', 'repeated', '2025-02-10 15:45:00', 'Mid-February review'),
+('TSK287250213', 'STD007', '2025-02-13', 3, 56, 56, 1, 22, 'no', 'accepted', '2025-02-13 14:25:00', 'Getting there'),
+('TSK288250217', 'STD007', '2025-02-17', 3, 57, 57, 1, 17, 'no', 'repeated', '2025-02-17 16:00:00', 'Continue efforts'),
+('TSK289250220', 'STD007', '2025-02-20', 3, 57, 57, 1, 17, 'no', 'accepted', '2025-02-20 14:50:00', 'Improvement shown'),
+('TSK290250224', 'STD007', '2025-02-24', 3, 58, 58, 1, 21, 'no', 'repeated', '2025-02-24 15:20:00', 'Late February push'),
+('TSK291250227', 'STD007', '2025-02-27', 3, 58, 58, 1, 21, 'no', 'accepted', '2025-02-27 14:35:00', 'Month end progress'),
+('TSK292250303', 'STD007', '2025-03-03', 3, 59, 59, 1, 16, 'no', 'repeated', '2025-03-03 15:55:00', 'March beginning'),
+('TSK293250306', 'STD007', '2025-03-06', 3, 59, 59, 1, 16, 'no', 'accepted', '2025-03-06 14:45:00', 'March progress'),
+('TSK294250310', 'STD007', '2025-03-10', 3, 60, 60, 1, 20, 'no', 'repeated', '2025-03-10 15:30:00', 'Mid-March review'),
+('TSK295250313', 'STD007', '2025-03-13', 3, 60, 60, 1, 20, 'no', 'accepted', '2025-03-13 14:25:00', 'Getting closer'),
+('TSK296250317', 'STD007', '2025-03-17', 3, 61, 61, 1, 18, 'no', 'repeated', '2025-03-17 15:40:00', 'Almost finished Juzuk 3'),
+('TSK297250320', 'STD007', '2025-03-20', 3, 61, 61, 1, 18, 'no', 'accepted', '2025-03-20 14:55:00', 'Nearly there'),
+('TSK298250324', 'STD007', '2025-03-24', 3, 62, 62, 1, 15, 'no', 'repeated', '2025-03-24 15:15:00', 'Final page Juzuk 3'),
+('TSK299250327', 'STD007', '2025-03-27', 3, 62, 62, 1, 15, 'no', 'accepted', '2025-03-27 14:40:00', 'Juzuk 3 completed - Excellent perseverance!'),
+
+-- Juzuk 4: Pages 63-82 (April 2025 - Current)
+('TSK300250331', 'STD007', '2025-03-31', 4, 63, 63, 1, 19, 'no', 'repeated', '2025-03-31 15:25:00', 'Juzuk 4 beginning - new challenge'),
+('TSK301250403', 'STD007', '2025-04-03', 4, 63, 63, 1, 19, 'no', 'accepted', '2025-04-03 14:30:00', 'April start - Juzuk 4 begun'),
+('TSK302250407', 'STD007', '2025-04-07', 4, 64, 64, 1, 22, 'no', 'repeated', '2025-04-07 15:45:00', 'Continue with patience'),
+('TSK303250410', 'STD007', '2025-04-10', 4, 64, 64, 1, 22, 'no', 'accepted', '2025-04-10 14:20:00', 'Slow but steady progress'),
+('TSK304250414', 'STD007', '2025-04-14', 4, 65, 65, 1, 17, 'no', 'repeated', '2025-04-14 16:00:00', 'Mid-April effort'),
+('TSK305250417', 'STD007', '2025-04-17', 4, 65, 65, 1, 17, 'no', 'accepted', '2025-04-17 14:50:00', 'Getting better'),
+('TSK306250421', 'STD007', '2025-04-21', 4, 66, 66, 1, 21, 'no', 'repeated', '2025-04-21 15:35:00', 'Keep practicing'),
+('TSK307250424', 'STD007', '2025-04-24', 4, 66, 66, 1, 21, 'no', 'accepted', '2025-04-24 14:25:00', 'Progress acknowledged'),
+('TSK308250428', 'STD007', '2025-04-28', 4, 67, 67, 1, 16, 'no', 'repeated', '2025-04-28 15:50:00', 'End of April push'),
+('TSK309250502', 'STD007', '2025-05-02', 4, 67, 67, 1, 16, 'no', 'accepted', '2025-05-02 14:35:00', 'May beginning good'),
+('TSK310250505', 'STD007', '2025-05-05', 4, 68, 68, 1, 24, 'no', 'repeated', '2025-05-05 15:40:00', 'Early May review'),
+('TSK311250508', 'STD007', '2025-05-08', 4, 68, 68, 1, 24, 'no', 'accepted', '2025-05-08 14:15:00', 'Improvement noted'),
+('TSK312250512', 'STD007', '2025-05-12', 4, 69, 69, 1, 18, 'no', 'repeated', '2025-05-12 16:05:00', 'Mid-May effort'),
+('TSK313250515', 'STD007', '2025-05-15', 4, 69, 69, 1, 18, 'no', 'accepted', '2025-05-15 14:45:00', 'Progress made'),
+('TSK314250519', 'STD007', '2025-05-19', 4, 70, 70, 1, 20, 'no', 'repeated', '2025-05-19 15:25:00', 'Continue practice'),
+('TSK315250522', 'STD007', '2025-05-22', 4, 70, 70, 1, 20, 'no', 'accepted', '2025-05-22 14:55:00', 'Getting there'),
+('TSK316250526', 'STD007', '2025-05-26', 4, 71, 71, 1, 23, 'no', 'repeated', '2025-05-26 15:30:00', 'Late May review'),
+('TSK317250529', 'STD007', '2025-05-29', 4, 71, 71, 1, 23, 'no', 'accepted', '2025-05-29 14:40:00', 'Month end progress'),
+('TSK318250602', 'STD007', '2025-06-02', 4, 72, 72, 1, 15, 'no', 'pending', '2025-06-02 15:20:00', NULL);
+
+--STD008 - Aisha Sofea: Very Good - Current Juzuk 6-7
+-- Juzuk 1: Pages 1-22 (January 2024)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK320240108', 'STD008', '2024-01-08', 1, 1, 2, 1, 15, 'no', 'accepted', '2024-01-08 14:30:00', 'Very good start - clear recitation'),
+('TSK321240110', 'STD008', '2024-01-10', 1, 3, 4, 1, 20, 'no', 'accepted', '2024-01-10 15:15:00', 'Good tajwid application'),
+('TSK322240112', 'STD008', '2024-01-12', 1, 5, 6, 1, 18, 'no', 'accepted', '2024-01-12 14:45:00', 'Consistent quality'),
+('TSK323240115', 'STD008', '2024-01-15', 1, 7, 8, 1, 22, 'no', 'accepted', '2024-01-15 16:00:00', 'Well prepared'),
+('TSK324240117', 'STD008', '2024-01-17', 1, 9, 10, 1, 17, 'no', 'accepted', '2024-01-17 14:20:00', 'Good rhythm'),
+('TSK325240119', 'STD008', '2024-01-19', 1, 11, 12, 1, 25, 'no', 'repeated', '2024-01-19 15:30:00', 'Minor adjustment needed in makharij'),
+('TSK326240122', 'STD008', '2024-01-22', 1, 11, 12, 1, 25, 'no', 'accepted', '2024-01-22 14:10:00', 'Much improved - very good'),
+('TSK327240124', 'STD008', '2024-01-24', 1, 13, 14, 1, 19, 'no', 'accepted', '2024-01-24 15:45:00', 'Back to good standard'),
+('TSK328240126', 'STD008', '2024-01-26', 1, 15, 16, 1, 21, 'no', 'accepted', '2024-01-26 14:35:00', 'Steady progress'),
+('TSK329240129', 'STD008', '2024-01-29', 1, 17, 18, 1, 16, 'no', 'accepted', '2024-01-29 16:20:00', 'Very good pace'),
+('TSK330240131', 'STD008', '2024-01-31', 1, 19, 20, 1, 24, 'no', 'accepted', '2024-01-31 14:50:00', 'January completion strong'),
+('TSK331240202', 'STD008', '2024-02-02', 1, 21, 22, 1, 18, 'no', 'accepted', '2024-02-02 15:10:00', 'Juzuk 1 completed very well'),
+
+-- Juzuk 2: Pages 23-42 (February 2024)
+('TSK332240205', 'STD008', '2024-02-05', 2, 23, 24, 1, 20, 'no', 'accepted', '2024-02-05 14:25:00', 'Juzuk 2 good beginning'),
+('TSK333240207', 'STD008', '2024-02-07', 2, 25, 26, 1, 17, 'no', 'accepted', '2024-02-07 15:55:00', 'Maintaining good standard'),
+('TSK334240209', 'STD008', '2024-02-09', 2, 27, 28, 1, 22, 'no', 'accepted', '2024-02-09 14:40:00', 'Good continuation'),
+('TSK335240212', 'STD008', '2024-02-12', 2, 29, 30, 1, 16, 'no', 'accepted', '2024-02-12 15:20:00', 'Very good progress'),
+('TSK336240214', 'STD008', '2024-02-14', 2, 31, 32, 1, 21, 'no', 'accepted', '2024-02-14 14:15:00', 'Consistent quality'),
+('TSK337240216', 'STD008', '2024-02-16', 2, 33, 34, 1, 19, 'no', 'accepted', '2024-02-16 16:05:00', 'Good fluency'),
+('TSK338240219', 'STD008', '2024-02-19', 2, 35, 36, 1, 14, 'no', 'accepted', '2024-02-19 14:30:00', 'Well done'),
+('TSK339240221', 'STD008', '2024-02-21', 2, 37, 38, 1, 23, 'no', 'accepted', '2024-02-21 15:40:00', 'Very good effort'),
+('TSK340240223', 'STD008', '2024-02-23', 2, 39, 40, 1, 18, 'no', 'accepted', '2024-02-23 14:55:00', 'Nearly finished'),
+('TSK341240226', 'STD008', '2024-02-26', 2, 41, 42, 1, 15, 'no', 'accepted', '2024-02-26 15:25:00', 'Juzuk 2 completed very well'),
+
+-- Juzuk 3: Pages 43-62 (February-March 2024)
+('TSK342240228', 'STD008', '2024-02-28', 3, 43, 44, 1, 20, 'no', 'accepted', '2024-02-28 14:45:00', 'Juzuk 3 good start'),
+('TSK343240304', 'STD008', '2024-03-04', 3, 45, 46, 1, 17, 'no', 'accepted', '2024-03-04 15:10:00', 'March beginning strong'),
+('TSK344240306', 'STD008', '2024-03-06', 3, 47, 48, 1, 22, 'no', 'accepted', '2024-03-06 14:20:00', 'Good momentum'),
+('TSK345240308', 'STD008', '2024-03-08', 3, 49, 50, 1, 16, 'no', 'accepted', '2024-03-08 16:15:00', 'Very good progress'),
+('TSK346240311', 'STD008', '2024-03-11', 3, 51, 52, 1, 21, 'no', 'accepted', '2024-03-11 14:50:00', 'Midpoint reached well'),
+('TSK347240313', 'STD008', '2024-03-13', 3, 53, 54, 1, 19, 'no', 'accepted', '2024-03-13 15:30:00', 'Consistent performance'),
+('TSK348240315', 'STD008', '2024-03-15', 3, 55, 56, 1, 14, 'no', 'repeated', '2024-03-15 14:35:00', 'Review longer verses'),
+('TSK349240318', 'STD008', '2024-03-18', 3, 55, 56, 1, 14, 'no', 'accepted', '2024-03-18 15:45:00', 'Good improvement shown'),
+('TSK350240320', 'STD008', '2024-03-20', 3, 57, 58, 1, 23, 'no', 'accepted', '2024-03-20 14:25:00', 'Back to good form'),
+('TSK351240322', 'STD008', '2024-03-22', 3, 59, 60, 1, 18, 'no', 'accepted', '2024-03-22 16:00:00', 'Nearly completed'),
+('TSK352240325', 'STD008', '2024-03-25', 3, 61, 62, 1, 15, 'no', 'accepted', '2024-03-25 14:40:00', 'Juzuk 3 completed very well'),
+
+-- Juzuk 4: Pages 63-82 (March-April 2024)
+('TSK353240327', 'STD008', '2024-03-27', 4, 63, 64, 1, 20, 'no', 'accepted', '2024-03-27 15:15:00', 'Juzuk 4 good beginning'),
+('TSK354240329', 'STD008', '2024-03-29', 4, 65, 66, 1, 17, 'no', 'accepted', '2024-03-29 14:20:00', 'Good continuation'),
+('TSK355240401', 'STD008', '2024-04-01', 4, 67, 68, 1, 22, 'no', 'accepted', '2024-04-01 15:35:00', 'April start strong'),
+('TSK356240403', 'STD008', '2024-04-03', 4, 69, 70, 1, 16, 'no', 'accepted', '2024-04-03 14:55:00', 'Very good pace'),
+('TSK357240405', 'STD008', '2024-04-05', 4, 71, 72, 1, 21, 'no', 'accepted', '2024-04-05 15:20:00', 'Consistent quality'),
+('TSK358240408', 'STD008', '2024-04-08', 4, 73, 74, 1, 19, 'no', 'accepted', '2024-04-08 14:45:00', 'Good progress'),
+('TSK359240410', 'STD008', '2024-04-10', 4, 75, 76, 1, 14, 'no', 'accepted', '2024-04-10 16:10:00', 'Well prepared'),
+('TSK360240412', 'STD008', '2024-04-12', 4, 77, 78, 1, 23, 'no', 'accepted', '2024-04-12 14:30:00', 'Nearly finished'),
+('TSK361240415', 'STD008', '2024-04-15', 4, 79, 80, 1, 18, 'no', 'accepted', '2024-04-15 15:45:00', 'Very good effort'),
+('TSK362240417', 'STD008', '2024-04-17', 4, 81, 82, 1, 15, 'no', 'accepted', '2024-04-17 14:50:00', 'Juzuk 4 completed very well'),
+
+-- Juzuk 5: Pages 83-102 (April-May 2024)
+('TSK363240419', 'STD008', '2024-04-19', 5, 83, 84, 1, 20, 'no', 'accepted', '2024-04-19 15:25:00', 'Juzuk 5 good start'),
+('TSK364240422', 'STD008', '2024-04-22', 5, 85, 86, 1, 17, 'no', 'accepted', '2024-04-22 14:40:00', 'Good beginning'),
+('TSK365240424', 'STD008', '2024-04-24', 5, 87, 88, 1, 22, 'no', 'accepted', '2024-04-24 15:55:00', 'Maintaining standard'),
+('TSK366240426', 'STD008', '2024-04-26', 5, 89, 90, 1, 16, 'no', 'accepted', '2024-04-26 14:25:00', 'Very good progress'),
+('TSK367240429', 'STD008', '2024-04-29', 5, 91, 92, 1, 21, 'no', 'accepted', '2024-04-29 15:40:00', 'End of April strong'),
+('TSK368240502', 'STD008', '2024-05-02', 5, 93, 94, 1, 19, 'no', 'accepted', '2024-05-02 14:55:00', 'May beginning good'),
+('TSK369240506', 'STD008', '2024-05-06', 5, 95, 96, 1, 14, 'no', 'repeated', '2024-05-06 15:30:00', 'Review needed for complex verses'),
+('TSK370240508', 'STD008', '2024-05-08', 5, 95, 96, 1, 14, 'no', 'accepted', '2024-05-08 14:20:00', 'Good improvement - very well done'),
+('TSK371240510', 'STD008', '2024-05-10', 5, 97, 98, 1, 23, 'no', 'accepted', '2024-05-10 16:00:00', 'Back to good form'),
+('TSK372240513', 'STD008', '2024-05-13', 5, 99, 100, 1, 18, 'no', 'accepted', '2024-05-13 14:45:00', 'Nearly completed'),
+('TSK373240515', 'STD008', '2024-05-15', 5, 101, 102, 1, 15, 'no', 'accepted', '2024-05-15 15:10:00', 'Juzuk 5 completed very well'),
+
+-- Juzuk 6: Pages 103-122 (May-July 2024)
+('TSK374240517', 'STD008', '2024-05-17', 6, 103, 104, 1, 20, 'no', 'accepted', '2024-05-17 14:35:00', 'Juzuk 6 good beginning'),
+('TSK375240520', 'STD008', '2024-05-20', 6, 105, 106, 1, 17, 'no', 'accepted', '2024-05-20 15:50:00', 'Good continuation'),
+('TSK376240522', 'STD008', '2024-05-22', 6, 107, 108, 1, 22, 'no', 'accepted', '2024-05-22 14:25:00', 'Very good pace'),
+('TSK377240524', 'STD008', '2024-05-24', 6, 109, 110, 1, 16, 'no', 'accepted', '2024-05-24 15:40:00', 'Consistent quality'),
+('TSK378240527', 'STD008', '2024-05-27', 6, 111, 112, 1, 21, 'no', 'accepted', '2024-05-27 14:55:00', 'Good progress'),
+('TSK379240529', 'STD008', '2024-05-29', 6, 113, 114, 1, 19, 'no', 'accepted', '2024-05-29 15:15:00', 'Well prepared'),
+('TSK380240531', 'STD008', '2024-05-31', 6, 115, 116, 1, 14, 'no', 'accepted', '2024-05-31 14:40:00', 'May completion good'),
+('TSK381240603', 'STD008', '2024-06-03', 6, 117, 118, 1, 23, 'no', 'accepted', '2024-06-03 15:25:00', 'June start strong'),
+('TSK382240605', 'STD008', '2024-06-05', 6, 119, 120, 1, 18, 'no', 'accepted', '2024-06-05 14:50:00', 'Nearly finished'),
+('TSK383240607', 'STD008', '2024-06-07', 6, 121, 122, 1, 15, 'no', 'accepted', '2024-06-07 15:35:00', 'Juzuk 6 completed very well'),
+
+-- Gap period - Summer break (July-August 2024)
+-- Resuming with review and starting Juzuk 7
+
+-- Juzuk 7: Pages 123-142 (September 2024 - Current)
+('TSK384240902', 'STD008', '2024-09-02', 7, 123, 124, 1, 20, 'no', 'accepted', '2024-09-02 14:30:00', 'September return - Juzuk 7 beginning'),
+('TSK385240904', 'STD008', '2024-09-04', 7, 125, 126, 1, 17, 'no', 'accepted', '2024-09-04 15:45:00', 'Good restart after break'),
+('TSK386240906', 'STD008', '2024-09-06', 7, 127, 128, 1, 22, 'no', 'accepted', '2024-09-06 14:25:00', 'Back to good form'),
+('TSK387240909', 'STD008', '2024-09-09', 7, 129, 130, 1, 16, 'no', 'accepted', '2024-09-09 15:50:00', 'Very good progress'),
+('TSK388240911', 'STD008', '2024-09-11', 7, 131, 132, 1, 21, 'no', 'accepted', '2024-09-11 14:15:00', 'Consistent performance'),
+('TSK389240913', 'STD008', '2024-09-13', 7, 133, 134, 1, 19, 'no', 'repeated', '2024-09-13 16:05:00', 'Minor review needed'),
+('TSK390240916', 'STD008', '2024-09-16', 7, 133, 134, 1, 19, 'no', 'accepted', '2024-09-16 14:40:00', 'Good improvement shown'),
+('TSK391240918', 'STD008', '2024-09-18', 7, 135, 136, 1, 14, 'no', 'accepted', '2024-09-18 15:30:00', 'Back to standard'),
+('TSK392240920', 'STD008', '2024-09-20', 7, 137, 138, 1, 23, 'no', 'accepted', '2024-09-20 14:55:00', 'Good momentum'),
+('TSK393240923', 'STD008', '2024-09-23', 7, 139, 140, 1, 18, 'no', 'accepted', '2024-09-23 15:20:00', 'Nearly completed'),
+('TSK394240925', 'STD008', '2024-09-25', 7, 141, 142, 1, 15, 'no', 'accepted', '2024-09-25 14:45:00', 'Juzuk 7 completed very well'),
+
+-- Current work - Beginning Juzuk 8 and revision (October 2024 - June 2025)
+('TSK395240927', 'STD008', '2024-09-27', 8, 143, 144, 1, 20, 'no', 'accepted', '2024-09-27 15:40:00', 'Juzuk 8 beginning - ahead of schedule'),
+('TSK396240930', 'STD008', '2024-09-30', 8, 145, 146, 1, 17, 'no', 'accepted', '2024-09-30 14:30:00', 'September finale strong'),
+('TSK397241002', 'STD008', '2024-10-02', 8, 147, 148, 1, 22, 'no', 'accepted', '2024-10-02 15:15:00', 'October start good'),
+('TSK398241004', 'STD008', '2024-10-04', 8, 149, 150, 1, 16, 'no', 'accepted', '2024-10-04 14:50:00', 'Good progress'),
+('TSK399241007', 'STD008', '2024-10-07', 8, 151, 152, 1, 21, 'no', 'accepted', '2024-10-07 15:35:00', 'Consistent quality'),
+('TSK400241009', 'STD008', '2024-10-09', 8, 153, 154, 1, 19, 'no', 'accepted', '2024-10-09 14:25:00', 'Very good effort'),
+('TSK401241011', 'STD008', '2024-10-11', 8, 155, 156, 1, 14, 'no', 'accepted', '2024-10-11 16:00:00', 'Well done'),
+('TSK402241014', 'STD008', '2024-10-14', 8, 157, 158, 1, 23, 'no', 'accepted', '2024-10-14 14:45:00', 'Good momentum'),
+('TSK403241016', 'STD008', '2024-10-16', 8, 159, 160, 1, 18, 'no', 'accepted', '2024-10-16 15:25:00', 'Nearly finished'),
+('TSK404241018', 'STD008', '2024-10-18', 8, 161, 162, 1, 15, 'no', 'accepted', '2024-10-18 14:40:00', 'Partial Juzuk 8 completed'),
+
+-- 2025 - Mixed revision work on Juzuk 6 and 7
+('TSK405250107', 'STD008', '2025-01-07', 6, 105, 108, 1, 20, 'no', 'accepted', '2025-01-07 15:10:00', 'New year - Juzuk 6 revision'),
+('TSK406250109', 'STD008', '2025-01-09', 6, 109, 112, 1, 17, 'no', 'accepted', '2025-01-09 14:35:00', 'Good retention'),
+('TSK407250113', 'STD008', '2025-01-13', 6, 113, 116, 1, 22, 'no', 'accepted', '2025-01-13 15:40:00', 'Mid-January progress'),
+('TSK408250115', 'STD008', '2025-01-15', 6, 117, 120, 1, 16, 'no', 'accepted', '2025-01-15 14:20:00', 'Good review'),
+('TSK409250117', 'STD008', '2025-01-17', 6, 121, 122, 1, 21, 'no', 'accepted', '2025-01-17 15:55:00', 'Juzuk 6 review completed'),
+('TSK410250120', 'STD008', '2025-01-20', 7, 125, 128, 1, 19, 'no', 'accepted', '2025-01-20 14:45:00', 'Juzuk 7 revision'),
+('TSK411250122', 'STD008', '2025-01-22', 7, 129, 132, 1, 14, 'no', 'accepted', '2025-01-22 15:30:00', 'Good memory retention'),
+('TSK412250124', 'STD008', '2025-01-24', 7, 133, 136, 1, 23, 'no', 'accepted', '2025-01-24 14:55:00', 'Consistent performance'),
+('TSK413250127', 'STD008', '2025-01-27', 7, 137, 140, 1, 18, 'no', 'accepted', '2025-01-27 15:20:00', 'Very good revision'),
+('TSK414250129', 'STD008', '2025-01-29', 7, 141, 142, 1, 15, 'no', 'accepted', '2025-01-29 14:40:00', 'January completion good'),
+('TSK415250203', 'STD008', '2025-02-03', 6, 103, 107, 1, 20, 'no', 'accepted', '2025-02-03 15:45:00', 'February mixed revision'),
+('TSK416250205', 'STD008', '2025-02-05', 6, 108, 112, 1, 17, 'no', 'accepted', '2025-02-05 14:25:00', 'Good consolidation'),
+('TSK417250207', 'STD008', '2025-02-07', 6, 113, 117, 1, 22, 'no', 'accepted', '2025-02-07 15:50:00', 'Consistent quality'),
+('TSK418250210', 'STD008', '2025-02-10', 6, 118, 122, 1, 16, 'no', 'accepted', '2025-02-10 14:30:00', 'Good memory work'),
+('TSK419250212', 'STD008', '2025-02-12', 7, 123, 127, 1, 21, 'no', 'accepted', '2025-02-12 15:35:00', 'Juzuk 7 review good'),
+('TSK420250214', 'STD008', '2025-02-14', 7, 128, 132, 1, 19, 'no', 'accepted', '2025-02-14 14:15:00', 'Valentine progress good'),
+('TSK421250217', 'STD008', '2025-02-17', 7, 133, 137, 1, 14, 'no', 'accepted', '2025-02-17 16:00:00', 'Mid-February strong'),
+('TSK422250219', 'STD008', '2025-02-19', 7, 138, 142, 1, 23, 'no', 'accepted', '2025-02-19 14:50:00', 'Complete section review'),
+('TSK423250221', 'STD008', '2025-02-21', 6, 105, 110, 1, 18, 'no', 'accepted', '2025-02-21 15:25:00', 'Mixed review excellent'),
+('TSK424250224', 'STD008', '2025-02-24', 6, 111, 116, 1, 15, 'no', 'accepted', '2025-02-24 14:40:00', 'Good retention shown'),
+('TSK425250226', 'STD008', '2025-02-26', 6, 117, 122, 1, 20, 'no', 'accepted', '2025-02-26 15:15:00', 'February completion good'),
+('TSK426250303', 'STD008', '2025-03-03', 7, 125, 130, 1, 17, 'no', 'accepted', '2025-03-03 14:55:00', 'March beginning strong'),
+('TSK427250305', 'STD008', '2025-03-05', 7, 131, 136, 1, 22, 'no', 'accepted', '2025-03-05 15:40:00', 'Good progress'),
+('TSK428250307', 'STD008', '2025-03-07', 7, 137, 142, 1, 16, 'no', 'accepted', '2025-03-07 14:25:00', 'Complete review excellent'),
+('TSK429250310', 'STD008', '2025-03-10', 6, 107, 112, 1, 21, 'no', 'repeated', '2025-03-10 15:50:00', 'Minor review needed'),
+('TSK430250312', 'STD008', '2025-03-12', 6, 107, 112, 1, 21, 'no', 'accepted', '2025-03-12 14:35:00', 'Good improvement shown'),
+('TSK431250314', 'STD008', '2025-03-14', 6, 113, 118, 1, 19, 'no', 'accepted', '2025-03-14 15:30:00', 'Back to standard'),
+('TSK432250317', 'STD008', '2025-03-17', 6, 119, 122, 1, 14, 'no', 'accepted', '2025-03-17 14:20:00', 'Mid-March good'),
+('TSK433250319', 'STD008', '2025-03-19', 7, 123, 128, 1, 23, 'no', 'accepted', '2025-03-19 16:05:00', 'Consistent performance'),
+('TSK434250321', 'STD008', '2025-03-21', 7, 129, 134, 1, 18, 'no', 'accepted', '2025-03-21 14:45:00', 'Good momentum'),
+
+--STD009 - Farah Hana: Average - Current Juzuk 5
+-- January 2024 - Starting Juzuk 1
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK001240108', 'STD009', '2024-01-08', 1, 1, 2, 1, 7, 'no', 'accepted', '2024-01-08 09:30:00', 'Good start, focus on pronunciation'),
+('TSK002240110', 'STD009', '2024-01-10', 1, 3, 4, 1, 5, 'no', 'accepted', '2024-01-10 10:15:00', 'Improving, keep practicing'),
+('TSK003240112', 'STD009', '2024-01-12', 1, 5, 6, 1, 8, 'no', 'repeated', '2024-01-12 09:45:00', 'Need to review tajweed rules'),
+('TSK004240115', 'STD009', '2024-01-15', 1, 5, 6, 1, 8, 'no', 'accepted', '2024-01-15 10:00:00', 'Much better after review'),
+('TSK005240117', 'STD009', '2024-01-17', 1, 7, 8, 1, 6, 'no', 'accepted', '2024-01-17 09:20:00', 'Good progress'),
+('TSK006240119', 'STD009', '2024-01-19', 1, 9, 10, 1, 7, 'no', 'accepted', '2024-01-19 10:30:00', 'Excellent recitation'),
+('TSK007240122', 'STD009', '2024-01-22', 1, 11, 12, 1, 6, 'no', 'accepted', '2024-01-22 09:15:00', 'Well done'),
+('TSK008240124', 'STD009', '2024-01-24', 1, 13, 14, 1, 5, 'no', 'accepted', '2024-01-24 10:45:00', 'Keep up the good work'),
+('TSK009240126', 'STD009', '2024-01-26', 1, 15, 16, 1, 8, 'no', 'accepted', '2024-01-26 09:30:00', 'Good memorization'),
+('TSK010240129', 'STD009', '2024-01-29', 1, 17, 18, 1, 6, 'no', 'accepted', '2024-01-29 10:20:00', 'Consistent progress'),
+('TSK011240131', 'STD009', '2024-01-31', 1, 19, 20, 1, 8, 'no', 'accepted', '2024-01-31 09:40:00', 'End of Juzuk 1 completed'),
+
+-- February 2024 - Starting Juzuk 2
+('TSK012240202', 'STD009', '2024-02-02', 2, 22, 23, 1, 5, 'no', 'accepted', '2024-02-02 09:25:00', 'Starting Juzuk 2 well'),
+('TSK013240205', 'STD009', '2024-02-05', 2, 24, 25, 1, 7, 'no', 'accepted', '2024-02-05 10:10:00', 'Good transition'),
+('TSK014240207', 'STD009', '2024-02-07', 2, 26, 27, 1, 6, 'no', 'accepted', '2024-02-07 09:35:00', 'Steady progress'),
+('TSK015240209', 'STD009', '2024-02-09', 2, 28, 29, 1, 8, 'no', 'repeated', '2024-02-09 10:25:00', 'Review Surah Al-Baqarah rules'),
+('TSK016240212', 'STD009', '2024-02-12', 2, 28, 29, 1, 8, 'no', 'accepted', '2024-02-12 09:50:00', 'Better after practice'),
+('TSK017240214', 'STD009', '2024-02-14', 2, 30, 31, 1, 7, 'no', 'accepted', '2024-02-14 10:15:00', 'Good improvement'),
+('TSK018240216', 'STD009', '2024-02-16', 2, 32, 33, 1, 5, 'no', 'accepted', '2024-02-16 09:30:00', 'Well recited'),
+('TSK019240219', 'STD009', '2024-02-19', 2, 34, 35, 1, 6, 'no', 'accepted', '2024-02-19 10:40:00', 'Consistent quality'),
+('TSK020240221', 'STD009', '2024-02-21', 2, 36, 37, 1, 8, 'no', 'accepted', '2024-02-21 09:20:00', 'Excellent'),
+('TSK021240223', 'STD009', '2024-02-23', 2, 38, 39, 1, 7, 'no', 'accepted', '2024-02-23 10:30:00', 'Good memorization'),
+('TSK022240226', 'STD009', '2024-02-26', 2, 40, 41, 1, 6, 'no', 'accepted', '2024-02-26 09:45:00', 'Progressing well'),
+('TSK023240228', 'STD009', '2024-02-28', 2, 42, 42, 1, 8, 'no', 'accepted', '2024-02-28 10:20:00', 'Juzuk 2 nearly complete'),
+
+-- March 2024 - Completing Juzuk 2 and starting Juzuk 3
+('TSK024240301', 'STD009', '2024-03-01', 2, 43, 43, 1, 6, 'no', 'accepted', '2024-03-01 09:30:00', 'Juzuk 2 completed well'),
+('TSK025240304', 'STD009', '2024-03-04', 3, 62, 63, 1, 5, 'no', 'accepted', '2024-03-04 10:15:00', 'Starting Juzuk 3'),
+('TSK026240306', 'STD009', '2024-03-06', 3, 64, 65, 1, 7, 'no', 'accepted', '2024-03-06 09:40:00', 'Good start'),
+('TSK027240308', 'STD009', '2024-03-08', 3, 66, 67, 1, 6, 'no', 'accepted', '2024-03-08 10:25:00', 'Steady progress'),
+('TSK028240311', 'STD009', '2024-03-11', 3, 68, 69, 1, 8, 'no', 'accepted', '2024-03-11 09:20:00', 'Well done'),
+('TSK029240313', 'STD009', '2024-03-13', 3, 70, 71, 1, 5, 'no', 'repeated', '2024-03-13 10:35:00', 'Review pronunciation'),
+('TSK030240315', 'STD009', '2024-03-15', 3, 70, 71, 1, 5, 'no', 'accepted', '2024-03-15 09:50:00', 'Better after review'),
+('TSK031240318', 'STD009', '2024-03-18', 3, 72, 73, 1, 7, 'no', 'accepted', '2024-03-18 10:10:00', 'Good improvement'),
+('TSK032240320', 'STD009', '2024-03-20', 3, 74, 75, 1, 6, 'no', 'accepted', '2024-03-20 09:30:00', 'Consistent'),
+('TSK033240322', 'STD009', '2024-03-22', 3, 76, 77, 1, 8, 'no', 'accepted', '2024-03-22 10:45:00', 'Excellent recitation'),
+
+-- April 2024 - Continuing Juzuk 3
+('TSK034240402', 'STD009', '2024-04-02', 3, 78, 79, 1, 5, 'no', 'accepted', '2024-04-02 09:25:00', 'Good after break'),
+('TSK035240404', 'STD009', '2024-04-04', 3, 80, 81, 1, 7, 'no', 'accepted', '2024-04-04 10:20:00', 'Maintaining quality'),
+('TSK036240408', 'STD009', '2024-04-08', 3, 82, 82, 1, 6, 'no', 'accepted', '2024-04-08 09:40:00', 'Juzuk 3 completed'),
+
+-- May 2024 - Starting Juzuk 4
+('TSK037240502', 'STD009', '2024-05-02', 4, 83, 84, 1, 5, 'no', 'accepted', '2024-05-02 09:30:00', 'Starting Juzuk 4'),
+('TSK038240506', 'STD009', '2024-05-06', 4, 85, 86, 1, 7, 'no', 'accepted', '2024-05-06 10:15:00', 'Good progress'),
+('TSK039240508', 'STD009', '2024-05-08', 4, 87, 88, 1, 6, 'no', 'accepted', '2024-05-08 09:45:00', 'Well recited'),
+('TSK040240510', 'STD009', '2024-05-10', 4, 89, 90, 1, 8, 'no', 'repeated', '2024-05-10 10:30:00', 'Review makharej'),
+('TSK041240513', 'STD009', '2024-05-13', 4, 89, 90, 1, 8, 'no', 'accepted', '2024-05-13 09:20:00', 'Much improved'),
+('TSK042240515', 'STD009', '2024-05-15', 4, 91, 92, 1, 5, 'no', 'accepted', '2024-05-15 10:40:00', 'Good work'),
+('TSK043240517', 'STD009', '2024-05-17', 4, 93, 94, 1, 7, 'no', 'accepted', '2024-05-17 09:35:00', 'Consistent progress'),
+('TSK044240520', 'STD009', '2024-05-20', 4, 95, 96, 1, 6, 'no', 'accepted', '2024-05-20 10:25:00', 'Well done'),
+('TSK045240522', 'STD009', '2024-05-22', 4, 97, 98, 1, 8, 'no', 'accepted', '2024-05-22 09:50:00', 'Excellent'),
+('TSK046240524', 'STD009', '2024-05-24', 4, 99, 100, 1, 5, 'no', 'accepted', '2024-05-24 10:15:00', 'Great memorization'),
+('TSK047240527', 'STD009', '2024-05-27', 4, 101, 102, 1, 7, 'no', 'accepted', '2024-05-27 09:30:00', 'Good quality'),
+('TSK048240529', 'STD009', '2024-05-29', 4, 103, 103, 1, 6, 'no', 'accepted', '2024-05-29 10:45:00', 'Juzuk 4 completed'),
+('TSK049240531', 'STD009', '2024-05-31', 4, 104, 104, 1, 3, 'no', 'accepted', '2024-05-31 09:40:00', 'End of Juzuk 4'),
+
+-- June 2024 - Starting Juzuk 5 (slower progress as content gets harder)
+('TSK050240603', 'STD009', '2024-06-03', 5, 123, 124, 1, 4, 'no', 'accepted', '2024-06-03 09:25:00', 'Starting Juzuk 5'),
+('TSK051240605', 'STD009', '2024-06-05', 5, 125, 125, 1, 6, 'no', 'repeated', '2024-06-05 10:20:00', 'Review Surah Al-Maidah'),
+('TSK052240607', 'STD009', '2024-06-07', 5, 125, 125, 1, 6, 'no', 'accepted', '2024-06-07 09:45:00', 'Better after practice'),
+('TSK053240610', 'STD009', '2024-06-10', 5, 126, 126, 1, 5, 'no', 'accepted', '2024-06-10 10:30:00', 'Good improvement'),
+('TSK054240612', 'STD009', '2024-06-12', 5, 127, 127, 1, 7, 'no', 'accepted', '2024-06-12 09:20:00', 'Well recited'),
+('TSK055240614', 'STD009', '2024-06-14', 5, 128, 128, 1, 4, 'no', 'accepted', '2024-06-14 10:40:00', 'Steady progress'),
+
+-- July-August 2024 - Summer break, less frequent tasmik
+('TSK056240715', 'STD009', '2024-07-15', 5, 129, 129, 1, 6, 'no', 'accepted', '2024-07-15 09:30:00', 'Good during break'),
+('TSK057240729', 'STD009', '2024-07-29', 5, 130, 130, 1, 5, 'no', 'accepted', '2024-07-29 10:15:00', 'Maintaining progress'),
+('TSK058240812', 'STD009', '2024-08-12', 5, 131, 131, 1, 7, 'no', 'accepted', '2024-08-12 09:45:00', 'Good after holiday'),
+('TSK059240826', 'STD009', '2024-08-26', 5, 132, 132, 1, 4, 'no', 'accepted', '2024-08-26 10:25:00', 'Ready for new term'),
+
+-- September 2024 onwards - Continuing Juzuk 5 with regular pace
+('TSK060240902', 'STD009', '2024-09-02', 5, 133, 133, 1, 6, 'no', 'accepted', '2024-09-02 09:20:00', 'Good start to term'),
+('TSK061240904', 'STD009', '2024-09-04', 5, 134, 134, 1, 5, 'no', 'accepted', '2024-09-04 10:35:00', 'Consistent quality'),
+('TSK062240906', 'STD009', '2024-09-06', 5, 135, 135, 1, 8, 'no', 'accepted', '2024-09-06 09:50:00', 'Well done'),
+('TSK063240909', 'STD009', '2024-09-09', 5, 136, 136, 1, 7, 'no', 'accepted', '2024-09-09 10:10:00', 'Good memorization'),
+('TSK064240911', 'STD009', '2024-09-11', 5, 137, 137, 1, 4, 'no', 'repeated', '2024-09-11 09:30:00', 'Review pronunciation'),
+('TSK065240913', 'STD009', '2024-09-13', 5, 137, 137, 1, 4, 'no', 'accepted', '2024-09-13 10:45:00', 'Much better'),
+('TSK066240916', 'STD009', '2024-09-16', 5, 138, 138, 1, 6, 'no', 'accepted', '2024-09-16 09:25:00', 'Good progress'),
+('TSK067240918', 'STD009', '2024-09-18', 5, 139, 139, 1, 5, 'no', 'accepted', '2024-09-18 10:20:00', 'Excellent work'),
+('TSK068240920', 'STD009', '2024-09-20', 5, 140, 140, 1, 8, 'no', 'accepted', '2024-09-20 09:40:00', 'Well recited'),
+('TSK069240923', 'STD009', '2024-09-23', 5, 141, 141, 1, 7, 'no', 'accepted', '2024-09-23 10:30:00', 'Good quality'),
+('TSK070240925', 'STD009', '2024-09-25', 5, 142, 142, 1, 4, 'no', 'accepted', '2024-09-25 09:15:00', 'Steady progress'),
+('TSK071240927', 'STD009', '2024-09-27', 5, 143, 143, 1, 6, 'no', 'accepted', '2024-09-27 10:50:00', 'Nearing completion'),
+('TSK072240930', 'STD009', '2024-09-30', 5, 144, 144, 1, 5, 'no', 'accepted', '2024-09-30 09:35:00', 'Almost done with Juzuk 5'),
+
+-- October 2024 - Completing Juzuk 5 and starting Juzuk 6
+('TSK073241002', 'STD009', '2024-10-02', 5, 145, 145, 1, 8, 'no', 'accepted', '2024-10-02 10:25:00', 'Juzuk 5 completed!'),
+('TSK074241004', 'STD009', '2024-10-04', 6, 163, 163, 1, 4, 'no', 'accepted', '2024-10-04 09:30:00', 'Starting Juzuk 6'),
+
+-- Continue with 2025 entries - maintaining current level at Juzuk 5/6
+('TSK075250107', 'STD009', '2025-01-07', 6, 164, 164, 1, 6, 'no', 'accepted', '2025-01-07 09:20:00', 'Good start to new year'),
+('TSK076250109', 'STD009', '2025-01-09', 6, 165, 165, 1, 5, 'no', 'accepted', '2025-01-09 10:15:00', 'Consistent progress'),
+('TSK077250113', 'STD009', '2025-01-13', 6, 166, 166, 1, 7, 'no', 'accepted', '2025-01-13 09:45:00', 'Well done'),
+('TSK078250115', 'STD009', '2025-01-15', 6, 167, 167, 1, 4, 'no', 'accepted', '2025-01-15 10:30:00', 'Good work'),
+('TSK079250117', 'STD009', '2025-01-17', 6, 168, 168, 1, 8, 'no', 'repeated', '2025-01-17 09:25:00', 'Review Surah Al-Anam'),
+('TSK080250120', 'STD009', '2025-01-20', 6, 168, 168, 1, 8, 'no', 'accepted', '2025-01-20 10:40:00', 'Better after practice'),
+('TSK081250122', 'STD009', '2025-01-22', 6, 169, 169, 1, 6, 'no', 'accepted', '2025-01-22 09:35:00', 'Good improvement'),
+('TSK082250124', 'STD009', '2025-01-24', 6, 170, 170, 1, 5, 'no', 'accepted', '2025-01-24 10:20:00', 'Excellent'),
+('TSK083250127', 'STD009', '2025-01-27', 6, 171, 171, 1, 7, 'no', 'accepted', '2025-01-27 09:50:00', 'Well recited'),
+('TSK084250129', 'STD009', '2025-01-29', 6, 172, 172, 1, 4, 'no', 'accepted', '2025-01-29 10:25:00', 'Good memorization'),
+('TSK085250131', 'STD009', '2025-01-31', 6, 173, 173, 1, 6, 'no', 'accepted', '2025-01-31 09:30:00', 'End of January well done'),
+
+-- Recent entries showing current level at Juzuk 5 (student has been reviewing/strengthening)
+('TSK086250203', 'STD009', '2025-02-03', 5, 140, 141, 1, 5, 'no', 'accepted', '2025-02-03 09:40:00', 'Good review session'),
+('TSK087250205', 'STD009', '2025-02-05', 5, 142, 143, 1, 7, 'no', 'accepted', '2025-02-05 10:15:00', 'Strengthening memorization'),
+('TSK088250507', 'STD009', '2025-05-07', 5, 144, 145, 1, 4, 'no', 'accepted', '2025-05-07 09:25:00', 'Excellent revision'),
+('TSK089250520', 'STD009', '2025-05-20', 5, 123, 125, 1, 6, 'no', 'accepted', '2025-05-20 10:30:00', 'Complete review of beginning'),
+('TSK090250603', 'STD009', '2025-06-03', 5, 130, 132, 1, 8, 'no', 'pending', '2025-06-03 14:45:00', NULL);
+
+--STD010 - Nur Amira: Good - Current Juzuk 6
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK101240108', 'STD010', '2024-01-08', 1, 1, 3, 1, 7, 'no', 'accepted', '2024-01-08 09:30:00', 'Excellent start, clear pronunciation'),
+('TSK102240109', 'STD010', '2024-01-09', 1, 4, 6, 1, 8, 'no', 'accepted', '2024-01-09 10:15:00', 'Outstanding memorization'),
+('TSK103240111', 'STD010', '2024-01-11', 1, 7, 9, 1, 6, 'no', 'accepted', '2024-01-11 09:45:00', 'Perfect tajweed application'),
+('TSK104240112', 'STD010', '2024-01-12', 1, 10, 12, 1, 5, 'no', 'accepted', '2024-01-12 10:00:00', 'Consistent high quality'),
+('TSK105240115', 'STD010', '2024-01-15', 1, 13, 15, 1, 7, 'no', 'accepted', '2024-01-15 09:20:00', 'Excellent rhythm and flow'),
+('TSK106240116', 'STD010', '2024-01-16', 1, 16, 18, 1, 8, 'no', 'accepted', '2024-01-16 10:30:00', 'Beautiful recitation'),
+('TSK107240118', 'STD010', '2024-01-18', 1, 19, 20, 1, 8, 'no', 'accepted', '2024-01-18 09:15:00', 'Juzuk 1 completed excellently'),
+
+-- February 2024 - Starting Juzuk 2 (maintaining good pace)
+('TSK108240201', 'STD010', '2024-02-01', 2, 22, 24, 1, 6, 'no', 'accepted', '2024-02-01 09:25:00', 'Strong start to Juzuk 2'),
+('TSK109240202', 'STD010', '2024-02-02', 2, 25, 27, 1, 7, 'no', 'accepted', '2024-02-02 10:10:00', 'Excellent transition'),
+('TSK110240205', 'STD010', '2024-02-05', 2, 28, 30, 1, 5, 'no', 'accepted', '2024-02-05 09:35:00', 'Perfect Surah Al-Baqarah'),
+('TSK111240206', 'STD010', '2024-02-06', 2, 31, 33, 1, 8, 'no', 'accepted', '2024-02-06 10:25:00', 'Outstanding performance'),
+('TSK112240208', 'STD010', '2024-02-08', 2, 34, 36, 1, 6, 'no', 'accepted', '2024-02-08 09:50:00', 'Consistent excellence'),
+('TSK113240209', 'STD010', '2024-02-09', 2, 37, 39, 1, 7, 'no', 'accepted', '2024-02-09 10:15:00', 'Beautiful memorization'),
+('TSK114240212', 'STD010', '2024-02-12', 2, 40, 42, 1, 5, 'no', 'accepted', '2024-02-12 09:30:00', 'Excellent work'),
+('TSK115240213', 'STD010', '2024-02-13', 2, 43, 43, 1, 8, 'no', 'accepted', '2024-02-13 10:40:00', 'Juzuk 2 mastered'),
+
+-- March 2024 - Starting Juzuk 3 (continuing good performance)
+('TSK116240301', 'STD010', '2024-03-01', 3, 62, 64, 1, 6, 'no', 'accepted', '2024-03-01 09:30:00', 'Excellent start to Juzuk 3'),
+('TSK117240304', 'STD010', '2024-03-04', 3, 65, 67, 1, 7, 'no', 'accepted', '2024-03-04 10:15:00', 'Outstanding quality'),
+('TSK118240305', 'STD010', '2024-03-05', 3, 68, 70, 1, 5, 'no', 'accepted', '2024-03-05 09:40:00', 'Perfect recitation'),
+('TSK119240307', 'STD010', '2024-03-07', 3, 71, 73, 1, 8, 'no', 'accepted', '2024-03-07 10:25:00', 'Excellent memorization'),
+('TSK120240308', 'STD010', '2024-03-08', 3, 74, 76, 1, 6, 'no', 'accepted', '2024-03-08 09:20:00', 'Beautiful tajweed'),
+('TSK121240311', 'STD010', '2024-03-11', 3, 77, 79, 1, 7, 'no', 'accepted', '2024-03-11 10:35:00', 'Consistent high standard'),
+('TSK122240312', 'STD010', '2024-03-12', 3, 80, 82, 1, 8, 'no', 'accepted', '2024-03-12 09:50:00', 'Juzuk 3 completed excellently'),
+
+-- April 2024 - Starting Juzuk 4
+('TSK123240401', 'STD010', '2024-04-01', 4, 83, 85, 1, 5, 'no', 'accepted', '2024-04-01 09:25:00', 'Strong start to Juzuk 4'),
+('TSK124240402', 'STD010', '2024-04-02', 4, 86, 88, 1, 7, 'no', 'accepted', '2024-04-02 10:20:00', 'Excellent progression'),
+('TSK125240404', 'STD010', '2024-04-04', 4, 89, 91, 1, 6, 'no', 'accepted', '2024-04-04 09:40:00', 'Outstanding work'),
+('TSK126240405', 'STD010', '2024-04-05', 4, 92, 94, 1, 8, 'no', 'accepted', '2024-04-05 10:30:00', 'Perfect memorization'),
+('TSK127240408', 'STD010', '2024-04-08', 4, 95, 97, 1, 5, 'no', 'accepted', '2024-04-08 09:20:00', 'Beautiful recitation'),
+('TSK128240409', 'STD010', '2024-04-09', 4, 98, 100, 1, 7, 'no', 'accepted', '2024-04-09 10:45:00', 'Excellent quality'),
+('TSK129240411', 'STD010', '2024-04-11', 4, 101, 103, 1, 6, 'no', 'accepted', '2024-04-11 09:35:00', 'Consistent excellence'),
+('TSK130240412', 'STD010', '2024-04-12', 4, 104, 104, 1, 3, 'no', 'accepted', '2024-04-12 10:25:00', 'Juzuk 4 mastered'),
+
+-- May 2024 - Starting Juzuk 5
+('TSK131240501', 'STD010', '2024-05-01', 5, 123, 125, 1, 5, 'no', 'accepted', '2024-05-01 09:30:00', 'Excellent start to Juzuk 5'),
+('TSK132240502', 'STD010', '2024-05-02', 5, 126, 128, 1, 6, 'no', 'accepted', '2024-05-02 10:15:00', 'Perfect Surah Al-Maidah'),
+('TSK133240506', 'STD010', '2024-05-06', 5, 129, 131, 1, 7, 'no', 'accepted', '2024-05-06 09:45:00', 'Outstanding performance'),
+('TSK134240507', 'STD010', '2024-05-07', 5, 132, 134, 1, 4, 'no', 'accepted', '2024-05-07 10:30:00', 'Beautiful recitation'),
+('TSK135240509', 'STD010', '2024-05-09', 5, 135, 137, 1, 8, 'no', 'accepted', '2024-05-09 09:20:00', 'Excellent memorization'),
+('TSK136240510', 'STD010', '2024-05-10', 5, 138, 140, 1, 6, 'no', 'accepted', '2024-05-10 10:40:00', 'Consistent high quality'),
+('TSK137240513', 'STD010', '2024-05-13', 5, 141, 143, 1, 5, 'no', 'accepted', '2024-05-13 09:35:00', 'Perfect tajweed'),
+('TSK138240514', 'STD010', '2024-05-14', 5, 144, 145, 1, 8, 'no', 'accepted', '2024-05-14 10:25:00', 'Juzuk 5 completed excellently'),
+
+-- June 2024 - Starting Juzuk 6 (slightly slower as content difficulty increases)
+('TSK139240603', 'STD010', '2024-06-03', 6, 163, 165, 1, 4, 'no', 'accepted', '2024-06-03 09:25:00', 'Strong start to Juzuk 6'),
+('TSK140240604', 'STD010', '2024-06-04', 6, 166, 167, 1, 6, 'no', 'accepted', '2024-06-04 10:20:00', 'Excellent Surah Al-Anam'),
+('TSK141240606', 'STD010', '2024-06-06', 6, 168, 169, 1, 5, 'no', 'accepted', '2024-06-06 09:45:00', 'Beautiful recitation'),
+('TSK142240607', 'STD010', '2024-06-07', 6, 170, 171, 1, 7, 'no', 'accepted', '2024-06-07 10:30:00', 'Outstanding work'),
+('TSK143240610', 'STD010', '2024-06-10', 6, 172, 173, 1, 4, 'no', 'accepted', '2024-06-10 09:20:00', 'Perfect memorization'),
+('TSK144240611', 'STD010', '2024-06-11', 6, 174, 175, 1, 6, 'no', 'accepted', '2024-06-11 10:40:00', 'Excellent quality'),
+('TSK145240613', 'STD010', '2024-06-13', 6, 176, 177, 1, 5, 'no', 'accepted', '2024-06-13 09:35:00', 'Consistent excellence'),
+('TSK146240614', 'STD010', '2024-06-14', 6, 178, 179, 1, 8, 'no', 'accepted', '2024-06-14 10:25:00', 'Beautiful tajweed'),
+
+-- July-August 2024 - Summer break, maintaining good progress
+('TSK147240715', 'STD010', '2024-07-15', 6, 180, 181, 1, 6, 'no', 'accepted', '2024-07-15 09:30:00', 'Good during break'),
+('TSK148240722', 'STD010', '2024-07-22', 6, 182, 183, 1, 7, 'no', 'accepted', '2024-07-22 10:15:00', 'Maintaining excellence'),
+('TSK149240805', 'STD010', '2024-08-05', 6, 184, 184, 1, 8, 'no', 'accepted', '2024-08-05 09:45:00', 'Juzuk 6 completed well'),
+('TSK150240819', 'STD010', '2024-08-19', 7, 203, 204, 1, 4, 'no', 'accepted', '2024-08-19 10:25:00', 'Starting Juzuk 7'),
+
+-- September 2024 onwards - Continuing with Juzuk 7
+('TSK151240902', 'STD010', '2024-09-02', 7, 205, 206, 1, 6, 'no', 'accepted', '2024-09-02 09:20:00', 'Excellent return'),
+('TSK152240903', 'STD010', '2024-09-03', 7, 207, 208, 1, 5, 'no', 'accepted', '2024-09-03 10:35:00', 'Outstanding work'),
+('TSK153240905', 'STD010', '2024-09-05', 7, 209, 210, 1, 7, 'no', 'accepted', '2024-09-05 09:50:00', 'Perfect recitation'),
+('TSK154240906', 'STD010', '2024-09-06', 7, 211, 212, 1, 4, 'no', 'accepted', '2024-09-06 10:10:00', 'Beautiful memorization'),
+('TSK155240909', 'STD010', '2024-09-09', 7, 213, 214, 1, 8, 'no', 'accepted', '2024-09-09 09:30:00', 'Excellent quality'),
+('TSK156240910', 'STD010', '2024-09-10', 7, 215, 216, 1, 6, 'no', 'accepted', '2024-09-10 10:45:00', 'Consistent excellence'),
+('TSK157240912', 'STD010', '2024-09-12', 7, 217, 218, 1, 5, 'no', 'accepted', '2024-09-12 09:25:00', 'Outstanding performance'),
+('TSK158240913', 'STD010', '2024-09-13', 7, 219, 220, 1, 7, 'no', 'accepted', '2024-09-13 10:20:00', 'Perfect tajweed'),
+('TSK159240916', 'STD010', '2024-09-16', 7, 221, 222, 1, 4, 'no', 'accepted', '2024-09-16 09:40:00', 'Beautiful recitation'),
+('TSK160240917', 'STD010', '2024-09-17', 7, 223, 223, 1, 8, 'no', 'accepted', '2024-09-17 10:30:00', 'Juzuk 7 mastered'),
+
+-- October 2024 - Starting Juzuk 8
+('TSK161241001', 'STD010', '2024-10-01', 8, 243, 244, 1, 5, 'no', 'accepted', '2024-10-01 09:25:00', 'Excellent start to Juzuk 8'),
+('TSK162241002', 'STD010', '2024-10-02', 8, 245, 246, 1, 6, 'no', 'accepted', '2024-10-02 10:15:00', 'Outstanding work'),
+('TSK163241004', 'STD010', '2024-10-04', 8, 247, 248, 1, 7, 'no', 'accepted', '2024-10-04 09:35:00', 'Perfect memorization'),
+
+-- November-December 2024 - Continuing Juzuk 8 and starting Juzuk 9
+('TSK164241101', 'STD010', '2024-11-01', 8, 249, 250, 1, 4, 'no', 'accepted', '2024-11-01 09:30:00', 'Consistent excellence'),
+('TSK165241115', 'STD010', '2024-11-15', 8, 251, 252, 1, 8, 'no', 'accepted', '2024-11-15 10:20:00', 'Beautiful recitation'),
+('TSK166241202', 'STD010', '2024-12-02', 8, 253, 254, 1, 6, 'no', 'accepted', '2024-12-02 09:45:00', 'Excellent progress'),
+('TSK167241216', 'STD010', '2024-12-16', 8, 255, 255, 1, 5, 'no', 'accepted', '2024-12-16 10:30:00', 'Juzuk 8 completed'),
+
+-- 2025 entries - Working on advanced Juzuk levels but maintaining Juzuk 6 as current focus
+('TSK168250107', 'STD010', '2025-01-07', 6, 163, 165, 1, 6, 'no', 'accepted', '2025-01-07 09:20:00', 'Excellent review session'),
+('TSK169250108', 'STD010', '2025-01-08', 6, 166, 168, 1, 5, 'no', 'accepted', '2025-01-08 10:15:00', 'Perfect consolidation'),
+('TSK170250110', 'STD010', '2025-01-10', 6, 169, 171, 1, 7, 'no', 'accepted', '2025-01-10 09:45:00', 'Outstanding revision'),
+('TSK171250113', 'STD010', '2025-01-13', 6, 172, 174, 1, 4, 'no', 'accepted', '2025-01-13 10:30:00', 'Beautiful recitation'),
+('TSK172250114', 'STD010', '2025-01-14', 6, 175, 177, 1, 8, 'no', 'accepted', '2025-01-14 09:25:00', 'Excellent memorization'),
+('TSK173250116', 'STD010', '2025-01-16', 6, 178, 180, 1, 6, 'no', 'accepted', '2025-01-16 10:40:00', 'Perfect quality'),
+('TSK174250117', 'STD010', '2025-01-17', 6, 181, 183, 1, 5, 'no', 'accepted', '2025-01-17 09:35:00', 'Consistent excellence'),
+('TSK175250120', 'STD010', '2025-01-20', 6, 184, 184, 1, 8, 'no', 'accepted', '2025-01-20 10:25:00', 'Mastering Juzuk 6'),
+
+-- February 2025 - Advanced practice and perfection
+('TSK176250203', 'STD010', '2025-02-03', 6, 163, 166, 1, 7, 'no', 'accepted', '2025-02-03 09:40:00', 'Excellent comprehensive review'),
+('TSK177250204', 'STD010', '2025-02-04', 6, 167, 170, 1, 4, 'no', 'accepted', '2025-02-04 10:15:00', 'Perfect fluency'),
+('TSK178250206', 'STD010', '2025-02-06', 6, 171, 174, 1, 6, 'no', 'accepted', '2025-02-06 09:30:00', 'Outstanding mastery'),
+('TSK179250207', 'STD010', '2025-02-07', 6, 175, 178, 1, 8, 'no', 'accepted', '2025-02-07 10:35:00', 'Beautiful recitation'),
+
+-- March-June 2025 - Maintaining high standards, working towards Juzuk 7
+('TSK180250303', 'STD010', '2025-03-03', 6, 179, 182, 1, 5, 'no', 'accepted', '2025-03-03 09:25:00', 'Excellent progression'),
+('TSK181250407', 'STD010', '2025-04-07', 6, 183, 184, 1, 8, 'no', 'accepted', '2025-04-07 10:20:00', 'Perfect completion preparation'),
+('TSK182250508', 'STD010', '2025-05-08', 6, 163, 168, 1, 6, 'no', 'accepted', '2025-05-08 09:45:00', 'Comprehensive mastery review'),
+('TSK183250520', 'STD010', '2025-05-20', 6, 175, 180, 1, 7, 'no', 'accepted', '2025-05-20 10:30:00', 'Excellence maintained'),
+('TSK184250528', 'STD010', '2025-05-28', 6, 181, 184, 1, 8, 'no', 'accepted', '2025-05-28 09:35:00', 'Ready for advancement'),
+('TSK185250603', 'STD010', '2025-06-03', 6, 170, 175, 1, 5, 'no', 'pending', '2025-06-03 14:50:00', NULL);
+
+--STD011 - Putri Balqis: Poor - Current Juzuk 3
+-- January 2024 - Starting Juzuk 1 (slow start, many repetitions)
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK201240110', 'STD011', '2024-01-10', 1, 1, 1, 1, 7, 'no', 'repeated', '2024-01-10 09:30:00', 'Need to work on basic pronunciation'),
+('TSK202240112', 'STD011', '2024-01-12', 1, 1, 1, 1, 7, 'no', 'repeated', '2024-01-12 10:15:00', 'Still struggling with Alif Lam Meem'),
+('TSK203240115', 'STD011', '2024-01-15', 1, 1, 1, 1, 7, 'no', 'accepted', '2024-01-15 09:45:00', 'Better, but practice more at home'),
+('TSK204240117', 'STD011', '2024-01-17', 1, 2, 2, 1, 5, 'no', 'repeated', '2024-01-17 10:00:00', 'Review makharej (pronunciation points)'),
+('TSK205240119', 'STD011', '2024-01-19', 1, 2, 2, 1, 5, 'no', 'accepted', '2024-01-19 09:20:00', 'Slight improvement, keep practicing'),
+('TSK206240122', 'STD011', '2024-01-22', 1, 3, 3, 1, 6, 'no', 'repeated', '2024-01-22 10:30:00', 'Work on tajweed rules'),
+('TSK207240124', 'STD011', '2024-01-24', 1, 3, 3, 1, 6, 'no', 'accepted', '2024-01-24 09:15:00', 'Acceptable after practice'),
+('TSK208240126', 'STD011', '2024-01-26', 1, 4, 4, 1, 8, 'no', 'repeated', '2024-01-26 10:45:00', 'Still hesitant with long verses'),
+('TSK209240129', 'STD011', '2024-01-29', 1, 4, 4, 1, 8, 'no', 'accepted', '2024-01-29 09:30:00', 'Getting better slowly'),
+('TSK210240131', 'STD011', '2024-01-31', 1, 5, 5, 1, 3, 'no', 'repeated', '2024-01-31 10:20:00', 'Need more confidence'),
+
+-- February 2024 - Continuing Juzuk 1 (very slow progress)
+('TSK211240202', 'STD011', '2024-02-02', 1, 5, 5, 1, 3, 'no', 'accepted', '2024-02-02 09:40:00', 'Small progress noted'),
+('TSK212240205', 'STD011', '2024-02-05', 1, 6, 6, 1, 5, 'no', 'repeated', '2024-02-05 10:25:00', 'Struggling with memorization'),
+('TSK213240207', 'STD011', '2024-02-07', 1, 6, 6, 1, 5, 'no', 'repeated', '2024-02-07 09:35:00', 'Practice more at home daily'),
+('TSK214240212', 'STD011', '2024-02-12', 1, 6, 6, 1, 5, 'no', 'accepted', '2024-02-12 10:50:00', 'Finally acceptable'),
+('TSK215240214', 'STD011', '2024-02-14', 1, 7, 7, 1, 6, 'no', 'repeated', '2024-02-14 09:25:00', 'Work on fluency'),
+('TSK216240216', 'STD011', '2024-02-16', 1, 7, 7, 1, 6, 'no', 'accepted', '2024-02-16 10:15:00', 'Improving gradually'),
+('TSK217240219', 'STD011', '2024-02-19', 1, 8, 8, 1, 7, 'no', 'repeated', '2024-02-19 09:50:00', 'Need extra practice sessions'),
+('TSK218240221', 'STD011', '2024-02-21', 1, 8, 8, 1, 7, 'no', 'accepted', '2024-02-21 10:30:00', 'Acceptable with effort'),
+('TSK219240223', 'STD011', '2024-02-23', 1, 9, 9, 1, 6, 'no', 'repeated', '2024-02-23 09:20:00', 'Confidence still lacking'),
+('TSK220240226', 'STD011', '2024-02-26', 1, 9, 9, 1, 6, 'no', 'accepted', '2024-02-26 10:45:00', 'Small step forward'),
+('TSK221240228', 'STD011', '2024-02-28', 1, 10, 10, 1, 5, 'no', 'repeated', '2024-02-28 09:40:00', 'Still working on basics'),
+
+-- March 2024 - Still on Juzuk 1 (major struggles)
+('TSK222240301', 'STD011', '2024-03-01', 1, 10, 10, 1, 5, 'no', 'accepted', '2024-03-01 10:20:00', 'Very slow but progressing'),
+('TSK223240304', 'STD011', '2024-03-04', 1, 11, 11, 1, 8, 'no', 'repeated', '2024-03-04 09:30:00', 'Major pronunciation issues'),
+('TSK224240306', 'STD011', '2024-03-06', 1, 11, 11, 1, 8, 'no', 'repeated', '2024-03-06 10:15:00', 'Recommend extra tuition'),
+('TSK225240308', 'STD011', '2024-03-08', 1, 11, 11, 1, 8, 'no', 'accepted', '2024-03-08 09:45:00', 'Finally manageable'),
+('TSK226240311', 'STD011', '2024-03-11', 1, 12, 12, 1, 4, 'no', 'repeated', '2024-03-11 10:40:00', 'Work on letter recognition'),
+('TSK227240313', 'STD011', '2024-03-13', 1, 12, 12, 1, 4, 'no', 'accepted', '2024-03-13 09:25:00', 'Slight improvement'),
+('TSK228240315', 'STD011', '2024-03-15', 1, 13, 13, 1, 6, 'no', 'repeated', '2024-03-15 10:35:00', 'Still struggling'),
+('TSK229240318', 'STD011', '2024-03-18', 1, 13, 13, 1, 6, 'no', 'accepted', '2024-03-18 09:50:00', 'Acceptable after much practice'),
+('TSK230240320', 'STD011', '2024-03-20', 1, 14, 14, 1, 7, 'no', 'repeated', '2024-03-20 10:10:00', 'Need consistent daily practice'),
+('TSK231240322', 'STD011', '2024-03-22', 1, 14, 14, 1, 7, 'no', 'accepted', '2024-03-22 09:30:00', 'Getting there slowly'),
+
+-- April 2024 - Finally progressing through Juzuk 1 (with gaps due to illness/absence)
+('TSK232240408', 'STD011', '2024-04-08', 1, 15, 15, 1, 5, 'no', 'repeated', '2024-04-08 09:40:00', 'Rusty after break'),
+('TSK233240410', 'STD011', '2024-04-10', 1, 15, 15, 1, 5, 'no', 'accepted', '2024-04-10 10:25:00', 'Back on track'),
+('TSK234240412', 'STD011', '2024-04-12', 1, 16, 16, 1, 8, 'no', 'repeated', '2024-04-12 09:15:00', 'Lost confidence again'),
+('TSK235240415', 'STD011', '2024-04-15', 1, 16, 16, 1, 8, 'no', 'accepted', '2024-04-15 10:50:00', 'Finally acceptable'),
+('TSK236240417', 'STD011', '2024-04-17', 1, 17, 17, 1, 6, 'no', 'repeated', '2024-04-17 09:30:00', 'Work on rhythm'),
+('TSK237240419', 'STD011', '2024-04-19', 1, 17, 17, 1, 6, 'no', 'accepted', '2024-04-19 10:20:00', 'Improving slowly'),
+('TSK238240422', 'STD011', '2024-04-22', 1, 18, 18, 1, 7, 'no', 'repeated', '2024-04-22 09:45:00', 'Still hesitant'),
+('TSK239240424', 'STD011', '2024-04-24', 1, 18, 18, 1, 7, 'no', 'accepted', '2024-04-24 10:35:00', 'Acceptable quality'),
+('TSK240240426', 'STD011', '2024-04-26', 1, 19, 19, 1, 6, 'no', 'repeated', '2024-04-26 09:20:00', 'Need more practice'),
+('TSK241240429', 'STD011', '2024-04-29', 1, 19, 19, 1, 6, 'no', 'accepted', '2024-04-29 10:40:00', 'Getting better'),
+
+-- May 2024 - Completing Juzuk 1 and starting Juzuk 2
+('TSK242240501', 'STD011', '2024-05-01', 1, 20, 20, 1, 8, 'no', 'repeated', '2024-05-01 09:35:00', 'Final push needed'),
+('TSK243240503', 'STD011', '2024-05-03', 1, 20, 20, 1, 8, 'no', 'accepted', '2024-05-03 10:15:00', 'Juzuk 1 finally completed'),
+('TSK244240506', 'STD011', '2024-05-06', 2, 22, 22, 1, 4, 'no', 'repeated', '2024-05-06 09:50:00', 'New Juzuk, new challenges'),
+('TSK245240508', 'STD011', '2024-05-08', 2, 22, 22, 1, 4, 'no', 'repeated', '2024-05-08 10:30:00', 'Surah Al-Baqarah is difficult'),
+('TSK246240510', 'STD011', '2024-05-10', 2, 22, 22, 1, 4, 'no', 'accepted', '2024-05-10 09:25:00', 'Finally manageable'),
+('TSK247240513', 'STD011', '2024-05-13', 2, 23, 23, 1, 5, 'no', 'repeated', '2024-05-13 10:45:00', 'Long verses are challenging'),
+('TSK248240515', 'STD011', '2024-05-15', 2, 23, 23, 1, 5, 'no', 'accepted', '2024-05-15 09:40:00', 'Acceptable after effort'),
+('TSK249240517', 'STD011', '2024-05-17', 2, 24, 24, 1, 6, 'no', 'repeated', '2024-05-17 10:20:00', 'Still struggling with flow'),
+('TSK250240520', 'STD011', '2024-05-20', 2, 24, 24, 1, 6, 'no', 'accepted', '2024-05-20 09:30:00', 'Small improvement noted'),
+('TSK251240522', 'STD011', '2024-05-22', 2, 25, 25, 1, 7, 'no', 'repeated', '2024-05-22 10:35:00', 'Need more confidence'),
+('TSK252240524', 'STD011', '2024-05-24', 2, 25, 25, 1, 7, 'no', 'accepted', '2024-05-24 09:45:00', 'Getting there slowly'),
+
+-- June 2024 - Continuing Juzuk 2 very slowly
+('TSK253240603', 'STD011', '2024-06-03', 2, 26, 26, 1, 4, 'no', 'repeated', '2024-06-03 09:25:00', 'Lost during break'),
+('TSK254240605', 'STD011', '2024-06-05', 2, 26, 26, 1, 4, 'no', 'accepted', '2024-06-05 10:20:00', 'Back to acceptable level'),
+('TSK255240607', 'STD011', '2024-06-07', 2, 27, 27, 1, 8, 'no', 'repeated', '2024-06-07 09:45:00', 'Long verses difficult'),
+('TSK256240610', 'STD011', '2024-06-10', 2, 27, 27, 1, 8, 'no', 'repeated', '2024-06-10 10:30:00', 'Still struggling'),
+('TSK257240612', 'STD011', '2024-06-12', 2, 27, 27, 1, 8, 'no', 'accepted', '2024-06-12 09:20:00', 'Finally acceptable'),
+('TSK258240614', 'STD011', '2024-06-14', 2, 28, 28, 1, 5, 'no', 'repeated', '2024-06-14 10:40:00', 'Keep practicing daily'),
+
+-- July-August 2024 - Summer break, very little progress
+('TSK259240722', 'STD011', '2024-07-22', 2, 28, 28, 1, 5, 'no', 'accepted', '2024-07-22 09:30:00', 'Maintaining during break'),
+('TSK260240805', 'STD011', '2024-08-05', 2, 29, 29, 1, 6, 'no', 'repeated', '2024-08-05 10:15:00', 'Rusty after long break'),
+('TSK261240819', 'STD011', '2024-08-19', 2, 29, 29, 1, 6, 'no', 'accepted', '2024-08-19 09:45:00', 'Getting back into rhythm'),
+
+-- September 2024 onwards - Slow progress through Juzuk 2
+('TSK262240902', 'STD011', '2024-09-02', 2, 30, 30, 1, 7, 'no', 'repeated', '2024-09-02 09:20:00', 'New term struggles'),
+('TSK263240904', 'STD011', '2024-09-04', 2, 30, 30, 1, 7, 'no', 'accepted', '2024-09-04 10:35:00', 'Slowly improving'),
+('TSK264240909', 'STD011', '2024-09-09', 2, 31, 31, 1, 4, 'no', 'repeated', '2024-09-09 09:50:00', 'Work on confidence'),
+('TSK265240911', 'STD011', '2024-09-11', 2, 31, 31, 1, 4, 'no', 'accepted', '2024-09-11 10:10:00', 'Acceptable with effort'),
+('TSK266240913', 'STD011', '2024-09-13', 2, 32, 32, 1, 8, 'no', 'repeated', '2024-09-13 09:30:00', 'Still hesitant'),
+('TSK267240916', 'STD011', '2024-09-16', 2, 32, 32, 1, 8, 'no', 'repeated', '2024-09-16 10:45:00', 'Need extra help'),
+('TSK268240918', 'STD011', '2024-09-18', 2, 32, 32, 1, 8, 'no', 'accepted', '2024-09-18 09:25:00', 'Finally manageable'),
+('TSK269240920', 'STD011', '2024-09-20', 2, 33, 33, 1, 6, 'no', 'repeated', '2024-09-20 10:20:00', 'Pronunciation issues'),
+('TSK270240923', 'STD011', '2024-09-23', 2, 33, 33, 1, 6, 'no', 'accepted', '2024-09-23 09:40:00', 'Getting better'),
+('TSK271240925', 'STD011', '2024-09-25', 2, 34, 34, 1, 5, 'no', 'repeated', '2024-09-25 10:30:00', 'Need daily practice'),
+('TSK272240927', 'STD011', '2024-09-27', 2, 34, 34, 1, 5, 'no', 'accepted', '2024-09-27 09:15:00', 'Slow but steady'),
+('TSK273240930', 'STD011', '2024-09-30', 2, 35, 35, 1, 7, 'no', 'repeated', '2024-09-30 10:50:00', 'Still struggling'),
+
+-- October-December 2024 - Very slow completion of Juzuk 2
+('TSK274241007', 'STD011', '2024-10-07', 2, 35, 35, 1, 7, 'no', 'accepted', '2024-10-07 09:35:00', 'Small progress'),
+('TSK275241021', 'STD011', '2024-10-21', 2, 36, 36, 1, 4, 'no', 'repeated', '2024-10-21 10:25:00', 'Long gap hurt progress'),
+('TSK276241104', 'STD011', '2024-11-04', 2, 36, 36, 1, 4, 'no', 'accepted', '2024-11-04 09:50:00', 'Back on track'),
+('TSK277241118', 'STD011', '2024-11-18', 2, 37, 37, 1, 8, 'no', 'repeated', '2024-11-18 10:15:00', 'Major difficulties'),
+('TSK278241202', 'STD011', '2024-12-02', 2, 37, 37, 1, 8, 'no', 'repeated', '2024-12-02 09:30:00', 'Still working on it'),
+('TSK279241216', 'STD011', '2024-12-16', 2, 37, 37, 1, 8, 'no', 'accepted', '2024-12-16 10:40:00', 'Finally acceptable'),
+('TSK280241218', 'STD011', '2024-12-18', 2, 38, 38, 1, 6, 'no', 'repeated', '2024-12-18 09:45:00', 'Year end struggles'),
+
+-- 2025 entries - Finally moving to Juzuk 3 but still struggling
+('TSK281250113', 'STD011', '2025-01-13', 2, 38, 38, 1, 6, 'no', 'accepted', '2025-01-13 09:20:00', 'New year, new effort'),
+('TSK282250115', 'STD011', '2025-01-15', 2, 39, 39, 1, 5, 'no', 'repeated', '2025-01-15 10:15:00', 'Still working on basics'),
+('TSK283250120', 'STD011', '2025-01-20', 2, 39, 39, 1, 5, 'no', 'accepted', '2025-01-20 09:45:00', 'Slow progress'),
+('TSK284250122', 'STD011', '2025-01-22', 2, 40, 40, 1, 7, 'no', 'repeated', '2025-01-22 10:30:00', 'Need consistent practice'),
+('TSK285250127', 'STD011', '2025-01-27', 2, 40, 40, 1, 7, 'no', 'accepted', '2025-01-27 09:25:00', 'Getting there'),
+('TSK286250129', 'STD011', '2025-01-29', 2, 41, 41, 1, 4, 'no', 'repeated', '2025-01-29 10:40:00', 'Work on fluency'),
+('TSK287250131', 'STD011', '2025-01-31', 2, 41, 41, 1, 4, 'no', 'accepted', '2025-01-31 09:35:00', 'Acceptable effort'),
+
+-- February 2025 - Completing Juzuk 2, starting Juzuk 3
+('TSK288250203', 'STD011', '2025-02-03', 2, 42, 42, 1, 8, 'no', 'repeated', '2025-02-03 10:25:00', 'Final push for Juzuk 2'),
+('TSK289250205', 'STD011', '2025-02-05', 2, 42, 42, 1, 8, 'no', 'accepted', '2025-02-05 09:50:00', 'Juzuk 2 finally completed'),
+('TSK290250210', 'STD011', '2025-02-10', 2, 43, 43, 1, 6, 'no', 'accepted', '2025-02-10 10:20:00', 'End of Juzuk 2'),
+('TSK291250212', 'STD011', '2025-02-12', 3, 62, 62, 1, 3, 'no', 'repeated', '2025-02-12 09:40:00', 'Starting Juzuk 3 is challenging'),
+('TSK292250214', 'STD011', '2025-02-14', 3, 62, 62, 1, 3, 'no', 'repeated', '2025-02-14 10:35:00', 'New Juzuk difficulties'),
+('TSK293250217', 'STD011', '2025-02-17', 3, 62, 62, 1, 3, 'no', 'accepted', '2025-02-17 09:30:00', 'Finally acceptable'),
+('TSK294250219', 'STD011', '2025-02-19', 3, 63, 63, 1, 5, 'no', 'repeated', '2025-02-19 10:45:00', 'Still adjusting'),
+('TSK295250221', 'STD011', '2025-02-21', 3, 63, 63, 1, 5, 'no', 'accepted', '2025-02-21 09:25:00', 'Small improvement'),
+
+-- March-June 2025 - Slow progress through Juzuk 3
+('TSK296250303', 'STD011', '2025-03-03', 3, 64, 64, 1, 7, 'no', 'repeated', '2025-03-03 10:15:00', 'Work on pronunciation'),
+('TSK297250305', 'STD011', '2025-03-05', 3, 64, 64, 1, 7, 'no', 'accepted', '2025-03-05 09:50:00', 'Getting better slowly'),
+('TSK298250407', 'STD011', '2025-04-07', 3, 65, 65, 1, 4, 'no', 'repeated', '2025-04-07 10:30:00', 'Long gap affected progress'),
+('TSK299250409', 'STD011', '2025-04-09', 3, 65, 65, 1, 4, 'no', 'accepted', '2025-04-09 09:40:00', 'Back to acceptable'),
+('TSK300250506', 'STD011', '2025-05-06', 3, 66, 66, 1, 6, 'no', 'repeated', '2025-05-06 10:20:00', 'Still struggling with flow'),
+('TSK301250508', 'STD011', '2025-05-08', 3, 66, 66, 1, 6, 'no', 'accepted', '2025-05-08 09:35:00', 'Acceptable with effort'),
+('TSK302250520', 'STD011', '2025-05-20', 3, 67, 67, 1, 5, 'no', 'repeated', '2025-05-20 10:45:00', 'Need more practice'),
+('TSK303250522', 'STD011', '2025-05-22', 3, 67, 67, 1, 5, 'no', 'accepted', '2025-05-22 09:50:00', 'Slowly improving'),
+('TSK304250603', 'STD011', '2025-06-03', 3, 68, 68, 1, 8, 'no', 'pending', '2025-06-03 14:55:00', NULL);
+
+--STD012 - Syaza Izzati: Outstanding - Current Juzuk 8
+-- January 2024 - Starting Juzuk 1
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, feedback) VALUES
+('TSK01240108', 'STD012', '2024-01-08', 1, 1, 2, 1, 7, 'no', 'accepted', 'Bacaan baik, teruskan usaha'),
+('TSK02240109', 'STD012', '2024-01-09', 1, 2, 3, 8, 25, 'no', 'accepted', 'Tajweed perlu diperbaiki sedikit'),
+('TSK03240111', 'STD012', '2024-01-11', 1, 3, 4, 26, 39, 'no', 'accepted', 'Sangat baik!'),
+('TSK04240112', 'STD012', '2024-01-12', 1, 4, 5, 40, 58, 'no', 'accepted', 'Lancar dan jelas'),
+('TSK05240115', 'STD012', '2024-01-15', 1, 5, 6, 59, 74, 'no', 'accepted', 'Teruskan'),
+('TSK06240116', 'STD012', '2024-01-16', 1, 6, 7, 75, 92, 'no', 'accepted', 'Baik sekali'),
+('TSK07240118', 'STD012', '2024-01-18', 1, 7, 8, 93, 111, 'no', 'accepted', 'Prestasi cemerlang'),
+('TSK08240119', 'STD012', '2024-01-19', 1, 8, 9, 112, 127, 'no', 'accepted', 'Sangat lancar'),
+('TSK09240122', 'STD012', '2024-01-22', 1, 9, 10, 128, 141, 'no', 'accepted', 'Teruskan usaha baik'),
+('TSK10240123', 'STD012', '2024-01-23', 1, 10, 11, 142, 165, 'no', 'accepted', 'Excellent!'),
+('TSK11240125', 'STD012', '2024-01-25', 1, 11, 12, 166, 177, 'no', 'accepted', 'Sempurna'),
+('TSK12240126', 'STD012', '2024-01-26', 1, 12, 13, 178, 187, 'no', 'accepted', 'Tamat Juzuk 1 dengan jayanya'),
+
+-- February 2024 - Juzuk 2
+('TSK13240201', 'STD012', '2024-02-01', 2, 22, 23, 1, 21, 'no', 'accepted', 'Permulaan Juzuk 2 yang baik'),
+('TSK14240202', 'STD012', '2024-02-02', 2, 23, 24, 22, 39, 'no', 'accepted', 'Lancar'),
+('TSK15240205', 'STD012', '2024-02-05', 2, 24, 25, 40, 61, 'no', 'accepted', 'Baik sekali'),
+('TSK16240206', 'STD012', '2024-02-06', 2, 25, 26, 62, 77, 'no', 'accepted', 'Teruskan'),
+('TSK17240208', 'STD012', '2024-02-08', 2, 26, 27, 78, 96, 'no', 'accepted', 'Sangat baik'),
+('TSK18240209', 'STD012', '2024-02-09', 2, 27, 28, 97, 124, 'no', 'accepted', 'Cemerlang'),
+('TSK19240213', 'STD012', '2024-02-13', 2, 28, 29, 125, 141, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK20240214', 'STD012', '2024-02-14', 2, 29, 30, 142, 162, 'no', 'accepted', 'Excellent'),
+('TSK21240216', 'STD012', '2024-02-16', 2, 30, 31, 163, 182, 'no', 'accepted', 'Teruskan'),
+('TSK22240219', 'STD012', '2024-02-19', 2, 31, 32, 183, 202, 'no', 'accepted', 'Sangat lancar'),
+('TSK23240220', 'STD012', '2024-02-20', 2, 32, 33, 203, 220, 'no', 'accepted', 'Baik'),
+('TSK24240222', 'STD012', '2024-02-22', 2, 33, 34, 221, 237, 'no', 'accepted', 'Sempurna'),
+('TSK25240223', 'STD012', '2024-02-23', 2, 34, 35, 238, 252, 'no', 'accepted', 'Tamat Juzuk 2 dengan cemerlang'),
+
+-- March 2024 - Juzuk 3
+('TSK26240304', 'STD012', '2024-03-04', 3, 42, 43, 1, 21, 'no', 'accepted', 'Permulaan Juzuk 3'),
+('TSK27240305', 'STD012', '2024-03-05', 3, 43, 44, 22, 46, 'no', 'accepted', 'Lancar'),
+('TSK28240307', 'STD012', '2024-03-07', 3, 44, 45, 47, 75, 'no', 'accepted', 'Baik sekali'),
+('TSK29240308', 'STD012', '2024-03-08', 3, 45, 46, 76, 103, 'no', 'accepted', 'Teruskan'),
+('TSK30240311', 'STD012', '2024-03-11', 3, 46, 47, 104, 129, 'no', 'accepted', 'Sangat baik'),
+('TSK31240312', 'STD012', '2024-03-12', 3, 47, 48, 130, 158, 'no', 'accepted', 'Cemerlang'),
+('TSK32240314', 'STD012', '2024-03-14', 3, 48, 49, 159, 181, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK33240315', 'STD012', '2024-03-15', 3, 49, 50, 182, 206, 'no', 'accepted', 'Excellent'),
+('TSK34240318', 'STD012', '2024-03-18', 3, 50, 51, 207, 233, 'no', 'accepted', 'Teruskan'),
+('TSK35240319', 'STD012', '2024-03-19', 3, 51, 52, 234, 260, 'no', 'accepted', 'Sangat lancar'),
+('TSK36240321', 'STD012', '2024-03-21', 3, 52, 53, 261, 286, 'no', 'accepted', 'Baik'),
+('TSK37240322', 'STD012', '2024-03-22', 3, 53, 54, 287, 312, 'no', 'accepted', 'Sempurna'),
+('TSK38240325', 'STD012', '2024-03-25', 3, 54, 55, 313, 339, 'no', 'accepted', 'Almost there!'),
+('TSK39240326', 'STD012', '2024-03-26', 3, 55, 56, 340, 365, 'no', 'accepted', 'Last part of Juzuk 3'),
+('TSK40240328', 'STD012', '2024-03-28', 3, 56, 57, 366, 385, 'no', 'accepted', 'Tamat Juzuk 3 dengan jayanya'),
+
+-- April 2024 - Juzuk 4
+('TSK41240401', 'STD012', '2024-04-01', 4, 62, 63, 1, 23, 'no', 'accepted', 'Permulaan Juzuk 4'),
+('TSK42240402', 'STD012', '2024-04-02', 4, 63, 64, 24, 52, 'no', 'accepted', 'Lancar'),
+('TSK43240404', 'STD012', '2024-04-04', 4, 64, 65, 53, 76, 'no', 'accepted', 'Baik sekali'),
+('TSK44240405', 'STD012', '2024-04-05', 4, 65, 66, 77, 104, 'no', 'accepted', 'Teruskan'),
+('TSK45240408', 'STD012', '2024-04-08', 4, 66, 67, 105, 126, 'no', 'accepted', 'Sangat baik'),
+('TSK46240409', 'STD012', '2024-04-09', 4, 67, 68, 127, 147, 'no', 'accepted', 'Cemerlang'),
+('TSK47240411', 'STD012', '2024-04-11', 4, 68, 69, 148, 176, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK48240412', 'STD012', '2024-04-12', 4, 69, 70, 177, 205, 'no', 'accepted', 'Excellent'),
+('TSK49240415', 'STD012', '2024-04-15', 4, 70, 71, 206, 230, 'no', 'accepted', 'Teruskan'),
+('TSK50240416', 'STD012', '2024-04-16', 4, 71, 72, 231, 255, 'no', 'accepted', 'Sangat lancar'),
+('TSK51240418', 'STD012', '2024-04-18', 4, 72, 73, 256, 281, 'no', 'accepted', 'Baik'),
+('TSK52240419', 'STD012', '2024-04-19', 4, 73, 74, 282, 304, 'no', 'accepted', 'Sempurna'),
+('TSK53240422', 'STD012', '2024-04-22', 4, 74, 75, 305, 329, 'no', 'accepted', 'Almost complete!'),
+('TSK54240423', 'STD012', '2024-04-23', 4, 75, 76, 330, 352, 'no', 'accepted', 'Final stretch'),
+('TSK55240425', 'STD012', '2024-04-25', 4, 76, 77, 353, 373, 'no', 'accepted', 'Tamat Juzuk 4 dengan cemerlang'),
+
+-- May 2024 - Juzuk 5 
+('TSK56240502', 'STD012', '2024-05-02', 5, 82, 83, 1, 28, 'no', 'accepted', 'Permulaan Juzuk 5'),
+('TSK57240503', 'STD012', '2024-05-03', 5, 83, 84, 29, 59, 'no', 'accepted', 'Lancar'),
+('TSK58240506', 'STD012', '2024-05-06', 5, 84, 85, 60, 92, 'no', 'accepted', 'Baik sekali'),
+('TSK59240507', 'STD012', '2024-05-07', 5, 85, 86, 93, 120, 'no', 'accepted', 'Teruskan'),
+('TSK60240509', 'STD012', '2024-05-09', 5, 86, 87, 121, 147, 'no', 'accepted', 'Sangat baik'),
+('TSK61240510', 'STD012', '2024-05-10', 5, 87, 88, 148, 176, 'no', 'accepted', 'Cemerlang'),
+('TSK62240513', 'STD012', '2024-05-13', 5, 88, 89, 177, 206, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK63240514', 'STD012', '2024-05-14', 5, 89, 90, 207, 231, 'no', 'accepted', 'Excellent'),
+('TSK64240516', 'STD012', '2024-05-16', 5, 90, 91, 232, 260, 'no', 'accepted', 'Teruskan'),
+('TSK65240517', 'STD012', '2024-05-17', 5, 91, 92, 261, 286, 'no', 'accepted', 'Sangat lancar'),
+('TSK66240520', 'STD012', '2024-05-20', 5, 92, 93, 287, 312, 'no', 'accepted', 'Baik'),
+('TSK67240521', 'STD012', '2024-05-21', 5, 93, 94, 313, 335, 'no', 'accepted', 'Sempurna'),
+('TSK68240523', 'STD012', '2024-05-23', 5, 94, 95, 336, 360, 'no', 'accepted', 'Nearly done!'),
+('TSK69240524', 'STD012', '2024-05-24', 5, 95, 96, 361, 386, 'no', 'accepted', 'Final verses'),
+('TSK70240527', 'STD012', '2024-05-27', 5, 96, 97, 387, 410, 'no', 'accepted', 'Tamat Juzuk 5 dengan jayanya'),
+
+-- June 2024 - Break period, few sessions
+('TSK71240603', 'STD012', '2024-06-03', 6, 102, 103, 1, 30, 'no', 'accepted', 'Permulaan Juzuk 6'),
+('TSK72240617', 'STD012', '2024-06-17', 6, 103, 104, 31, 65, 'no', 'accepted', 'Muraja\'ah selepas cuti'),
+
+-- July 2024 - Continuing Juzuk 6
+('TSK73240701', 'STD012', '2024-07-01', 6, 104, 105, 66, 91, 'no', 'accepted', 'Kembali selepas cuti'),
+('TSK74240702', 'STD012', '2024-07-02', 6, 105, 106, 92, 119, 'no', 'accepted', 'Lancar'),
+('TSK75240704', 'STD012', '2024-07-04', 6, 106, 107, 120, 145, 'no', 'accepted', 'Baik sekali'),
+('TSK76240705', 'STD012', '2024-07-05', 6, 107, 108, 146, 172, 'no', 'accepted', 'Teruskan'),
+('TSK77240708', 'STD012', '2024-07-08', 6, 108, 109, 173, 198, 'no', 'accepted', 'Sangat baik'),
+('TSK78240709', 'STD012', '2024-07-09', 6, 109, 110, 199, 225, 'no', 'accepted', 'Cemerlang'),
+('TSK79240711', 'STD012', '2024-07-11', 6, 110, 111, 226, 252, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK80240712', 'STD012', '2024-07-12', 6, 111, 112, 253, 279, 'no', 'accepted', 'Excellent'),
+('TSK81240715', 'STD012', '2024-07-15', 6, 112, 113, 280, 304, 'no', 'accepted', 'Teruskan'),
+('TSK82240716', 'STD012', '2024-07-16', 6, 113, 114, 305, 331, 'no', 'accepted', 'Sangat lancar'),
+('TSK83240718', 'STD012', '2024-07-18', 6, 114, 115, 332, 356, 'no', 'accepted', 'Baik'),
+('TSK84240719', 'STD012', '2024-07-19', 6, 115, 116, 357, 383, 'no', 'accepted', 'Sempurna'),
+('TSK85240722', 'STD012', '2024-07-22', 6, 116, 117, 384, 410, 'no', 'accepted', 'Almost there!'),
+('TSK86240723', 'STD012', '2024-07-23', 6, 117, 118, 411, 435, 'no', 'accepted', 'Final part'),
+('TSK87240725', 'STD012', '2024-07-25', 6, 118, 119, 436, 458, 'no', 'accepted', 'Tamat Juzuk 6 dengan cemerlang'),
+
+-- August 2024 - Break period due to school holidays
+('TSK88240815', 'STD012', '2024-08-15', 7, 142, 143, 1, 25, 'no', 'accepted', 'Permulaan Juzuk 7'),
+
+-- September 2024 - Continuing Juzuk 7
+('TSK89240902', 'STD012', '2024-09-02', 7, 143, 144, 26, 52, 'no', 'accepted', 'Kembali ke sekolah'),
+('TSK90240903', 'STD012', '2024-09-03', 7, 144, 145, 53, 81, 'no', 'accepted', 'Lancar'),
+('TSK91240905', 'STD012', '2024-09-05', 7, 145, 146, 82, 108, 'no', 'accepted', 'Baik sekali'),
+('TSK92240906', 'STD012', '2024-09-06', 7, 146, 147, 109, 135, 'no', 'accepted', 'Teruskan'),
+('TSK93240909', 'STD012', '2024-09-09', 7, 147, 148, 136, 162, 'no', 'accepted', 'Sangat baik'),
+('TSK94240910', 'STD012', '2024-09-10', 7, 148, 149, 163, 188, 'no', 'accepted', 'Cemerlang'),
+('TSK95240912', 'STD012', '2024-09-12', 7, 149, 150, 189, 214, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK96240913', 'STD012', '2024-09-13', 7, 150, 151, 215, 241, 'no', 'accepted', 'Excellent'),
+('TSK97240916', 'STD012', '2024-09-16', 7, 151, 152, 242, 267, 'no', 'accepted', 'Teruskan'),
+('TSK98240917', 'STD012', '2024-09-17', 7, 152, 153, 268, 293, 'no', 'accepted', 'Sangat lancar'),
+('TSK99240919', 'STD012', '2024-09-19', 7, 153, 154, 294, 319, 'no', 'accepted', 'Baik'),
+('TSK100240920', 'STD012', '2024-09-20', 7, 154, 155, 320, 344, 'no', 'accepted', 'Sempurna'),
+('TSK101240923', 'STD012', '2024-09-23', 7, 155, 156, 345, 370, 'no', 'accepted', 'Almost complete!'),
+('TSK102240924', 'STD012', '2024-09-24', 7, 156, 157, 371, 396, 'no', 'accepted', 'Final stretch'),
+('TSK103240926', 'STD012', '2024-09-26', 7, 157, 158, 397, 421, 'no', 'accepted', 'Last verses'),
+('TSK104240927', 'STD012', '2024-09-27', 7, 158, 159, 422, 446, 'no', 'accepted', 'Tamat Juzuk 7 dengan jayanya'),
+
+-- October 2024 - Starting Juzuk 8
+('TSK105241001', 'STD012', '2024-10-01', 8, 162, 163, 1, 28, 'no', 'accepted', 'Permulaan Juzuk 8'),
+('TSK106241002', 'STD012', '2024-10-02', 8, 163, 164, 29, 56, 'no', 'accepted', 'Lancar'),
+('TSK107241004', 'STD012', '2024-10-04', 8, 164, 165, 57, 84, 'no', 'accepted', 'Baik sekali'),
+('TSK108241007', 'STD012', '2024-10-07', 8, 165, 166, 85, 112, 'no', 'accepted', 'Teruskan'),
+('TSK109241008', 'STD012', '2024-10-08', 8, 166, 167, 113, 140, 'no', 'accepted', 'Sangat baik'),
+('TSK110241010', 'STD012', '2024-10-10', 8, 167, 168, 141, 168, 'no', 'accepted', 'Cemerlang'),
+('TSK111241011', 'STD012', '2024-10-11', 8, 168, 169, 169, 195, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK112241014', 'STD012', '2024-10-14', 8, 169, 170, 196, 223, 'no', 'accepted', 'Excellent'),
+('TSK113241015', 'STD012', '2024-10-15', 8, 170, 171, 224, 251, 'no', 'accepted', 'Teruskan'),
+('TSK114241017', 'STD012', '2024-10-17', 8, 171, 172, 252, 278, 'no', 'accepted', 'Sangat lancar'),
+('TSK115241018', 'STD012', '2024-10-18', 8, 172, 173, 279, 305, 'no', 'accepted', 'Baik'),
+('TSK116241021', 'STD012', '2024-10-21', 8, 173, 174, 306, 333, 'no', 'accepted', 'Sempurna'),
+('TSK117241022', 'STD012', '2024-10-22', 8, 174, 175, 334, 360, 'no', 'accepted', 'Almost there!'),
+('TSK118241024', 'STD012', '2024-10-24', 8, 175, 176, 361, 387, 'no', 'accepted', 'Final part'),
+('TSK119241025', 'STD012', '2024-10-25', 8, 176, 177, 388, 410, 'no', 'accepted', 'Tamat Juzuk 8 dengan cemerlang'),
+
+-- November 2024 - Starting Juzuk 9 but slower pace (exam period)
+('TSK120241104', 'STD012', '2024-11-04', 9, 182, 183, 1, 30, 'no', 'accepted', 'Permulaan Juzuk 9'),
+('TSK121241107', 'STD012', '2024-11-07', 9, 183, 184, 31, 65, 'no', 'accepted', 'Pelan-pelan, masa peperiksaan'),
+('TSK122241111', 'STD012', '2024-11-11', 9, 184, 185, 66, 100, 'no', 'accepted', 'Fokus pada peperiksaan juga'),
+('TSK123241118', 'STD012', '2024-11-18', 9, 185, 186, 101, 135, 'no', 'accepted', 'Selepas exam, kembali normal'),
+('TSK124241119', 'STD012', '2024-11-19', 9, 186, 187, 136, 170, 'no', 'accepted', 'Lancar kembali'),
+('TSK125241121', 'STD012', '2024-11-21', 9, 187, 188, 171, 200, 'no', 'accepted', 'Baik sekali'),
+('TSK126241122', 'STD012', '2024-11-22', 9, 188, 189, 201, 230, 'no', 'accepted', 'Teruskan'),
+('TSK127241125', 'STD012', '2024-11-25', 9, 189, 190, 231, 260, 'no', 'accepted', 'Sangat baik'),
+('TSK128241126', 'STD012', '2024-11-26', 9, 190, 191, 261, 290, 'no', 'accepted', 'Cemerlang'),
+('TSK129241128', 'STD012', '2024-11-28', 9, 191, 192, 291, 320, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK130241129', 'STD012', '2024-11-29', 9, 192, 193, 321, 349, 'no', 'accepted', 'Excellent'),
+
+-- December 2024 - Completing Juzuk 9
+('TSK131241202', 'STD012', '2024-12-02', 9, 193, 194, 350, 378, 'no', 'accepted', 'Teruskan'),
+('TSK132241203', 'STD012', '2024-12-03', 9, 194, 195, 379, 407, 'no', 'accepted', 'Sangat lancar'),
+('TSK133241205', 'STD012', '2024-12-05', 9, 195, 196, 408, 436, 'no', 'accepted', 'Baik'),
+('TSK134241206', 'STD012', '2024-12-06', 9, 196, 197, 437, 465, 'no', 'accepted', 'Sempurna'),
+('TSK135241209', 'STD012', '2024-12-09', 9, 197, 198, 466, 494, 'no', 'accepted', 'Almost complete!'),
+('TSK136241210', 'STD012', '2024-12-10', 9, 198, 199, 495, 523, 'no', 'accepted', 'Final stretch'),
+('TSK137241212', 'STD012', '2024-12-12', 9, 199, 200, 524, 551, 'no', 'accepted', 'Last verses'),
+('TSK138241213', 'STD012', '2024-12-13', 9, 200, 201, 552, 571, 'no', 'accepted', 'Tamat Juzuk 9 dengan jayanya'),
+
+-- January 2025 - Starting Juzuk 10
+('TSK139250106', 'STD012', '2025-01-06', 10, 202, 203, 1, 30, 'no', 'accepted', 'Permulaan Juzuk 10'),
+('TSK140250107', 'STD012', '2025-01-07', 10, 203, 204, 31, 60, 'no', 'accepted', 'Lancar'),
+('TSK141250109', 'STD012', '2025-01-09', 10, 204, 205, 61, 90, 'no', 'accepted', 'Baik sekali'),
+('TSK142250110', 'STD012', '2025-01-10', 10, 205, 206, 91, 120, 'no', 'accepted', 'Teruskan'),
+('TSK143250113', 'STD012', '2025-01-13', 10, 206, 207, 121, 150, 'no', 'accepted', 'Sangat baik'),
+('TSK144250114', 'STD012', '2025-01-14', 10, 207, 208, 151, 180, 'no', 'accepted', 'Cemerlang'),
+('TSK145250116', 'STD012', '2025-01-16', 10, 208, 209, 181, 210, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK146250117', 'STD012', '2025-01-17', 10, 209, 210, 211, 240, 'no', 'accepted', 'Excellent'),
+('TSK147250120', 'STD012', '2025-01-20', 10, 210, 211, 241, 270, 'no', 'accepted', 'Teruskan'),
+('TSK148250121', 'STD012', '2025-01-21', 10, 211, 212, 271, 300, 'no', 'accepted', 'Sangat lancar'),
+('TSK149250123', 'STD012', '2025-01-23', 10, 212, 213, 301, 330, 'no', 'accepted', 'Baik'),
+('TSK150250124', 'STD012', '2025-01-24', 10, 213, 214, 331, 360, 'no', 'accepted', 'Sempurna'),
+('TSK151250127', 'STD012', '2025-01-27', 10, 214, 215, 361, 390, 'no', 'accepted', 'Almost there!'),
+('TSK152250128', 'STD012', '2025-01-28', 10, 215, 216, 391, 420, 'no', 'accepted', 'Final part'),
+('TSK153250130', 'STD012', '2025-01-30', 10, 216, 217, 421, 450, 'no', 'accepted', 'Last verses'),
+('TSK154250131', 'STD012', '2025-01-31', 10, 217, 218, 451, 475, 'no', 'accepted', 'Tamat Juzuk 10 dengan cemerlang'),
+
+-- February 2025 - Starting Juzuk 11
+('TSK155250203', 'STD012', '2025-02-03', 11, 222, 223, 1, 25, 'no', 'accepted', 'Permulaan Juzuk 11'),
+('TSK156250204', 'STD012', '2025-02-04', 11, 223, 224, 26, 50, 'no', 'accepted', 'Lancar'),
+('TSK157250206', 'STD012', '2025-02-06', 11, 224, 225, 51, 75, 'no', 'accepted', 'Baik sekali'),
+('TSK158250207', 'STD012', '2025-02-07', 11, 225, 226, 76, 100, 'no', 'accepted', 'Teruskan'),
+('TSK159250210', 'STD012', '2025-02-10', 11, 226, 227, 101, 125, 'no', 'accepted', 'Sangat baik'),
+('TSK160250211', 'STD012', '2025-02-11', 11, 227, 228, 126, 150, 'no', 'accepted', 'Cemerlang'),
+('TSK161250213', 'STD012', '2025-02-13', 11, 228, 229, 151, 175, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK162250214', 'STD012', '2025-02-14', 11, 229, 230, 176, 200, 'no', 'accepted', 'Excellent'),
+('TSK163250217', 'STD012', '2025-02-17', 11, 230, 231, 201, 225, 'no', 'accepted', 'Teruskan'),
+('TSK164250218', 'STD012', '2025-02-18', 11, 231, 232, 226, 250, 'no', 'accepted', 'Sangat lancar'),
+('TSK165250220', 'STD012', '2025-02-20', 11, 232, 233, 251, 275, 'no', 'accepted', 'Baik'),
+('TSK166250221', 'STD012', '2025-02-21', 11, 233, 234, 276, 300, 'no', 'accepted', 'Sempurna'),
+('TSK167250224', 'STD012', '2025-02-24', 11, 234, 235, 301, 325, 'no', 'accepted', 'Almost complete!'),
+('TSK168250225', 'STD012', '2025-02-25', 11, 235, 236, 326, 350, 'no', 'accepted', 'Final stretch'),
+('TSK169250227', 'STD012', '2025-02-27', 11, 236, 237, 351, 375, 'no', 'accepted', 'Last verses'),
+('TSK170250228', 'STD012', '2025-02-28', 11, 237, 238, 376, 395, 'no', 'accepted', 'Tamat Juzuk 11 dengan jayanya'),
+
+-- March 2025 - Starting Juzuk 12
+('TSK171250303', 'STD012', '2025-03-03', 12, 242, 243, 1, 30, 'no', 'accepted', 'Permulaan Juzuk 12'),
+('TSK172250304', 'STD012', '2025-03-04', 12, 243, 244, 31, 60, 'no', 'accepted', 'Lancar'),
+('TSK173250306', 'STD012', '2025-03-06', 12, 244, 245, 61, 90, 'no', 'accepted', 'Baik sekali'),
+('TSK174250307', 'STD012', '2025-03-07', 12, 245, 246, 91, 120, 'no', 'accepted', 'Teruskan'),
+('TSK175250310', 'STD012', '2025-03-10', 12, 246, 247, 121, 150, 'no', 'accepted', 'Sangat baik'),
+('TSK176250311', 'STD012', '2025-03-11', 12, 247, 248, 151, 180, 'no', 'accepted', 'Cemerlang'),
+('TSK177250313', 'STD012', '2025-03-13', 12, 248, 249, 181, 210, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK178250314', 'STD012', '2025-03-14', 12, 249, 250, 211, 240, 'no', 'accepted', 'Excellent'),
+('TSK179250317', 'STD012', '2025-03-17', 12, 250, 251, 241, 270, 'no', 'accepted', 'Teruskan'),
+('TSK180250318', 'STD012', '2025-03-18', 12, 251, 252, 271, 300, 'no', 'accepted', 'Sangat lancar'),
+('TSK181250320', 'STD012', '2025-03-20', 12, 252, 253, 301, 330, 'no', 'accepted', 'Baik'),
+('TSK182250321', 'STD012', '2025-03-21', 12, 253, 254, 331, 360, 'no', 'accepted', 'Sempurna'),
+('TSK183250324', 'STD012', '2025-03-24', 12, 254, 255, 361, 390, 'no', 'accepted', 'Almost there!'),
+('TSK184250325', 'STD012', '2025-03-25', 12, 255, 256, 391, 420, 'no', 'accepted', 'Final part'),
+('TSK185250327', 'STD012', '2025-03-27', 12, 256, 257, 421, 450, 'no', 'accepted', 'Last verses'),
+('TSK186250328', 'STD012', '2025-03-28', 12, 257, 258, 451, 475, 'no', 'accepted', 'Tamat Juzuk 12 dengan cemerlang'),
+
+-- April 2025 - Starting Juzuk 13
+('TSK187250401', 'STD012', '2025-04-01', 13, 262, 263, 1, 25, 'no', 'accepted', 'Permulaan Juzuk 13'),
+('TSK188250402', 'STD012', '2025-04-02', 13, 263, 264, 26, 50, 'no', 'accepted', 'Lancar'),
+('TSK189250404', 'STD012', '2025-04-04', 13, 264, 265, 51, 75, 'no', 'accepted', 'Baik sekali'),
+('TSK190250407', 'STD012', '2025-04-07', 13, 265, 266, 76, 100, 'no', 'accepted', 'Teruskan'),
+('TSK191250408', 'STD012', '2025-04-08', 13, 266, 267, 101, 125, 'no', 'accepted', 'Sangat baik'),
+('TSK192250410', 'STD012', '2025-04-10', 13, 267, 268, 126, 150, 'no', 'accepted', 'Cemerlang'),
+('TSK193250411', 'STD012', '2025-04-11', 13, 268, 269, 151, 175, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK194250414', 'STD012', '2025-04-14', 13, 269, 270, 176, 200, 'no', 'accepted', 'Excellent'),
+('TSK195250415', 'STD012', '2025-04-15', 13, 270, 271, 201, 225, 'no', 'accepted', 'Teruskan'),
+('TSK196250417', 'STD012', '2025-04-17', 13, 271, 272, 226, 250, 'no', 'accepted', 'Sangat lancar'),
+('TSK197250418', 'STD012', '2025-04-18', 13, 272, 273, 251, 275, 'no', 'accepted', 'Baik'),
+('TSK198250421', 'STD012', '2025-04-21', 13, 273, 274, 276, 300, 'no', 'accepted', 'Sempurna'),
+('TSK199250422', 'STD012', '2025-04-22', 13, 274, 275, 301, 325, 'no', 'accepted', 'Almost complete!'),
+('TSK200250424', 'STD012', '2025-04-24', 13, 275, 276, 326, 350, 'no', 'accepted', 'Final stretch'),
+('TSK201250425', 'STD012', '2025-04-25', 13, 276, 277, 351, 375, 'no', 'accepted', 'Last verses'),
+('TSK202250428', 'STD012', '2025-04-28', 13, 277, 278, 376, 395, 'no', 'accepted', 'Tamat Juzuk 13 dengan jayanya'),
+
+-- May 2025 - Starting Juzuk 14
+('TSK203250502', 'STD012', '2025-05-02', 14, 282, 283, 1, 30, 'no', 'accepted', 'Permulaan Juzuk 14'),
+('TSK204250505', 'STD012', '2025-05-05', 14, 283, 284, 31, 60, 'no', 'accepted', 'Lancar'),
+('TSK205250506', 'STD012', '2025-05-06', 14, 284, 285, 61, 90, 'no', 'accepted', 'Baik sekali'),
+('TSK206250508', 'STD012', '2025-05-08', 14, 285, 286, 91, 120, 'no', 'accepted', 'Teruskan'),
+('TSK207250509', 'STD012', '2025-05-09', 14, 286, 287, 121, 150, 'no', 'accepted', 'Sangat baik'),
+('TSK208250512', 'STD012', '2025-05-12', 14, 287, 288, 151, 180, 'no', 'accepted', 'Cemerlang'),
+('TSK209250513', 'STD012', '2025-05-13', 14, 288, 289, 181, 210, 'no', 'accepted', 'Prestasi terpuji'),
+('TSK210250515', 'STD012', '2025-05-15', 14, 289, 290, 211, 240, 'no', 'accepted', 'Excellent'),
+('TSK211250516', 'STD012', '2025-05-16', 14, 290, 291, 241, 270, 'no', 'accepted', 'Teruskan'),
+('TSK212250519', 'STD012', '2025-05-19', 14, 291, 292, 271, 300, 'no', 'accepted', 'Sangat lancar'),
+('TSK213250520', 'STD012', '2025-05-20', 14, 292, 293, 301, 330, 'no', 'accepted', 'Baik'),
+('TSK214250522', 'STD012', '2025-05-22', 14, 293, 294, 331, 360, 'no', 'accepted', 'Sempurna'),
+('TSK215250523', 'STD012', '2025-05-23', 14, 294, 295, 361, 390, 'no', 'accepted', 'Almost there!'),
+('TSK216250526', 'STD012', '2025-05-26', 14, 295, 296, 391, 420, 'no', 'accepted', 'Final part'),
+('TSK217250527', 'STD012', '2025-05-27', 14, 296, 297, 421, 450, 'no', 'accepted', 'Last verses'),
+('TSK218250529', 'STD012', '2025-05-29', 14, 297, 298, 451, 475, 'no', 'accepted', 'Tamat Juzuk 14 dengan cemerlang'),
+('TSK219250530', 'STD012', '2025-05-30', 15, 302, 303, 1, 25, 'no', 'accepted', 'Permulaan Juzuk 15'),
+
+-- June 2025 - Continuing Juzuk 15 (current month)
+('TSK220250602', 'STD012', '2025-06-02', 15, 303, 304, 26, 50, 'no', 'pending', NULL),
+('TSK221250603', 'STD012', '2025-06-03', 15, 304, 305, 51, 75, 'no', 'pending', NULL);
+
+--STD013 - Alya Damia: Average - Current Juzuk 5-6
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+
+-- JANUARY 2024 - Starting Juz 1
+('TSK01240108', 'STD013', '2024-01-08', 1, 1, 3, 1, 25, 'no', 'accepted', '2024-01-08 09:15:00', 'Good starting effort. Focus on pronunciation.'),
+('TSK02240110', 'STD013', '2024-01-10', 1, 4, 6, 1, 20, 'no', 'repeated', '2024-01-10 10:30:00', 'Need to work on tajweed rules. Please practice more.'),
+('TSK03240115', 'STD013', '2024-01-15', 1, 4, 6, 1, 20, 'no', 'accepted', '2024-01-15 09:45:00', 'Much improved! Well done.'),
+('TSK04240117', 'STD013', '2024-01-17', 1, 7, 9, 1, 18, 'no', 'accepted', '2024-01-17 11:20:00', 'Consistent progress. Keep it up.'),
+('TSK05240122', 'STD013', '2024-01-22', 1, 10, 12, 1, 22, 'no', 'accepted', '2024-01-22 10:15:00', 'Good memorization and recitation.'),
+('TSK06240124', 'STD013', '2024-01-24', 1, 13, 15, 1, 19, 'no', 'accepted', '2024-01-24 09:30:00', 'Excellent fluency improvement.'),
+('TSK07240129', 'STD013', '2024-01-29', 1, 16, 18, 1, 17, 'no', 'accepted', '2024-01-29 10:45:00', 'Well prepared. Good work.'),
+('TSK08240131', 'STD013', '2024-01-31', 1, 19, 21, 1, 20, 'no', 'accepted', '2024-01-31 09:20:00', 'Completed Juz 1 portion excellently.'),
+
+-- FEBRUARY 2024 - Completing Juz 1 and starting Juz 2
+('TSK09240205', 'STD013', '2024-02-05', 1, 22, 22, 1, 78, 'no', 'accepted', '2024-02-05 10:00:00', 'Completed Juz 1! Ready for next level.'),
+('TSK10240207', 'STD013', '2024-02-07', 2, 23, 25, 1, 21, 'no', 'accepted', '2024-02-07 09:15:00', 'Good transition to Juz 2.'),
+('TSK11240212', 'STD013', '2024-02-12', 2, 26, 28, 1, 20, 'no', 'accepted', '2024-02-12 10:30:00', 'Maintaining good pace.'),
+('TSK12240214', 'STD013', '2024-02-14', 2, 29, 31, 1, 22, 'no', 'accepted', '2024-02-14 09:45:00', 'Consistent improvement noted.'),
+('TSK13240219', 'STD013', '2024-02-19', 2, 32, 34, 1, 18, 'no', 'accepted', '2024-02-19 11:00:00', 'Well done. Keep practicing.'),
+('TSK14240221', 'STD013', '2024-02-21', 2, 35, 37, 1, 19, 'no', 'repeated', '2024-02-21 10:15:00', 'Need more practice with long verses.'),
+('TSK15240226', 'STD013', '2024-02-26', 2, 35, 37, 1, 19, 'no', 'accepted', '2024-02-26 09:30:00', 'Much better! Good effort.'),
+('TSK16240228', 'STD013', '2024-02-28', 2, 38, 40, 1, 17, 'no', 'accepted', '2024-02-28 10:45:00', 'Solid progress this month.'),
+
+-- MARCH 2024 - Continuing Juz 2
+('TSK17240304', 'STD013', '2024-03-04', 2, 41, 43, 1, 20, 'no', 'accepted', '2024-03-04 09:20:00', 'Good consistency in recitation.'),
+('TSK18240307', 'STD013', '2024-03-07', 2, 44, 46, 1, 18, 'no', 'accepted', '2024-03-07 10:00:00', 'Excellent memorization skills.'),
+('TSK19240311', 'STD013', '2024-03-11', 2, 47, 49, 1, 22, 'no', 'accepted', '2024-03-11 09:15:00', 'Well prepared and confident.'),
+('TSK20240314', 'STD013', '2024-03-14', 2, 50, 52, 1, 19, 'no', 'accepted', '2024-03-14 10:30:00', 'Good progress. Keep it up.'),
+('TSK21240318', 'STD013', '2024-03-18', 2, 53, 55, 1, 21, 'no', 'accepted', '2024-03-18 09:45:00', 'Consistent quality in recitation.'),
+('TSK22240321', 'STD013', '2024-03-21', 2, 56, 58, 1, 17, 'no', 'accepted', '2024-03-21 11:00:00', 'Almost completing Juz 2. Excellent!'),
+('TSK23240325', 'STD013', '2024-03-25', 2, 59, 61, 1, 20, 'no', 'accepted', '2024-03-25 10:15:00', 'Final stretch of Juz 2. Well done.'),
+('TSK24240328', 'STD013', '2024-03-28', 2, 62, 62, 1, 105, 'no', 'accepted', '2024-03-28 09:30:00', 'Completed Juz 2! Great achievement.'),
+
+-- APRIL 2024 - Starting Juz 3
+('TSK25240401', 'STD013', '2024-04-01', 3, 63, 65, 1, 18, 'no', 'accepted', '2024-04-01 10:45:00', 'Good start to Juz 3.'),
+('TSK26240404', 'STD013', '2024-04-04', 3, 66, 68, 1, 21, 'no', 'accepted', '2024-04-04 09:20:00', 'Maintaining good momentum.'),
+('TSK27240408', 'STD013', '2024-04-08', 3, 69, 71, 1, 19, 'no', 'accepted', '2024-04-08 10:00:00', 'Solid understanding of verses.'),
+('TSK28240411', 'STD013', '2024-04-11', 3, 72, 74, 1, 22, 'no', 'accepted', '2024-04-11 09:15:00', 'Good pronunciation and flow.'),
+('TSK29240415', 'STD013', '2024-04-15', 3, 75, 77, 1, 17, 'no', 'accepted', '2024-04-15 10:30:00', 'Consistent progress noted.'),
+('TSK30240418', 'STD013', '2024-04-18', 3, 78, 80, 1, 20, 'no', 'repeated', '2024-04-18 09:45:00', 'Need to focus on difficult passages.'),
+('TSK31240422', 'STD013', '2024-04-22', 3, 78, 80, 1, 20, 'no', 'accepted', '2024-04-22 11:00:00', 'Good improvement! Keep practicing.'),
+('TSK32240425', 'STD013', '2024-04-25', 3, 81, 83, 1, 18, 'no', 'accepted', '2024-04-25 10:15:00', 'Well done. Almost halfway through Juz 3.'),
+('TSK33240429', 'STD013', '2024-04-29', 3, 84, 86, 1, 21, 'no', 'accepted', '2024-04-29 09:30:00', 'Excellent month. Good progress.'),
+
+-- MAY 2024 - Continuing Juz 3
+('TSK34240502', 'STD013', '2024-05-02', 3, 87, 89, 1, 19, 'no', 'accepted', '2024-05-02 10:45:00', 'Good consistency in practice.'),
+('TSK35240506', 'STD013', '2024-05-06', 3, 90, 92, 1, 22, 'no', 'accepted', '2024-05-06 09:20:00', 'Strong memorization skills shown.'),
+('TSK36240509', 'STD013', '2024-05-09', 3, 93, 95, 1, 17, 'no', 'accepted', '2024-05-09 10:00:00', 'Well prepared and confident.'),
+('TSK37240513', 'STD013', '2024-05-13', 3, 96, 98, 1, 20, 'no', 'accepted', '2024-05-13 09:15:00', 'Good progress through Juz 3.'),
+('TSK38240516', 'STD013', '2024-05-16', 3, 99, 101, 1, 18, 'no', 'accepted', '2024-05-16 10:30:00', 'Excellent recitation quality.'),
+('TSK39240520', 'STD013', '2024-05-20', 3, 102, 104, 1, 21, 'no', 'accepted', '2024-05-20 09:45:00', 'Almost completing Juz 3. Great work!'),
+('TSK40240523', 'STD013', '2024-05-23', 3, 105, 107, 1, 19, 'no', 'accepted', '2024-05-23 11:00:00', 'Final pages of Juz 3. Well done.'),
+('TSK41240527', 'STD013', '2024-05-27', 3, 108, 109, 1, 24, 'no', 'accepted', '2024-05-27 10:15:00', 'Completed Juz 3! Excellent achievement.'),
+('TSK42240530', 'STD013', '2024-05-30', 4, 110, 112, 1, 18, 'no', 'accepted', '2024-05-30 09:30:00', 'Good transition to Juz 4.'),
+
+-- JUNE 2024 - Starting Juz 4
+('TSK43240603', 'STD013', '2024-06-03', 4, 113, 115, 1, 20, 'no', 'accepted', '2024-06-03 10:45:00', 'Strong start to Juz 4.'),
+('TSK44240606', 'STD013', '2024-06-06', 4, 116, 118, 1, 17, 'no', 'accepted', '2024-06-06 09:20:00', 'Good momentum maintained.'),
+('TSK45240610', 'STD013', '2024-06-10', 4, 119, 121, 1, 22, 'no', 'accepted', '2024-06-10 10:00:00', 'Consistent quality in recitation.'),
+('TSK46240613', 'STD013', '2024-06-13', 4, 122, 124, 1, 19, 'no', 'accepted', '2024-06-13 09:15:00', 'Well prepared and confident.'),
+('TSK47240617', 'STD013', '2024-06-17', 4, 125, 127, 1, 21, 'no', 'accepted', '2024-06-17 10:30:00', 'Good progress through Juz 4.'),
+('TSK48240620', 'STD013', '2024-06-20', 4, 128, 130, 1, 18, 'no', 'accepted', '2024-06-20 09:45:00', 'Excellent understanding of verses.'),
+('TSK49240624', 'STD013', '2024-06-24', 4, 131, 133, 1, 20, 'no', 'accepted', '2024-06-24 11:00:00', 'Halfway through the year. Great progress!'),
+('TSK50240627', 'STD013', '2024-06-27', 4, 134, 136, 1, 17, 'no', 'accepted', '2024-06-27 10:15:00', 'Solid performance this month.'),
+
+-- JULY 2024 - Continuing Juz 4 (School holidays - reduced frequency)
+('TSK51240708', 'STD013', '2024-07-08', 4, 137, 139, 1, 22, 'no', 'accepted', '2024-07-08 09:30:00', 'Good to continue during holidays.'),
+('TSK52240715', 'STD013', '2024-07-15', 4, 140, 142, 1, 19, 'no', 'accepted', '2024-07-15 10:45:00', 'Maintaining practice during break.'),
+('TSK53240722', 'STD013', '2024-07-22', 4, 143, 145, 1, 21, 'no', 'accepted', '2024-07-22 09:20:00', 'Consistent effort appreciated.'),
+('TSK54240729', 'STD013', '2024-07-29', 4, 146, 148, 1, 18, 'no', 'accepted', '2024-07-29 10:00:00', 'Almost completing Juz 4.'),
+
+-- AUGUST 2024 - Completing Juz 4 and starting Juz 5
+('TSK55240805', 'STD013', '2024-08-05', 4, 149, 151, 1, 20, 'no', 'accepted', '2024-08-05 09:15:00', 'Final stretch of Juz 4.'),
+('TSK56240812', 'STD013', '2024-08-12', 4, 152, 153, 1, 40, 'no', 'accepted', '2024-08-12 10:30:00', 'Completed Juz 4! Halfway to yearly target.'),
+('TSK57240819', 'STD013', '2024-08-19', 5, 154, 156, 1, 17, 'no', 'accepted', '2024-08-19 09:45:00', 'Excellent start to Juz 5.'),
+('TSK58240826', 'STD013', '2024-08-26', 5, 157, 159, 1, 22, 'no', 'accepted', '2024-08-26 11:00:00', 'Good transition to new Juz.'),
+
+-- SEPTEMBER 2024 - Back to school, continuing Juz 5
+('TSK59240902', 'STD013', '2024-09-02', 5, 160, 162, 1, 19, 'no', 'accepted', '2024-09-02 10:15:00', 'Welcome back! Good to resume regular schedule.'),
+('TSK60240905', 'STD013', '2024-09-05', 5, 163, 165, 1, 21, 'no', 'accepted', '2024-09-05 09:30:00', 'Good momentum returning to school.'),
+('TSK61240909', 'STD013', '2024-09-09', 5, 166, 168, 1, 18, 'no', 'accepted', '2024-09-09 10:45:00', 'Consistent progress noted.'),
+('TSK62240912', 'STD013', '2024-09-12', 5, 169, 171, 1, 20, 'no', 'accepted', '2024-09-12 09:20:00', 'Well prepared and focused.'),
+('TSK63240916', 'STD013', '2024-09-16', 5, 172, 174, 1, 17, 'no', 'repeated', '2024-09-16 10:00:00', 'Need to work on pronunciation of difficult words.'),
+('TSK64240919', 'STD013', '2024-09-19', 5, 172, 174, 1, 17, 'no', 'accepted', '2024-09-19 09:15:00', 'Much improved! Good effort.'),
+('TSK65240923', 'STD013', '2024-09-23', 5, 175, 177, 1, 22, 'no', 'accepted', '2024-09-23 10:30:00', 'Back on track. Keep it up.'),
+('TSK66240926', 'STD013', '2024-09-26', 5, 178, 180, 1, 19, 'no', 'accepted', '2024-09-26 09:45:00', 'Good progress through Juz 5.'),
+('TSK67240930', 'STD013', '2024-09-30', 5, 181, 183, 1, 21, 'no', 'accepted', '2024-09-30 11:00:00', 'Excellent month. Well done.'),
+
+-- OCTOBER 2024 - Continuing Juz 5
+('TSK68241003', 'STD013', '2024-10-03', 5, 184, 186, 1, 18, 'no', 'accepted', '2024-10-03 10:15:00', 'Consistent quality maintained.'),
+('TSK69241007', 'STD013', '2024-10-07', 5, 187, 189, 1, 20, 'no', 'accepted', '2024-10-07 09:30:00', 'Good understanding of verses.'),
+('TSK70241010', 'STD013', '2024-10-10', 5, 190, 192, 1, 17, 'no', 'accepted', '2024-10-10 10:45:00', 'Almost completing Juz 5.'),
+('TSK71241014', 'STD013', '2024-10-14', 5, 193, 195, 1, 22, 'no', 'accepted', '2024-10-14 09:20:00', 'Final pages of Juz 5. Excellent!'),
+('TSK72241017', 'STD013', '2024-10-17', 5, 196, 198, 1, 19, 'no', 'accepted', '2024-10-17 10:00:00', 'Almost there! Keep up the good work.'),
+('TSK73241021', 'STD013', '2024-10-21', 5, 199, 201, 1, 21, 'no', 'accepted', '2024-10-21 09:15:00', 'Very close to completing Juz 5.'),
+('TSK74241024', 'STD013', '2024-10-24', 5, 202, 204, 1, 18, 'no', 'accepted', '2024-10-24 10:30:00', 'Final stretch. Well prepared.'),
+('TSK75241028', 'STD013', '2024-10-28', 5, 205, 207, 1, 20, 'no', 'accepted', '2024-10-28 09:45:00', 'Last pages of Juz 5. Great effort!'),
+('TSK76241031', 'STD013', '2024-10-31', 5, 208, 208, 1, 78, 'no', 'accepted', '2024-10-31 11:00:00', 'Completed Juz 5! Excellent achievement.'),
+
+-- NOVEMBER 2024 - Starting Juz 6
+('TSK77241104', 'STD013', '2024-11-04', 6, 209, 211, 1, 17, 'no', 'accepted', '2024-11-04 10:15:00', 'Excellent start to Juz 6.'),
+('TSK78241107', 'STD013', '2024-11-07', 6, 212, 214, 1, 22, 'no', 'accepted', '2024-11-07 09:30:00', 'Good transition to new Juz.'),
+('TSK79241111', 'STD013', '2024-11-11', 6, 215, 217, 1, 19, 'no', 'accepted', '2024-11-11 10:45:00', 'Maintaining good momentum.'),
+('TSK80241114', 'STD013', '2024-11-14', 6, 218, 220, 1, 21, 'no', 'accepted', '2024-11-14 09:20:00', 'Consistent progress noted.'),
+('TSK81241118', 'STD013', '2024-11-18', 6, 221, 223, 1, 18, 'no', 'accepted', '2024-11-18 10:00:00', 'Well prepared and confident.'),
+('TSK82241121', 'STD013', '2024-11-21', 6, 224, 226, 1, 20, 'no', 'accepted', '2024-11-21 09:15:00', 'Good progress through Juz 6.'),
+('TSK83241125', 'STD013', '2024-11-25', 6, 227, 229, 1, 17, 'no', 'accepted', '2024-11-25 10:30:00', 'Excellent recitation quality.'),
+('TSK84241128', 'STD013', '2024-11-28', 6, 230, 232, 1, 22, 'no', 'accepted', '2024-11-28 09:45:00', 'Almost reaching yearly target!'),
+
+-- DECEMBER 2024 - Completing Juz 6 (Year-end target achieved)
+('TSK85241202', 'STD013', '2024-12-02', 6, 233, 235, 1, 19, 'no', 'accepted', '2024-12-02 11:00:00', 'Final month to reach target.'),
+('TSK86241205', 'STD013', '2024-12-05', 6, 236, 238, 1, 21, 'no', 'accepted', '2024-12-05 10:15:00', 'Almost there! Excellent progress.'),
+('TSK87241209', 'STD013', '2024-12-09', 6, 239, 241, 1, 18, 'no', 'accepted', '2024-12-09 09:30:00', 'Very close to completing Juz 6.'),
+('TSK88241212', 'STD013', '2024-12-12', 6, 242, 244, 1, 20, 'no', 'accepted', '2024-12-12 10:45:00', 'Final pages of Juz 6. Well done!'),
+('TSK89241216', 'STD013', '2024-12-16', 6, 245, 247, 1, 17, 'no', 'accepted', '2024-12-16 09:20:00', 'Last stretch before holidays.'),
+('TSK90241219', 'STD013', '2024-12-19', 6, 248, 250, 1, 22, 'no', 'accepted', '2024-12-19 10:00:00', 'Almost completing yearly target!'),
+('TSK91241223', 'STD013', '2024-12-23', 6, 251, 253, 1, 19, 'no', 'accepted', '2024-12-23 09:15:00', 'Final tasmik before holidays. Excellent!'),
+('TSK92241230', 'STD013', '2024-12-30', 6, 254, 255, 1, 45, 'no', 'accepted', '2024-12-30 10:30:00', 'Completed Juz 6! Yearly target achieved! Well done Alya!'),
+
+-- 2025 - FORM 2 YEAR - Continuing with Juz 7-12 target
+
+-- JANUARY 2025 - Starting Juz 7
+('TSK93250106', 'STD013', '2025-01-06', 7, 256, 258, 1, 21, 'no', 'accepted', '2025-01-06 09:45:00', 'Excellent start to Form 2 year!'),
+('TSK94250109', 'STD013', '2025-01-09', 7, 259, 261, 1, 18, 'no', 'accepted', '2025-01-09 11:00:00', 'Good momentum continuing from last year.'),
+('TSK95250113', 'STD013', '2025-01-13', 7, 262, 264, 1, 20, 'no', 'accepted', '2025-01-13 10:15:00', 'Consistent quality maintained.'),
+('TSK96250116', 'STD013', '2025-01-16', 7, 265, 267, 1, 17, 'no', 'accepted', '2025-01-16 09:30:00', 'Well prepared and focused.'),
+('TSK97250120', 'STD013', '2025-01-20', 7, 268, 270, 1, 22, 'no', 'accepted', '2025-01-20 10:45:00', 'Good progress through Juz 7.'),
+('TSK98250123', 'STD013', '2025-01-23', 7, 271, 273, 1, 19, 'no', 'repeated', '2025-01-23 09:20:00', 'Need to practice difficult passages more.'),
+('TSK99250127', 'STD013', '2025-01-27', 7, 271, 273, 1, 19, 'no', 'accepted', '2025-01-27 10:00:00', 'Much better! Good improvement.'),
+('TSK100250130', 'STD013', '2025-01-30', 7, 274, 276, 1, 21, 'no', 'accepted', '2025-01-30 09:15:00', 'Excellent month overall.'),
+
+-- FEBRUARY 2025 - Continuing Juz 7
+('TSK101250203', 'STD013', '2025-02-03', 7, 277, 279, 1, 18, 'no', 'accepted', '2025-02-03 10:30:00', 'Good consistency in practice.'),
+('TSK102250206', 'STD013', '2025-02-06', 7, 280, 282, 1, 20, 'no', 'accepted', '2025-02-06 09:45:00', 'Well prepared and confident.'),
+('TSK103250210', 'STD013', '2025-02-10', 7, 283, 285, 1, 17, 'no', 'accepted', '2025-02-10 11:00:00', 'Excellent recitation quality.'),
+('TSK104250213', 'STD013', '2025-02-13', 7, 286, 288, 1, 22, 'no', 'accepted', '2025-02-13 10:15:00', 'Almost completing Juz 7.'),
+('TSK105250217', 'STD013', '2025-02-17', 7, 289, 291, 1, 19, 'no', 'accepted', '2025-02-17 09:30:00', 'Final stretch of Juz 7.'),
+('TSK106250220', 'STD013', '2025-02-20', 7, 292, 294, 1, 21, 'no', 'accepted', '2025-02-20 10:45:00', 'Very close to completion.'),
+('TSK107250224', 'STD013', '2025-02-24', 7, 295, 297, 1, 18, 'no', 'accepted', '2025-02-24 09:20:00', 'Last pages of Juz 7. Well done!'),
+('TSK108250227', 'STD013', '2025-02-27', 7, 298, 299, 1, 44, 'no', 'accepted', '2025-02-27 10:00:00', 'Completed Juz 7! Excellent progress.'),
+
+--STD014 - Nur Syafiqah: Very Good - Current Juzuk 7
+-- JANUARY 2024 - Starting Juzuk 1
+INSERT INTO tasmik (tasmikid, studentid, tasmik_date, juzuk, start_page, end_page, start_ayah, end_ayah, live_conference, status, submitted_at, feedback) VALUES
+('TSK01240108', 'STD014', '2024-01-08', 1, 1, 3, 1, 7, 'no', 'accepted', '2024-01-08 14:30:00', 'Good start, clear pronunciation'),
+('TSK02240110', 'STD014', '2024-01-10', 1, 4, 6, 1, 15, 'no', 'accepted', '2024-01-10 15:15:00', 'Excellent tajweed'),
+('TSK03240112', 'STD014', '2024-01-12', 1, 7, 9, 1, 12, 'no', 'accepted', '2024-01-12 14:45:00', 'Keep up the good work'),
+('TSK04240115', 'STD014', '2024-01-15', 1, 10, 12, 1, 8, 'no', 'accepted', '2024-01-15 16:00:00', 'Very smooth recitation'),
+('TSK05240117', 'STD014', '2024-01-17', 1, 13, 15, 1, 20, 'no', 'accepted', '2024-01-17 14:20:00', 'Excellent progress'),
+('TSK06240119', 'STD014', '2024-01-19', 1, 16, 18, 1, 15, 'no', 'accepted', '2024-01-19 15:30:00', 'Well memorized'),
+('TSK07240122', 'STD014', '2024-01-22', 1, 19, 21, 1, 25, 'no', 'accepted', '2024-01-22 14:10:00', 'Perfect recitation'),
+
+-- FEBRUARY 2024 - Completing Juzuk 1 and starting Juzuk 2
+('TSK08240202', 'STD014', '2024-02-02', 2, 22, 24, 1, 18, 'no', 'accepted', '2024-02-02 15:45:00', 'Good transition to Juzuk 2'),
+('TSK09240205', 'STD014', '2024-02-05', 2, 25, 27, 1, 22, 'no', 'accepted', '2024-02-05 14:25:00', 'Maintaining good pace'),
+('TSK10240207', 'STD014', '2024-02-07', 2, 28, 30, 1, 16, 'no', 'accepted', '2024-02-07 16:10:00', 'Excellent understanding'),
+('TSK11240209', 'STD014', '2024-02-09', 2, 31, 33, 1, 14, 'no', 'accepted', '2024-02-09 15:20:00', 'Very good progress'),
+('TSK12240212', 'STD014', '2024-02-12', 2, 34, 36, 1, 19, 'no', 'accepted', '2024-02-12 14:35:00', 'Keep it up'),
+('TSK13240214', 'STD014', '2024-02-14', 2, 37, 39, 1, 21, 'no', 'accepted', '2024-02-14 15:50:00', 'Outstanding work'),
+('TSK14240216', 'STD014', '2024-02-16', 2, 40, 42, 1, 17, 'no', 'accepted', '2024-02-16 14:15:00', 'Excellent memorization'),
+
+-- MARCH 2024 - Continuing Juzuk 2
+('TSK15240304', 'STD014', '2024-03-04', 2, 43, 45, 1, 20, 'no', 'accepted', '2024-03-04 15:30:00', 'Good consistency'),
+('TSK16240306', 'STD014', '2024-03-06', 2, 46, 48, 1, 23, 'no', 'accepted', '2024-03-06 14:40:00', 'Very smooth'),
+('TSK17240308', 'STD014', '2024-03-08', 2, 49, 51, 1, 18, 'no', 'accepted', '2024-03-08 16:05:00', 'Perfect recitation'),
+('TSK18240311', 'STD014', '2024-03-11', 2, 52, 54, 1, 15, 'no', 'accepted', '2024-03-11 15:15:00', 'Excellent work'),
+('TSK19240313', 'STD014', '2024-03-13', 2, 55, 57, 1, 24, 'no', 'accepted', '2024-03-13 14:25:00', 'Keep progressing'),
+('TSK20240315', 'STD014', '2024-03-15', 2, 58, 60, 1, 19, 'no', 'accepted', '2024-03-15 15:45:00', 'Very good'),
+
+-- APRIL 2024 - Starting Juzuk 3
+('TSK21240401', 'STD014', '2024-04-01', 3, 61, 63, 1, 16, 'no', 'accepted', '2024-04-01 14:30:00', 'Good start to Juzuk 3'),
+('TSK22240403', 'STD014', '2024-04-03', 3, 64, 66, 1, 21, 'no', 'accepted', '2024-04-03 15:20:00', 'Excellent progress'),
+('TSK23240405', 'STD014', '2024-04-05', 3, 67, 69, 1, 17, 'no', 'accepted', '2024-04-05 14:45:00', 'Very smooth recitation'),
+('TSK24240408', 'STD014', '2024-04-08', 3, 70, 72, 1, 22, 'no', 'accepted', '2024-04-08 16:00:00', 'Outstanding work'),
+('TSK25240410', 'STD014', '2024-04-10', 3, 73, 75, 1, 18, 'no', 'accepted', '2024-04-10 15:10:00', 'Keep it up'),
+('TSK26240412', 'STD014', '2024-04-12', 3, 76, 78, 1, 25, 'no', 'accepted', '2024-04-12 14:35:00', 'Excellent memorization'),
+('TSK27240415', 'STD014', '2024-04-15', 3, 79, 81, 1, 20, 'no', 'accepted', '2024-04-15 15:55:00', 'Perfect delivery'),
+
+-- MAY 2024 - Continuing Juzuk 3
+('TSK28240502', 'STD014', '2024-05-02', 3, 82, 84, 1, 16, 'no', 'accepted', '2024-05-02 14:20:00', 'Good consistency'),
+('TSK29240506', 'STD014', '2024-05-06', 3, 85, 87, 1, 23, 'no', 'accepted', '2024-05-06 15:30:00', 'Very good progress'),
+('TSK30240508', 'STD014', '2024-05-08', 3, 88, 90, 1, 19, 'no', 'accepted', '2024-05-08 14:50:00', 'Excellent work'),
+('TSK31240510', 'STD014', '2024-05-10', 3, 91, 93, 1, 21, 'no', 'accepted', '2024-05-10 16:15:00', 'Outstanding recitation'),
+('TSK32240513', 'STD014', '2024-05-13', 3, 94, 96, 1, 17, 'no', 'accepted', '2024-05-13 15:25:00', 'Keep progressing'),
+('TSK33240515', 'STD014', '2024-05-15', 3, 97, 99, 1, 24, 'no', 'accepted', '2024-05-15 14:40:00', 'Very smooth'),
+('TSK34240517', 'STD014', '2024-05-17', 3, 100, 102, 1, 18, 'no', 'accepted', '2024-05-17 15:50:00', 'Excellent progress'),
+
+-- JUNE 2024 - Starting Juzuk 4
+('TSK35240603', 'STD014', '2024-06-03', 4, 103, 105, 1, 20, 'no', 'accepted', '2024-06-03 14:30:00', 'Good start to Juzuk 4'),
+('TSK36240605', 'STD014', '2024-06-05', 4, 106, 108, 1, 15, 'no', 'accepted', '2024-06-05 15:15:00', 'Very good work'),
+('TSK37240607', 'STD014', '2024-06-07', 4, 109, 111, 1, 22, 'no', 'accepted', '2024-06-07 14:45:00', 'Excellent recitation'),
+('TSK38240610', 'STD014', '2024-06-10', 4, 112, 114, 1, 19, 'no', 'accepted', '2024-06-10 16:00:00', 'Perfect memorization'),
+('TSK39240612', 'STD014', '2024-06-12', 4, 115, 117, 1, 16, 'no', 'accepted', '2024-06-12 15:20:00', 'Keep it up'),
+('TSK40240614', 'STD014', '2024-06-14', 4, 118, 120, 1, 23, 'no', 'accepted', '2024-06-14 14:35:00', 'Outstanding work'),
+
+-- JULY 2024 - Continuing Juzuk 4
+('TSK41240701', 'STD014', '2024-07-01', 4, 121, 123, 1, 17, 'no', 'accepted', '2024-07-01 15:45:00', 'Excellent progress'),
+('TSK42240703', 'STD014', '2024-07-03', 4, 124, 126, 1, 21, 'no', 'accepted', '2024-07-03 14:25:00', 'Very smooth delivery'),
+('TSK43240705', 'STD014', '2024-07-05', 4, 127, 129, 1, 18, 'no', 'accepted', '2024-07-05 16:10:00', 'Keep progressing'),
+('TSK44240708', 'STD014', '2024-07-08', 4, 130, 132, 1, 24, 'no', 'accepted', '2024-07-08 15:30:00', 'Perfect recitation'),
+('TSK45240710', 'STD014', '2024-07-10', 4, 133, 135, 1, 20, 'no', 'accepted', '2024-07-10 14:40:00', 'Excellent work'),
+('TSK46240712', 'STD014', '2024-07-12', 4, 136, 138, 1, 16, 'no', 'accepted', '2024-07-12 15:55:00', 'Very good progress'),
+('TSK47240715', 'STD014', '2024-07-15', 4, 139, 141, 1, 22, 'no', 'accepted', '2024-07-15 14:15:00', 'Outstanding performance'),
+
+-- AUGUST 2024 - Starting Juzuk 5
+('TSK48240802', 'STD014', '2024-08-02', 5, 142, 144, 1, 19, 'no', 'accepted', '2024-08-02 15:20:00', 'Good start to Juzuk 5'),
+('TSK49240805', 'STD014', '2024-08-05', 5, 145, 147, 1, 17, 'no', 'accepted', '2024-08-05 14:50:00', 'Excellent memorization'),
+('TSK50240807', 'STD014', '2024-08-07', 5, 148, 150, 1, 23, 'no', 'accepted', '2024-08-07 16:05:00', 'Very smooth recitation'),
+('TSK51240809', 'STD014', '2024-08-09', 5, 151, 153, 1, 18, 'no', 'accepted', '2024-08-09 15:15:00', 'Perfect delivery'),
+('TSK52240812', 'STD014', '2024-08-12', 5, 154, 156, 1, 21, 'no', 'accepted', '2024-08-12 14:35:00', 'Keep it up'),
+('TSK53240814', 'STD014', '2024-08-14', 5, 157, 159, 1, 16, 'no', 'accepted', '2024-08-14 15:45:00', 'Excellent work'),
+('TSK54240816', 'STD014', '2024-08-16', 5, 160, 162, 1, 24, 'no', 'accepted', '2024-08-16 14:25:00', 'Outstanding progress'),
+
+-- SEPTEMBER 2024 - Continuing Juzuk 5
+('TSK55240902', 'STD014', '2024-09-02', 5, 163, 165, 1, 20, 'no', 'accepted', '2024-09-02 15:30:00', 'Very good consistency'),
+('TSK56240904', 'STD014', '2024-09-04', 5, 166, 168, 1, 17, 'no', 'accepted', '2024-09-04 14:45:00', 'Excellent recitation'),
+('TSK57240906', 'STD014', '2024-09-06', 5, 169, 171, 1, 22, 'no', 'accepted', '2024-09-06 16:00:00', 'Perfect memorization'),
+('TSK58240909', 'STD014', '2024-09-09', 5, 172, 174, 1, 19, 'no', 'accepted', '2024-09-09 15:10:00', 'Keep progressing'),
+('TSK59240911', 'STD014', '2024-09-11', 5, 175, 177, 1, 15, 'no', 'accepted', '2024-09-11 14:30:00', 'Very smooth delivery'),
+('TSK60240913', 'STD014', '2024-09-13', 5, 178, 180, 1, 23, 'no', 'accepted', '2024-09-13 15:50:00', 'Excellent work'),
+('TSK61240916', 'STD014', '2024-09-16', 5, 181, 183, 1, 18, 'no', 'accepted', '2024-09-16 14:20:00', 'Outstanding performance'),
+
+-- OCTOBER 2024 - Starting Juzuk 6
+('TSK62241001', 'STD014', '2024-10-01', 6, 184, 186, 1, 21, 'no', 'accepted', '2024-10-01 15:35:00', 'Good start to Juzuk 6'),
+('TSK63241003', 'STD014', '2024-10-03', 6, 187, 189, 1, 16, 'no', 'accepted', '2024-10-03 14:55:00', 'Excellent progress'),
+('TSK64241007', 'STD014', '2024-10-07', 6, 190, 192, 1, 24, 'no', 'accepted', '2024-10-07 16:15:00', 'Very good work'),
+('TSK65241009', 'STD014', '2024-10-09', 6, 193, 195, 1, 20, 'no', 'accepted', '2024-10-09 15:25:00', 'Perfect recitation'),
+('TSK66241011', 'STD014', '2024-10-11', 6, 196, 198, 1, 17, 'no', 'accepted', '2024-10-11 14:40:00', 'Keep it up'),
+('TSK67241014', 'STD014', '2024-10-14', 6, 199, 201, 1, 22, 'no', 'accepted', '2024-10-14 15:55:00', 'Excellent memorization'),
+('TSK68241016', 'STD014', '2024-10-16', 6, 202, 204, 1, 19, 'no', 'accepted', '2024-10-16 14:15:00', 'Outstanding work'),
+
+-- NOVEMBER 2024 - Continuing Juzuk 6
+('TSK69241104', 'STD014', '2024-11-04', 6, 205, 207, 1, 15, 'no', 'accepted', '2024-11-04 15:20:00', 'Very smooth delivery'),
+('TSK70241106', 'STD014', '2024-11-06', 6, 208, 210, 1, 23, 'no', 'accepted', '2024-11-06 14:35:00', 'Excellent progress'),
+('TSK71241108', 'STD014', '2024-11-08', 6, 211, 213, 1, 18, 'no', 'accepted', '2024-11-08 16:00:00', 'Perfect memorization'),
+('TSK72241111', 'STD014', '2024-11-11', 6, 214, 216, 1, 21, 'no', 'accepted', '2024-11-11 15:10:00', 'Keep progressing'),
+('TSK73241113', 'STD014', '2024-11-13', 6, 217, 219, 1, 16, 'no', 'accepted', '2024-11-13 14:45:00', 'Very good work'),
+('TSK74241115', 'STD014', '2024-11-15', 6, 220, 222, 1, 24, 'no', 'accepted', '2024-11-15 15:30:00', 'Excellent recitation'),
+('TSK75241118', 'STD014', '2024-11-18', 6, 223, 225, 1, 20, 'no', 'accepted', '2024-11-18 14:25:00', 'Outstanding performance'),
+
+-- DECEMBER 2024 - Completing Year 1 (6 Juzuk achieved)
+('TSK76241202', 'STD014', '2024-12-02', 6, 226, 228, 1, 17, 'no', 'accepted', '2024-12-02 15:40:00', 'Excellent end to the year'),
+('TSK77241204', 'STD014', '2024-12-04', 6, 229, 231, 1, 22, 'no', 'accepted', '2024-12-04 14:50:00', 'Perfect completion of Juzuk 6'),
+('TSK78241206', 'STD014', '2024-12-06', 6, 232, 234, 1, 19, 'no', 'accepted', '2024-12-06 16:05:00', 'Outstanding year-end progress'),
+
+-- JANUARY 2025 - Starting Year 2, Juzuk 7
+('TSK79250108', 'STD014', '2025-01-08', 7, 235, 237, 1, 15, 'no', 'accepted', '2025-01-08 14:30:00', 'Great start to Year 2 with Juzuk 7'),
+('TSK80250110', 'STD014', '2025-01-10', 7, 238, 240, 1, 23, 'no', 'accepted', '2025-01-10 15:15:00', 'Excellent continuation'),
+('TSK81250113', 'STD014', '2025-01-13', 7, 241, 243, 1, 18, 'no', 'accepted', '2025-01-13 14:45:00', 'Very smooth transition'),
+('TSK82250115', 'STD014', '2025-01-15', 7, 244, 246, 1, 21, 'no', 'accepted', '2025-01-15 16:00:00', 'Perfect memorization'),
+('TSK83250117', 'STD014', '2025-01-17', 7, 247, 249, 1, 16, 'no', 'accepted', '2025-01-17 15:20:00', 'Keep it up'),
+('TSK84250120', 'STD014', '2025-01-20', 7, 250, 252, 1, 24, 'no', 'accepted', '2025-01-20 14:35:00', 'Excellent work'),
+('TSK85250122', 'STD014', '2025-01-22', 7, 253, 255, 1, 20, 'no', 'accepted', '2025-01-22 15:50:00', 'Outstanding progress'),
+
+-- FEBRUARY 2025 - Continuing Juzuk 7
+('TSK86250203', 'STD014', '2025-02-03', 7, 256, 258, 1, 17, 'no', 'accepted', '2025-02-03 14:25:00', 'Very good consistency'),
+('TSK87250205', 'STD014', '2025-02-05', 7, 259, 261, 1, 22, 'no', 'accepted', '2025-02-05 15:40:00', 'Excellent recitation'),
+('TSK88250207', 'STD014', '2025-02-07', 7, 262, 264, 1, 19, 'no', 'accepted', '2025-02-07 14:55:00', 'Perfect delivery'),
+('TSK89250210', 'STD014', '2025-02-10', 7, 265, 267, 1, 15, 'no', 'accepted', '2025-02-10 16:10:00', 'Keep progressing'),
+('TSK90250212', 'STD014', '2025-02-12', 7, 268, 270, 1, 23, 'no', 'accepted', '2025-02-12 15:25:00', 'Very smooth delivery'),
+('TSK91250214', 'STD014', '2025-02-14', 7, 271, 273, 1, 18, 'no', 'accepted', '2025-02-14 14:40:00', 'Excellent memorization'),
+('TSK92250217', 'STD014', '2025-02-17', 7, 274, 276, 1, 21, 'no', 'accepted', '2025-02-17 15:55:00', 'Outstanding work'),
+
+-- MARCH 2025 - Continuing Juzuk 7  
+('TSK93250303', 'STD014', '2025-03-03', 7, 277, 279, 1, 16, 'no', 'accepted', '2025-03-03 14:30:00', 'Excellent progress'),
+('TSK94250305', 'STD014', '2025-03-05', 7, 280, 282, 1, 24, 'no', 'accepted', '2025-03-05 15:20:00', 'Very good work'),
+('TSK95250307', 'STD014', '2025-03-07', 7, 283, 285, 1, 20, 'no', 'accepted', '2025-03-07 14:45:00', 'Perfect recitation'),
+('TSK96250310', 'STD014', '2025-03-10', 7, 286, 288, 1, 17, 'no', 'accepted', '2025-03-10 16:00:00', 'Keep it up'),
+('TSK97250312', 'STD014', '2025-03-12', 7, 289, 291, 1, 22, 'no', 'accepted', '2025-03-12 15:15:00', 'Excellent memorization'),
+('TSK98250314', 'STD014', '2025-03-14', 7, 292, 294, 1, 19, 'no', 'accepted', '2025-03-14 14:35:00', 'Very smooth delivery'),
+('TSK99250317', 'STD014', '2025-03-17', 7, 295, 297, 1, 15, 'no', 'accepted', '2025-03-17 15:45:00', 'Outstanding performance'),
+
+-- APRIL 2025 - Completing Juzuk 7
+('TSK10250401', 'STD014', '2025-04-01', 7, 298, 300, 1, 23, 'no', 'accepted', '2025-04-01 14:25:00', 'Excellent progress'),
+('TSK10250403', 'STD014', '2025-04-03', 7, 301, 303, 1, 18, 'no', 'accepted', '2025-04-03 15:30:00', 'Very good work'),
+('TSK10250407', 'STD014', '2025-04-07', 7, 304, 306, 1, 21, 'no', 'accepted', '2025-04-07 14:50:00', 'Perfect memorization'),
+('TSK10250409', 'STD014', '2025-04-09', 7, 307, 309, 1, 16, 'no', 'accepted', '2025-04-09 16:05:00', 'Keep progressing'),
+('TSK10250411', 'STD014', '2025-04-11', 7, 310, 312, 1, 24, 'no', 'accepted', '2025-04-11 15:20:00', 'Excellent recitation'),
+('TSK10250414', 'STD014', '2025-04-14', 7, 313, 315, 1, 20, 'no', 'accepted', '2025-04-14 14:40:00', 'Very smooth delivery'),
+('TSK10250416', 'STD014', '2025-04-16', 7, 316, 318, 1, 17, 'no', 'accepted', '2025-04-16 15:55:00', 'Outstanding work'),
+
+-- MAY 2025 - Starting Juzuk 8
+('TSK10250502', 'STD014', '2025-05-02', 8, 319, 321, 1, 22, 'no', 'accepted', '2025-05-02 14:15:00', 'Good start to Juzuk 8'),
+('TSK10250505', 'STD014', '2025-05-05', 8, 322, 324, 1, 19, 'no', 'accepted', '2025-05-05 15:35:00', 'Excellent transition'),
+('TSK10250507', 'STD014', '2025-05-07', 8, 325, 327, 1, 15, 'no', 'accepted', '2025-05-07 14:50:00', 'Very good progress'),
+('TSK11250509', 'STD014', '2025-05-09', 8, 328, 330, 1, 23, 'no', 'accepted', '2025-05-09 16:10:00', 'Perfect recitation'),
+('TSK11250512', 'STD014', '2025-05-12', 8, 331, 333, 1, 18, 'no', 'accepted', '2025-05-12 15:25:00', 'Keep it up'),
+('TSK11250514', 'STD014', '2025-05-14', 8, 334, 336, 1, 21, 'no', 'accepted', '2025-05-14 14:40:00', 'Excellent memorization'),
+('TSK11250516', 'STD014', '2025-05-16', 8, 337, 339, 1, 16, 'no', 'accepted', '2025-05-16 15:50:00', 'Very smooth delivery'),
