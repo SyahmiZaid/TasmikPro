@@ -1324,8 +1324,20 @@
             border-radius: 50%;
             text-align: center;
             line-height: 45px;
-            margin: 0 0.5rem;
+            padding: 0;
+            margin: 0 0.75rem 0 0;
             transition: all 0.3s ease;
+        }
+
+        .footer .footer-item {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 0.5rem 0;
+        }
+
+        /* Keep section headings clear of the fixed header after a menu jump */
+        section[id] {
+            scroll-margin-top: 80px;
         }
 
         .social-links a:hover {
@@ -1470,9 +1482,71 @@
                 font-size: 1.2rem;
             }
 
+            /* Hero buttons: full width, stacked */
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 0.85rem;
+            }
+
+            .btn-hero-primary,
             .btn-hero-secondary {
+                width: 100%;
+                justify-content: center;
                 margin-left: 0;
-                margin-top: 1rem;
+                padding: 0.9rem 1.5rem;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 2rem;
+            }
+
+            /* Stats: 2 x 2 grid of compact cards */
+            .stats {
+                padding: 3rem 0;
+            }
+
+            .stat-card-modern {
+                padding: 1.5rem 0.75rem;
+                height: 100%;
+            }
+
+            .stat-number {
+                font-size: 2.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            /* Shorter sections and cards */
+            .features,
+            .user-roles,
+            section.testimonials {
+                padding: 4.5rem 0;
+            }
+
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .section-description {
+                font-size: 1.05rem;
+            }
+
+            .feature-card-modern,
+            .role-card-modern,
+            .testimonials .testimonial-card {
+                padding: 1.75rem 1.5rem;
+            }
+
+            .testimonials .testimonial-grid {
+                margin-top: 2.5rem;
+                gap: 1.25rem;
+            }
+
+            .footer {
+                padding-top: 4rem;
             }
 
             .verification-icon {
@@ -1512,7 +1586,8 @@
 
             /* Mobile dashboard adjustments */
             .dashboard-mockup {
-                margin-top: 2rem;
+                margin-top: 3rem;
+                margin-bottom: 3rem;
                 max-width: 100%;
                 padding: 1.5rem;
             }
@@ -1583,7 +1658,7 @@
             <nav class="header-nav">
                 <a href="#home" class="active">Home</a>
                 <a href="#features">Features</a>
-                <a href="#technology">Technology</a>
+                <a href="#testimonials">Testimonials</a>
                 <a href="#users">Users</a>
                 <a href="#contact">Contact</a>
                 <a href="../authentication/index.php" class="btn-nav-cta">
@@ -1648,13 +1723,13 @@
                             Transform traditional Quran memorization monitoring with real-time verification, progress tracking, and seamless teacher-student interaction. Monitor every verse, track every milestone, verify every recitation.
                         </p>
                         <div class="hero-buttons">
-                            <a href="#" class="btn-hero-primary">
+                            <a href="authentication/index.php" class="btn-hero-primary">
                                 <i class="fas fa-microphone"></i>
                                 Start Tasmik
                             </a>
-                            <a href="#" class="btn-hero-secondary">
-                                <i class="fas fa-play"></i>
-                                View Demo
+                            <a href="#features" class="btn-hero-secondary">
+                                <i class="fas fa-compass"></i>
+                                Explore Features
                             </a>
                         </div>
                     </div>
@@ -1740,25 +1815,25 @@
     <section class="stats">
         <div class="container">
             <div class="row g-4">
-                <div class="col-lg-3 col-md-6">
+                <div class="col-6 col-lg-3">
                     <div class="stat-card-modern fade-in-up">
                         <span class="stat-number">4</span>
                         <span class="stat-label">User Roles</span>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
+                <div class="col-6 col-lg-3">
                     <div class="stat-card-modern fade-in-up stagger-1">
                         <span class="stat-number">18+</span>
                         <span class="stat-label">Core Features</span>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
+                <div class="col-6 col-lg-3">
                     <div class="stat-card-modern fade-in-up stagger-2">
                         <span class="stat-number">100%</span>
                         <span class="stat-label">Digital Tracking</span>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
+                <div class="col-6 col-lg-3">
                     <div class="stat-card-modern fade-in-up stagger-3">
                         <span class="stat-number">24/7</span>
                         <span class="stat-label">Accessibility</span>
@@ -1891,7 +1966,7 @@
     </section> -->
 
     <!-- Testimonials Section (Replacing Technology Stack) -->
-    <section id="technology" class="testimonials">
+    <section id="testimonials" class="testimonials">
         <div class="container">
             <div class="section-header fade-in-up">
                 <div class="section-subtitle">What People Say</div>
@@ -2203,11 +2278,8 @@
                     </h5>
                     <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">Innovation Digital Solution for Efficient Quran Tasmik Monitoring System. Empowering Islamic education through modern technology and thoughtful design.</p>
                     <div class="social-links mt-4">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-github"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="https://github.com/SyahmiZaid/TasmikPro" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="mailto:info@tasmikpro.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-6 mb-4">
@@ -2220,11 +2292,11 @@
                 </div>
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5>Technology</h5>
-                    <a href="#technology">PHP Backend</a>
-                    <a href="#technology">MySQL Database</a>
-                    <a href="#technology">JavaScript</a>
-                    <a href="#technology">Bootstrap UI</a>
-                    <a href="#technology">Jitsi Integration</a>
+                    <span class="footer-item">PHP Backend</span>
+                    <span class="footer-item">MySQL Database</span>
+                    <span class="footer-item">JavaScript</span>
+                    <span class="footer-item">Bootstrap UI</span>
+                    <span class="footer-item">Jitsi Integration</span>
                 </div>
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5>Users</h5>
@@ -2237,7 +2309,7 @@
                     <h5>Support</h5>
                     <a href="mailto:info@tasmikpro.com"><i class="fas fa-envelope me-2"></i>info@tasmikpro.com</a>
                     <a href="tel:+601999978170"><i class="fas fa-phone me-2"></i>+60 19-997 8170</a>
-                    <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Batu Pahat, Johor</a>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Batu+Pahat%2C+Johor" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt me-2"></i>Batu Pahat, Johor</a>
                     <a href="../authentication/index.php"><i class="fas fa-sign-in-alt me-2"></i>Login Portal</a>
                 </div>
             </div>
@@ -2256,10 +2328,27 @@
             const headerNav = document.querySelector('.header-nav');
 
             if (toggleMenu && headerNav) {
+                const closeMenu = function() {
+                    headerNav.classList.remove('show');
+                    toggleMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                };
+
                 toggleMenu.addEventListener('click', function() {
                     headerNav.classList.toggle('show');
                     this.innerHTML = headerNav.classList.contains('show') ?
                         '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+
+                // Close the menu once a link in it is tapped
+                headerNav.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', closeMenu);
+                });
+
+                // Close the menu when tapping anywhere outside the header
+                document.addEventListener('click', function(e) {
+                    if (headerNav.classList.contains('show') && !e.target.closest('.floating-header')) {
+                        closeMenu();
+                    }
                 });
             }
         });

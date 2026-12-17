@@ -112,6 +112,7 @@ $submissionResult = $submissionStmt->get_result();
                     </div>
                     <div class="card-body">
                         <?php if ($submissionResult->num_rows > 0): ?>
+                            <div class="table-responsive">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
@@ -163,6 +164,7 @@ $submissionResult = $submissionStmt->get_result();
                                     <?php endwhile; ?>
                                 </tbody>
                             </table>
+                            </div>
                         <?php else: ?>
                             <div class="alert alert-info" role="alert">
                                 No submissions found for this assessment.
